@@ -26,4 +26,4 @@ Todo el contenido propio hay que escribirlo dos veces. Si falta una traducción,
 
 ---
 
-[Anterior](06-obras-escenas-y-localizaciones.md) · [Índice](README.md) · [Siguiente](08-contenido-con-licencia-libre.md)
+[Anterior](06-obras-lugares-y-rodajes.md) · [Índice](README.md) · [Siguiente](08-contenido-con-licencia-libre.md)

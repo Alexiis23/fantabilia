@@ -10,7 +10,7 @@ De ahí sale [la idea](album/01-la-idea.md): una web de viajes temáticos que co
 
 ## Cómo se usa
 
-Se abre la web y se elige una serie o una película. Cada obra tiene sus escenas, por ejemplo «Callejón Diagon» o «El Muro», y cada escena está enlazada con el lugar real donde se rodó. Desde ahí se ve la guía del sitio, sus curiosidades y la información práctica: horarios, precio, accesibilidad y mejor época.
+Se abre la web y se elige una serie o una película. Cada obra está enlazada con los lugares reales donde se rodó, y cada enlace indica la escena que se grabó allí, por ejemplo «Callejón Diagon» o «El Muro». Desde ahí se ve la guía del sitio, sus curiosidades y la información práctica: horarios, precio, accesibilidad y mejor época.
 
 En ordenador, un globo terráqueo interactivo muestra los destinos y los viajes pendientes. En móvil no hay globo: se navega con listas, más sencillas y menos recargadas.
 
@@ -20,7 +20,7 @@ Los viajes pasan por tres estados: deseado, planeado y hecho. Los planeados sale
 
 **Un único estilo en lugar de uno por serie.** La primera idea era cambiar los colores según la película elegida. Al pensarlo me pareció poco serio y difícil de mantener, así que ahora hay [una sola paleta](album/13-una-sola-paleta.md) y la identidad de cada serie vendrá de sus fotos y su contenido.
 
-**De una clave foránea a una relación muchos a muchos.** En el documento inicial el id de la película era la clave foránea de las guías y los destinos. Pero una localización real aparece en varias producciones: Nueva Zelanda en El Señor de los Anillos y en El Hobbit, Dubrovnik en Juego de Tronos y en Star Wars. Por eso [obras, escenas y localizaciones](album/06-obras-escenas-y-localizaciones.md) se relacionan muchos a muchos.
+**Un modelo de datos más simple.** Una localización real aparece en varias producciones: Nueva Zelanda en El Señor de los Anillos y en El Hobbit, Dubrovnik en Juego de Tronos y en Star Wars. Por eso obras y lugares se relacionan muchos a muchos. El primer planteamiento, con escenas y lugares ficticios como entidades propias, resultaba demasiado complejo para el tiempo disponible y las fuentes externas no aportan esos datos. Ahora un único enlace, el [rodaje](album/06-obras-lugares-y-rodajes.md), guarda la escena y el nombre dentro de la historia.
 
 **Del alojamiento dentro de la web a los enlaces.** Airbnb no tiene API pública, así que la web enlaza a las plataformas de reserva en lugar de reservar por su cuenta. Está recogido en [las APIs gratuitas](album/09-apis-gratuitas.md).
 
@@ -40,7 +40,7 @@ Los viajes pasan por tres estados: deseado, planeado y hecho. Los planeados sale
 
 ## Alcance
 
-El proyecto lo desarrollo una sola persona, en dos meses, como trabajo de fin de grado. Por eso hay un orden de prioridades: primero el catálogo de obras, escenas y localizaciones con sus guías; después las cuentas y los viajes; y al final el globo, el panel de administración y los detalles de estilo.
+El proyecto lo desarrollo una sola persona, en dos meses, como trabajo de fin de grado. Por eso hay un orden de prioridades: primero el catálogo de obras, lugares y rodajes con sus guías; después las cuentas y los viajes; y al final el globo, el panel de administración y los detalles de estilo.
 
 La monetización queda fuera. Se presenta como modelo de negocio teórico: enlaces de afiliación a plataformas de reserva y de actividades. Más detalle en [las decisiones sobre alcance](album/02-usuario-y-alcance.md).
 

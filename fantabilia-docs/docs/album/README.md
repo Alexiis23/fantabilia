@@ -11,7 +11,7 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 03 | [Las herramientas](03-las-herramientas.md) | 28 dic 2026 | Vigente |
 | 04 | [Un monolito modular con enfoque hexagonal](04-monolito-modular-hexagonal.md) | 28 dic 2026 | Vigente |
 | 05 | [Renderizado en servidor](05-renderizado-en-servidor.md) | 28 dic 2026 | Vigente |
-| 06 | [Obras, escenas y localizaciones](06-obras-escenas-y-localizaciones.md) | 28 dic 2026 | Vigente |
+| 06 | [Obras, lugares y rodajes](06-obras-lugares-y-rodajes.md) | 28 dic 2026 | Vigente |
 | 07 | [Español e inglés desde el principio](07-espanol-e-ingles.md) | 28 dic 2026 | Vigente |
 | 08 | [Solo contenido con licencia libre](08-contenido-con-licencia-libre.md) | 28 dic 2026 | Vigente |
 | 09 | [APIs gratuitas](09-apis-gratuitas.md) | 28 dic 2026 | Vigente |
