@@ -1,0 +1,97 @@
+/* Fantabilia · tokens de diseño · paleta D «Ciruela y oro»
+   Fuente única de verdad. Documentación en README.md */
+
+:root {
+  /* Marca */
+  --fa-ciruela: #4E2A72;
+  --fa-ciruela-osc: #3B1E58;
+  --fa-ciruela-tinte: #EDE4F3;
+  --fa-oro: #D9A441;
+  --fa-oro-hover: #C48F2B;
+  --fa-vino: #8B3A5A;
+
+  /* Fondos y líneas */
+  --fa-crema: #FBF6EE;
+  --fa-superficie: #F1E7DD;
+  --fa-ranura: #E0D2C6;
+  --fa-linea: #D9CBBF;
+  --fa-borde-campo: #7A6A82;
+
+  /* Texto */
+  --fa-tinta: #2A1B33;
+  --fa-tinta-suave: #5C4A66;
+  --fa-desactivado: #8A7C90;
+
+  /* Estados */
+  --fa-exito: #1E5B34;  --fa-exito-fondo: #E6F2E9;
+  --fa-aviso: #6B4600;  --fa-aviso-fondo: #FFF1CC;
+  --fa-error: #9B1C14;  --fa-error-fondo: #FCE8E6;
+
+  /* Tipografía */
+  --fa-fuente-titulo: "Fraunces", Georgia, serif;
+  --fa-fuente-texto: "Inter", system-ui, sans-serif;
+
+  /* Espaciado (base 4 px) */
+  --fa-s-1: 4px;  --fa-s-2: 8px;  --fa-s-3: 12px; --fa-s-4: 16px;
+  --fa-s-6: 24px; --fa-s-8: 32px; --fa-s-12: 48px; --fa-s-16: 64px; --fa-s-24: 96px;
+
+  /* Esquinas */
+  --fa-r-campo: 8px; --fa-r-aviso: 12px; --fa-r-tarjeta: 20px; --fa-r-pildora: 999px;
+
+  /* Sombras */
+  --fa-sombra-sm: 0 1px 2px rgba(42, 27, 51, .08);
+  --fa-sombra-md: 0 8px 24px rgba(42, 27, 51, .12);
+
+  /* Movimiento */
+  --fa-t-rapido: 150ms ease-out;
+  --fa-t-medio: 200ms ease-out;
+  --fa-t-pantalla: 250ms ease-in-out;
+
+  /* Foco */
+  --fa-foco: 3px solid var(--fa-ciruela);
+  --fa-foco-separacion: 3px;
+}
+
+/* Puente con Bootstrap 5.3 (por comprobar al integrar) */
+:root {
+  --bs-primary: var(--fa-ciruela);
+  --bs-primary-rgb: 78, 42, 114;
+  --bs-body-bg: var(--fa-crema);
+  --bs-body-color: var(--fa-tinta);
+  --bs-body-font-family: var(--fa-fuente-texto);
+  --bs-body-line-height: 1.6;
+  --bs-link-color: var(--fa-ciruela);
+  --bs-link-hover-color: var(--fa-ciruela-osc);
+  --bs-border-color: var(--fa-linea);
+  --bs-border-radius: var(--fa-r-campo);
+  --bs-border-radius-pill: var(--fa-r-pildora);
+  --bs-heading-color: var(--fa-tinta);
+}
+
+/* Equivalencia para Tailwind 4 (por comprobar al integrar)
+   Se copia al CSS global que importa Tailwind.
+
+@theme {
+  --color-ciruela: #4E2A72;
+  --color-ciruela-osc: #3B1E58;
+  --color-oro: #D9A441;
+  --color-crema: #FBF6EE;
+  --color-superficie: #F1E7DD;
+  --color-tinta: #2A1B33;
+  --color-tinta-suave: #5C4A66;
+  --color-vino: #8B3A5A;
+  --font-titulo: "Fraunces", Georgia, serif;
+  --font-texto: "Inter", system-ui, sans-serif;
+  --radius-campo: 8px;
+  --radius-tarjeta: 20px;
+}
+*/
+
+:focus-visible {
+  outline: var(--fa-foco);
+  outline-offset: var(--fa-foco-separacion);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
