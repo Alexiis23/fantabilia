@@ -19,7 +19,7 @@
 | `GET /api/obras/{obra}` | Ficha con sus lugares de rodaje |
 | `GET /api/obras/{obra}/zonas` | Zonas donde se rodó, con cuántos lugares hay en cada una |
 | `GET /api/guias?obra=&zona=` | Lista de destinos con guía |
-| `GET /api/guias/{lugar}` | Guía con sus bloques, rodajes, imágenes e información práctica |
+| `GET /api/guias/{zona}` | Guía con sus bloques, rodajes, imágenes e información práctica |
 | `GET /api/viajes-predefinidos` | Lista de viajes de ejemplo |
 | `GET /api/viajes-predefinidos/{viaje}` | Un viaje de ejemplo con sus paradas |
 

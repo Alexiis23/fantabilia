@@ -1,6 +1,6 @@
 # 06. Obras, lugares y rodajes
 
-**Fecha:** 28 dic 2026 · **Estado:** Vigente
+**Fecha:** 28 dic 2026 · **Estado:** Vigente, salvo de dónde cuelgan las guías y los textos, que cambia en la [24](24-trece-tablas.md)
 
 ## El problema
 

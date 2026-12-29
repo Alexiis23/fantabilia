@@ -11,8 +11,8 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 03 | [Las herramientas](03-las-herramientas.md) | 28 dic 2026 | Vigente, salvo los estilos (23) |
 | 04 | [Un monolito modular con enfoque hexagonal](04-monolito-modular-hexagonal.md) | 28 dic 2026 | Vigente |
 | 05 | [Renderizado en servidor](05-renderizado-en-servidor.md) | 28 dic 2026 | Vigente |
-| 06 | [Obras, lugares y rodajes](06-obras-lugares-y-rodajes.md) | 28 dic 2026 | Vigente |
-| 07 | [Español e inglés desde el principio](07-espanol-e-ingles.md) | 28 dic 2026 | Vigente |
+| 06 | [Obras, lugares y rodajes](06-obras-lugares-y-rodajes.md) | 28 dic 2026 | Vigente, cambiada en parte por la 24 |
+| 07 | [Español e inglés desde el principio](07-espanol-e-ingles.md) | 28 dic 2026 | Vigente, cambiada en parte por la 24 |
 | 08 | [Solo contenido con licencia libre](08-contenido-con-licencia-libre.md) | 28 dic 2026 | Vigente, ampliada por la 15 |
 | 09 | [APIs gratuitas](09-apis-gratuitas.md) | 28 dic 2026 | Vigente, ampliada por la 16 |
 | 10 | [Sesión con JWT en cookie y reCAPTCHA](10-sesion-jwt-y-recaptcha.md) | 28 dic 2026 | Vigente |
@@ -29,6 +29,7 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 21 | [Panel, páginas legales y 404](21-panel-legales-y-404.md) | 29 dic 2026 | Vigente |
 | 22 | [El planificador y su mapa](22-el-planificador-y-su-mapa.md) | 29 dic 2026 | Vigente |
 | 23 | [Solo Tailwind](23-solo-tailwind.md) | 29 dic 2026 | Vigente |
+| 24 | [Trece tablas en lugar de veintidós](24-trece-tablas.md) | 29 dic 2026 | Vigente |
 
 ---
 

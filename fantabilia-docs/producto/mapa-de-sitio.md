@@ -18,7 +18,7 @@ Todas las direcciones llevan delante el idioma: `/es` o `/en`.
 | Obras | `/obras` | Todos | Servidor |
 | Ficha de una obra | `/obras/:obra` | Todos | Servidor |
 | Guías | `/guias` | Todos | Servidor |
-| Guía de un destino | `/guias/:lugar` | Todos | Servidor |
+| Guía de un destino | `/guias/:zona` | Todos | Servidor |
 | Viajes predefinidos | `/viajes` | Todos | Servidor |
 | Viaje de ejemplo | `/viajes/:viaje` | Todos | Servidor |
 | Planificador | `/planificador` | Todos | Navegador |

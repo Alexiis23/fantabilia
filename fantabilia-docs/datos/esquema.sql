@@ -1,7 +1,12 @@
 -- Fantabilia · esquema de la base de datos (borrador)
 -- PostgreSQL con PostGIS. Explicación en README.md
+--
+-- Los textos en dos idiomas van en una columna «textos» de cada tabla:
+--   {"es": {"nombre": "Torre Minčeta", "descripcion": "…"}, "en": {"nombre": "Minčeta Tower"}}
+-- El español es obligatorio. Si falta el inglés, se enseña el español.
 
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;   -- buscar por parte del nombre
 
 -- ---------------------------------------------------------------- Tipos
 CREATE TYPE idioma        AS ENUM ('es', 'en');
@@ -12,33 +17,35 @@ CREATE TYPE estado_viaje  AS ENUM ('deseado', 'planeado', 'hecho');
 CREATE TYPE momento_dia   AS ENUM ('manana', 'comida', 'tarde', 'cena', 'noche');
 CREATE TYPE tipo_opcion   AS ENUM ('vuelo', 'alojamiento', 'restaurante');
 CREATE TYPE rol_usuario   AS ENUM ('usuario', 'administrador');
+CREATE TYPE tipo_token    AS ENUM ('sesion', 'recuperacion');
+CREATE TYPE version_imagen AS ENUM ('dia', 'noche');
+
+-- Devuelve un texto en el idioma pedido y, si falta, en español
+CREATE FUNCTION texto(textos JSONB, idioma TEXT, campo TEXT) RETURNS TEXT
+LANGUAGE sql IMMUTABLE PARALLEL SAFE
+RETURN COALESCE(textos -> idioma ->> campo, textos -> 'es' ->> campo);
 
 -- ---------------------------------------------------------------- Catálogo
-CREATE TABLE aeropuerto (
-  iata      CHAR(3) PRIMARY KEY,
-  nombre    TEXT NOT NULL,
-  posicion  GEOGRAPHY(Point, 4326) NOT NULL
-);
-
 CREATE TABLE zona (
   id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   slug        TEXT NOT NULL UNIQUE,
   pais        CHAR(2) NOT NULL,
   centro      GEOGRAPHY(Point, 4326) NOT NULL,
-  aeropuerto  CHAR(3) REFERENCES aeropuerto (iata)
-);
-
-CREATE TABLE zona_traduccion (
-  zona_id  BIGINT NOT NULL REFERENCES zona (id) ON DELETE CASCADE,
-  idioma   idioma NOT NULL,
-  nombre   TEXT NOT NULL,
-  PRIMARY KEY (zona_id, idioma)
+  aeropuerto_iata    CHAR(3),                    -- el más cercano, para buscar vuelos
+  aeropuerto_nombre  TEXT,
+  -- textos: nombre
+  textos            JSONB NOT NULL CHECK (COALESCE(textos #>> '{es,nombre}', '') <> ''),
+  -- 1 = enero … 12 = diciembre. Vacío: sin datos todavía
+  meses_recomendados SMALLINT[] NOT NULL DEFAULT '{}'
+    CHECK (meses_recomendados <@ ARRAY[1,2,3,4,5,6,7,8,9,10,11,12]::SMALLINT[])
 );
 
 CREATE TABLE obra (
   id                BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   slug              TEXT NOT NULL UNIQUE,
   tipo              tipo_obra NOT NULL,
+  -- textos: titulo, sinopsis
+  textos            JSONB NOT NULL CHECK (COALESCE(textos #>> '{es,titulo}', '') <> ''),
   anio              SMALLINT,
   fuente            TEXT NOT NULL DEFAULT 'manual',
   external_id       TEXT,
@@ -47,19 +54,13 @@ CREATE TABLE obra (
   UNIQUE (fuente, external_id)
 );
 
-CREATE TABLE obra_traduccion (
-  obra_id   BIGINT NOT NULL REFERENCES obra (id) ON DELETE CASCADE,
-  idioma    idioma NOT NULL,
-  titulo    TEXT NOT NULL,
-  sinopsis  TEXT,
-  PRIMARY KEY (obra_id, idioma)
-);
-
 CREATE TABLE lugar (
   id                BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   slug              TEXT NOT NULL UNIQUE,
   zona_id           BIGINT NOT NULL REFERENCES zona (id),
   posicion          GEOGRAPHY(Point, 4326) NOT NULL,
+  -- textos: nombre, descripcion, horario, precio, accesibilidad, mejor_epoca
+  textos            JSONB NOT NULL CHECK (COALESCE(textos #>> '{es,nombre}', '') <> ''),
   acceso            acceso_lugar NOT NULL DEFAULT 'libre',
   decorado_existe   BOOLEAN NOT NULL DEFAULT TRUE,
   sensible          BOOLEAN NOT NULL DEFAULT FALSE,
@@ -75,36 +76,21 @@ CREATE TABLE lugar (
   UNIQUE (fuente, external_id)
 );
 
-CREATE TABLE lugar_traduccion (
-  lugar_id       BIGINT NOT NULL REFERENCES lugar (id) ON DELETE CASCADE,
-  idioma         idioma NOT NULL,
-  nombre         TEXT NOT NULL,
-  descripcion    TEXT,
-  horario        TEXT,
-  precio         TEXT,
-  accesibilidad  TEXT,
-  mejor_epoca    TEXT,
-  PRIMARY KEY (lugar_id, idioma)
-);
-
 CREATE TABLE rodaje (
   id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   obra_id    BIGINT NOT NULL REFERENCES obra (id) ON DELETE CASCADE,
   lugar_id   BIGINT NOT NULL REFERENCES lugar (id) ON DELETE CASCADE,
-  es_spoiler BOOLEAN NOT NULL DEFAULT FALSE
-);
-
-CREATE TABLE rodaje_traduccion (
-  rodaje_id      BIGINT NOT NULL REFERENCES rodaje (id) ON DELETE CASCADE,
-  idioma         idioma NOT NULL,
-  nombre_ficcion TEXT,
-  escena         TEXT,
-  PRIMARY KEY (rodaje_id, idioma)
+  es_spoiler BOOLEAN NOT NULL DEFAULT FALSE,
+  textos     JSONB NOT NULL DEFAULT '{}',       -- nombre_ficcion, escena; vacío hasta completarlo
+  fuente     TEXT NOT NULL DEFAULT 'manual',
+  fuente_url TEXT,                              -- dónde se comprobó
+  revisado   BOOLEAN NOT NULL DEFAULT FALSE,    -- la web solo enseña los revisados
+  CHECK (NOT revisado OR COALESCE(textos #>> '{es,nombre_ficcion}', '') <> '')
 );
 
 CREATE TABLE guia (
   id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  lugar_id     BIGINT NOT NULL UNIQUE REFERENCES lugar (id) ON DELETE CASCADE,
+  zona_id      BIGINT NOT NULL UNIQUE REFERENCES zona (id) ON DELETE CASCADE,
   publicada_en TIMESTAMPTZ
 );
 
@@ -112,37 +98,32 @@ CREATE TABLE guia (
 CREATE TABLE guia_bloque (
   id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   guia_id    BIGINT NOT NULL REFERENCES guia (id) ON DELETE CASCADE,
+  lugar_id   BIGINT REFERENCES lugar (id) ON DELETE SET NULL,  -- si habla de un lugar concreto
   orden      SMALLINT NOT NULL,
   tipo       tipo_bloque NOT NULL,
+  -- textos: texto
+  textos            JSONB NOT NULL CHECK (COALESCE(textos #>> '{es,texto}', '') <> ''),
   es_spoiler BOOLEAN NOT NULL DEFAULT FALSE,
   UNIQUE (guia_id, orden) DEFERRABLE INITIALLY DEFERRED
-);
-
-CREATE TABLE guia_bloque_traduccion (
-  bloque_id BIGINT NOT NULL REFERENCES guia_bloque (id) ON DELETE CASCADE,
-  idioma    idioma NOT NULL,
-  texto     TEXT NOT NULL,
-  PRIMARY KEY (bloque_id, idioma)
 );
 
 CREATE TABLE imagen (
   id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   obra_id        BIGINT REFERENCES obra (id) ON DELETE CASCADE,
   lugar_id       BIGINT REFERENCES lugar (id) ON DELETE CASCADE,
+  zona_id        BIGINT REFERENCES zona (id) ON DELETE CASCADE,
   url            TEXT NOT NULL,
+  -- textos: alternativo
+  textos            JSONB NOT NULL CHECK (COALESCE(textos #>> '{es,alternativo}', '') <> ''),
   autor          TEXT NOT NULL,
   licencia       TEXT NOT NULL,
   origen_url     TEXT,
   es_ilustracion BOOLEAN NOT NULL DEFAULT FALSE,
-  CHECK (num_nonnulls(obra_id, lugar_id) = 1),
+  version        version_imagen NOT NULL DEFAULT 'dia',
+  capa           SMALLINT CHECK (capa BETWEEN 1 AND 3),  -- 1 fondo, 2 medio, 3 frente; vacío: imagen entera
+  UNIQUE NULLS NOT DISTINCT (obra_id, lugar_id, zona_id, version, capa, url),
+  CHECK (num_nonnulls(obra_id, lugar_id, zona_id) = 1),
   CHECK (es_ilustracion OR origen_url IS NOT NULL)
-);
-
-CREATE TABLE imagen_traduccion (
-  imagen_id         BIGINT NOT NULL REFERENCES imagen (id) ON DELETE CASCADE,
-  idioma            idioma NOT NULL,
-  texto_alternativo TEXT NOT NULL,
-  PRIMARY KEY (imagen_id, idioma)
 );
 
 -- ---------------------------------------------------------------- Usuarios
@@ -159,12 +140,13 @@ CREATE TABLE usuario (
 );
 CREATE UNIQUE INDEX usuario_email_unico ON usuario (lower(email));
 
-CREATE TABLE refresh_token (
-  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+-- Sesiones y enlaces para cambiar la contraseña. Se guarda el hash, nunca el token
+CREATE TABLE token (
+  token_hash  TEXT PRIMARY KEY,
   usuario_id  UUID NOT NULL REFERENCES usuario (id) ON DELETE CASCADE,
-  token_hash  TEXT NOT NULL UNIQUE,
+  tipo        tipo_token NOT NULL,
   caduca_en   TIMESTAMPTZ NOT NULL,
-  revocado_en TIMESTAMPTZ
+  anulado_en  TIMESTAMPTZ              -- usado o cerrado
 );
 
 -- ---------------------------------------------------------------- Viajes
@@ -175,13 +157,22 @@ CREATE TABLE viaje (
   zona_id       BIGINT NOT NULL REFERENCES zona (id),
   obra_id       BIGINT REFERENCES obra (id) ON DELETE SET NULL,
   nombre        TEXT NOT NULL,
+  nombre_en     TEXT,                                            -- solo los predefinidos
   estado        estado_viaje NOT NULL DEFAULT 'deseado',
   fecha_inicio  DATE,
-  dias          SMALLINT NOT NULL CHECK (dias BETWEEN 1 AND 30),
   ritmo         SMALLINT NOT NULL DEFAULT 3 CHECK (ritmo BETWEEN 2 AND 4),
   actualizado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK ((usuario_id IS NULL) = (slug IS NOT NULL)),
   CHECK (estado = 'deseado' OR fecha_inicio IS NOT NULL)
+);
+
+-- Una fila por día. El título es opcional: «Las murallas»
+CREATE TABLE viaje_dia (
+  viaje_id  BIGINT NOT NULL REFERENCES viaje (id) ON DELETE CASCADE,
+  dia       SMALLINT NOT NULL CHECK (dia BETWEEN 1 AND 30),
+  titulo    TEXT,
+  titulo_en TEXT,                 -- solo en los viajes predefinidos
+  PRIMARY KEY (viaje_id, dia)
 );
 
 CREATE TABLE parada (
@@ -193,6 +184,7 @@ CREATE TABLE parada (
   orden     SMALLINT NOT NULL DEFAULT 0,
   fijada    BOOLEAN NOT NULL DEFAULT FALSE,
   UNIQUE (viaje_id, lugar_id),
+  FOREIGN KEY (viaje_id, dia) REFERENCES viaje_dia (viaje_id, dia),
   CHECK ((dia IS NULL) = (momento IS NULL))
 );
 
@@ -221,10 +213,13 @@ GROUP BY v.usuario_id, p.lugar_id;
 
 -- ---------------------------------------------------------------- Índices
 CREATE INDEX lugar_posicion_idx  ON lugar USING GIST (posicion);
+CREATE INDEX zona_meses_idx      ON zona USING GIN (meses_recomendados);
 CREATE INDEX lugar_zona_idx      ON lugar (zona_id) WHERE recomendable;
 CREATE INDEX rodaje_obra_idx     ON rodaje (obra_id, lugar_id);
 CREATE INDEX rodaje_lugar_idx    ON rodaje (lugar_id);
 CREATE INDEX viaje_usuario_idx   ON viaje (usuario_id, estado);
 CREATE INDEX parada_viaje_idx    ON parada (viaje_id, dia, orden);
 CREATE INDEX opcion_viaje_idx    ON opcion_guardada (viaje_id);
-CREATE INDEX refresh_usuario_idx ON refresh_token (usuario_id);
+CREATE INDEX token_usuario_idx   ON token (usuario_id, tipo);
+CREATE INDEX obra_titulo_idx     ON obra USING GIN ((textos #>> '{es,titulo}') gin_trgm_ops);
+CREATE INDEX lugar_nombre_idx    ON lugar USING GIN ((textos #>> '{es,nombre}') gin_trgm_ops);

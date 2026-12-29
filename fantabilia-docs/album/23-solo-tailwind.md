@@ -25,4 +25,4 @@ Los puntos de corte no cambian: 576, 768, 992 y 1200 px. Ahora se definen en Tai
 
 ---
 
-[Anterior](22-el-planificador-y-su-mapa.md) · [Índice](README.md)
+[Anterior](22-el-planificador-y-su-mapa.md) · [Índice](README.md) · [Siguiente](24-trece-tablas.md)

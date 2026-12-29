@@ -51,11 +51,10 @@ Son decisiones que cambian la estructura del proyecto. Cambiarlas después cuest
 
 | N.º | Qué | Propuesta |
 |---|---|---|
-| 1 | Aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño y pasarlos a `esquema.sql` | Las cuatro propuestas de la tabla |
-| 2 | Cómo se protege el registro sin depender de reCAPTCHA ([21](album/21-panel-legales-y-404.md)) | Cloudflare Turnstile, tras revisar sus condiciones |
-| 3 | [Recuperar la contraseña](arquitectura/seguridad.md#huecos-encontrados-al-revisar-el-diseño): añadirlo a requisitos y API, y elegir el servicio de correo | Incluirlo como «Importante» |
-| 4 | Cómo se organiza el código: un repositorio o dos, versiones de Java y Spring Boot, Maven o Gradle, migraciones y textos en dos idiomas | Un repositorio con `front` y `back`, Maven, Flyway y Transloco |
-| 5 | Fechas y horas de la [planificación](producto/planificacion.md) | Contar hacia atrás desde la entrega |
+| 1 | Cómo se protege el registro sin depender de reCAPTCHA ([21](album/21-panel-legales-y-404.md)) | Cloudflare Turnstile, tras revisar sus condiciones |
+| 2 | [Recuperar la contraseña](arquitectura/seguridad.md#huecos-encontrados-al-revisar-el-diseño): añadirlo a requisitos y API, y elegir el servicio de correo | Incluirlo como «Importante» |
+| 3 | Cómo se organiza el código: un repositorio o dos, versiones de Java y Spring Boot, Maven o Gradle, migraciones y textos en dos idiomas | Un repositorio con `front` y `back`, Maven, Flyway y Transloco |
+| 4 | Fechas y horas de la [planificación](producto/planificacion.md) | Contar hacia atrás desde la entrega |
 
 ### Comprobar en la primera semana
 

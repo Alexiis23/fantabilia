@@ -4,6 +4,8 @@ Qué ha cambiado de idea a lo largo del proyecto, de lo más nuevo a lo más ant
 
 | Fecha | Qué cambia | Antes | Ahora | Por qué | Decisión |
 |---|---|---|---|---|---|
+| 29 dic 2026 | Base de datos | 19 tablas, que con el diseño nuevo pasaban a 22, con una de traducción por entidad | **13 tablas**, con los dos idiomas en una columna `JSONB` | Menos código y consultas más cortas para una sola persona | [24](album/24-trece-tablas.md) |
+| 29 dic 2026 | Guías | Una por lugar | Una por destino | La guía de Dubrovnik reúne varios lugares | [24](album/24-trece-tablas.md) |
 | 29 dic 2026 | Estilos | Bootstrap para maquetar y Tailwind para personalizar | **Solo Tailwind** | El diseño es a medida y dos librerías se estorban | [23](album/23-solo-tailwind.md) |
 | 29 dic 2026 | Mapa del planificador | Puntos sobre un fondo, a un lado | Mapa real a todo el ancho, de día y de noche | No ayudaba a orientarse | [22](album/22-el-planificador-y-su-mapa.md) |
 | 29 dic 2026 | Planificador | Seis propuestas sin decidir | Una pantalla que une partes de todas | Había que cerrar la pantalla central | [22](album/22-el-planificador-y-su-mapa.md) |

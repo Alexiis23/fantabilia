@@ -1,6 +1,6 @@
 # 07. Español e inglés desde el principio
 
-**Fecha:** 28 dic 2026 · **Estado:** Vigente
+**Fecha:** 28 dic 2026 · **Estado:** Vigente, salvo cómo se guarda el contenido, que cambia en la [24](24-trece-tablas.md)
 
 ## El problema
 

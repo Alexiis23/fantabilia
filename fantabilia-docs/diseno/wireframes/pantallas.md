@@ -75,7 +75,7 @@ Se elige el mes y salen los destinos en su mejor momento.
 
 ### Guía de un destino
 
-`/guias/:lugar` · [Abrir el prototipo](prototipos/pantallas/guia-de-destino.html)
+`/guias/:zona` · [Abrir el prototipo](prototipos/pantallas/guia-de-destino.html)
 
 Datos prácticos y galería de «sus papeles», con filtro por obra y spoilers tapados.
 

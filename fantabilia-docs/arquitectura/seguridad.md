@@ -59,7 +59,7 @@ No se guardan nombre, teléfono, ubicación ni datos de pago.
 
 ## Huecos encontrados al revisar el diseño
 
-- **Recuperar la contraseña.** La pantalla de [entrar](../diseno/wireframes/pantallas.md#entrar-o-registrarse) lo ofrece, pero no está en los [requisitos](../producto/requisitos.md) ni en la [API](../api/README.md), y falta elegir con qué se envían los correos.
+- **Recuperar la contraseña.** La pantalla de [entrar](../diseno/wireframes/pantallas.md#entrar-o-registrarse) lo ofrece, pero no está en los [requisitos](../producto/requisitos.md) ni en la [API](../api/README.md), y falta elegir con qué se envían los correos. La tabla `token` ya está preparada.
 - **Teselas del mapa.** El proveedor recibe la IP de quien abre el mapa. Hay que decirlo en la política de privacidad.
 
 ## Derechos de la persona

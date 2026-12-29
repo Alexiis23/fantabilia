@@ -20,7 +20,7 @@ Los viajes pasan por tres estados: deseado, planeado y hecho. Los planeados sale
 
 **Un único estilo en lugar de uno por serie.** La primera idea era cambiar los colores según la película elegida. Al pensarlo me pareció poco serio y difícil de mantener, así que ahora hay [una sola paleta](album/13-una-sola-paleta.md) y la identidad de cada serie vendrá de sus fotos y su contenido.
 
-**Un modelo de datos más simple.** Una localización real aparece en varias producciones: Nueva Zelanda en El Señor de los Anillos y en El Hobbit, Dubrovnik en Juego de Tronos y en Star Wars. Por eso obras y lugares se relacionan muchos a muchos. El primer planteamiento, con escenas y lugares ficticios como entidades propias, resultaba demasiado complejo para el tiempo disponible y las fuentes externas no aportan esos datos. Ahora un único enlace, el [rodaje](album/06-obras-lugares-y-rodajes.md), guarda la escena y el nombre dentro de la historia.
+**Un modelo de datos más simple.** Una localización real aparece en varias producciones: Nueva Zelanda en El Señor de los Anillos y en El Hobbit, Dubrovnik en Juego de Tronos y en Star Wars. Por eso obras y lugares se relacionan muchos a muchos. El primer planteamiento, con escenas y lugares ficticios como entidades propias, resultaba demasiado complejo para el tiempo disponible y las fuentes externas no aportan esos datos. Ahora un único enlace, el [rodaje](album/06-obras-lugares-y-rodajes.md), guarda la escena y el nombre dentro de la historia. Más tarde, el esquema se quedó en [13 tablas](album/24-trece-tablas.md), con los dos idiomas en la misma fila.
 
 **Del alojamiento dentro de la web a los enlaces.** Airbnb no tiene API pública, así que la web enlaza a las plataformas de reserva en lugar de reservar por su cuenta. Está recogido en [las APIs gratuitas](album/09-apis-gratuitas.md).
 
@@ -71,7 +71,7 @@ La paleta se llama **Ciruela y oro**: un morado profundo con dorado sobre fondo 
 
 ## Siguiente paso
 
-Con todas las páginas dibujadas, falta aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño, poner fechas a la [planificación](producto/planificacion.md) y revisar los borradores de [datos](datos/README.md), [arquitectura](arquitectura/README.md) y [API](api/README.md). Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
+Con todas las páginas dibujadas, falta poner fechas a la [planificación](producto/planificacion.md) y revisar los borradores de [datos](datos/README.md), [arquitectura](arquitectura/README.md) y [API](api/README.md). Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
 
 ---
 
