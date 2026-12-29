@@ -27,6 +27,16 @@
   --fa-aviso: #6B4600;  --fa-aviso-fondo: #FFF1CC;
   --fa-error: #9B1C14;  --fa-error-fondo: #FCE8E6;
 
+  /* Mapa, de día y de noche */
+  --fa-mapa-agua: #B7A3D0;  --fa-mapa-agua-noche: #24153C;
+  --fa-mapa-suelo: #F4E8D8;  --fa-mapa-suelo-noche: #4A3563;
+  --fa-mapa-edificio: #E2CBB4;  --fa-mapa-edificio-noche: #5F4779;
+  --fa-mapa-verde: #D6D6B2;  --fa-mapa-verde-noche: #3D3A5C;
+  --fa-mapa-calle: #FFFFFF;  --fa-mapa-calle-noche: #7E659B;
+  --fa-mapa-avenida: #EBC987;  --fa-mapa-avenida-noche: #B08A55;
+  --fa-mapa-costa: #7B5C9C;  --fa-mapa-costa-noche: #8E6FB0;
+  --fa-mapa-contorno: #8B3A5A;  --fa-mapa-contorno-noche: #D9A441;
+
   /* Tipografía */
   --fa-fuente-titulo: "Fraunces", Georgia, serif;
   --fa-fuente-texto: "Inter", system-ui, sans-serif;

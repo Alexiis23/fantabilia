@@ -30,7 +30,7 @@
 
 ## Prueba con personas
 
-Antes de cerrar el diseño, pedir a 3 o 5 personas que monten un viaje con el [prototipo del recorrido](../diseno/wireframes/prototipos/6-recorrido.html), sin ayudarlas. Anotar dónde se paran, qué no entienden y si saben qué les falta por decidir.
+Antes de cerrar el diseño, pedir a 3 o 5 personas que monten un viaje con el [prototipo del planificador](../diseno/wireframes/prototipos/pantallas/planificador.html), sin ayudarlas. Anotar dónde se paran, qué no entienden y si saben qué les falta por decidir.
 
 ---
 

@@ -5,7 +5,7 @@ Todo lo que hay que saber del proyecto, ordenado por la pregunta que responde. S
 | Carpeta | Pregunta que responde | Estado |
 |---|---|---|
 | [Memoria](memoria.md) | ¿Qué es Fantabilia y cómo ha llegado hasta aquí? | Al día |
-| [Álbum](album/README.md) | ¿Por qué se decidió cada cosa? | Al día, falta cerrar la 17 y la 18 |
+| [Álbum](album/README.md) | ¿Por qué se decidió cada cosa? | Al día |
 | [Producto](producto/README.md) | ¿Qué hace la web y en qué orden se construye? | Borrador |
 | [Diseño](diseno/README.md) | ¿Cómo se ve y cómo se usa? | Al día |
 | [Datos](datos/README.md) | ¿Qué se guarda y de dónde sale? | Borrador |
@@ -43,18 +43,37 @@ fantabilia-docs/
 
 ## Lo que falta
 
-| Qué | De qué depende |
+### Antes de escribir código
+
+Son decisiones que cambian la estructura del proyecto. Cambiarlas después cuesta más.
+
+| N.º | Qué | Propuesta |
+|---|---|---|
+| 1 | Aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño y pasarlos a `esquema.sql` | Las cuatro propuestas de la tabla |
+| 2 | Cómo se protege el registro sin depender de reCAPTCHA ([21](album/21-panel-legales-y-404.md)) | Cloudflare Turnstile, tras revisar sus condiciones |
+| 3 | [Recuperar la contraseña](arquitectura/seguridad.md#huecos-encontrados-al-revisar-el-diseño): añadirlo a requisitos y API, y elegir el servicio de correo | Incluirlo como «Importante» |
+| 4 | Bootstrap y Tailwind a la vez, o solo uno ([03](album/03-las-herramientas.md)) | Solo Tailwind: el diseño nuevo es a medida y usa poco de Bootstrap |
+| 5 | Cómo se organiza el código: un repositorio o dos, versiones de Java y Spring Boot, Maven o Gradle, migraciones y textos en dos idiomas | Un repositorio con `front` y `back`, Maven, Flyway y Transloco |
+| 6 | Fechas y horas de la [planificación](producto/planificacion.md) | Contar hacia atrás desde la entrega |
+
+### Comprobar en la primera semana
+
+| Qué | Por qué |
 |---|---|
-| Elegir la versión definitiva del planificador ([17](album/17-propuestas-del-planificador.md) y [18](album/18-como-sugiere-la-ruta.md)) | Una decisión |
-| Fechas reales y horas en la [planificación](producto/planificacion.md) | La fecha de entrega |
-| Dónde se aloja el back ([11](album/11-donde-se-despliega.md)) | Una decisión |
-| Aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño | Una decisión |
-| Registro de quien no acepta reCAPTCHA ([21](album/21-panel-legales-y-404.md)) | Una decisión |
-| Resto de secciones del panel, y estados de carga y de error | Diseño |
-| Pasar el planificador al estilo de las pantallas nuevas | Elegir su versión |
-| Textos legales revisados | Los datos del titular y una revisión |
-| Capturas del inicio en móvil y tablet, y su menú actualizado | Diseño |
-| Resultados de las [pruebas](pruebas/README.md) | El código |
-| Guía de instalación y manual de uso | El código |
-| Licencia del código | Una decisión |
-| Conclusiones de la memoria | El final del proyecto |
+| Cuántos lugares de rodaje da Wikidata para las cuatro obras de la portada | Si son pocos, hay que completar a mano y cambia el calendario |
+| Una página vacía desplegada con SSR, back en Docker, base de datos y cookies | Obliga a elegir [dónde va el back](album/11-donde-se-despliega.md) |
+| Teselas del mapa con los colores propios ([22](album/22-el-planificador-y-su-mapa.md)) | Falta elegir proveedor |
+
+### Se puede hacer mientras se programa
+
+| Qué | Cuándo hace falta |
+|---|---|
+| Inicio con el estilo y el menú nuevos | Semana 2 |
+| Estados de carga, vacío y error, y versión de tablet | Con cada pantalla |
+| Resto de secciones del panel | Semana 7 |
+| Ilustraciones o fotos de los lugares que no tienen | Con el contenido real |
+| Textos en inglés | Con cada pantalla |
+| Textos legales revisados y logotipo oficial de TMDB | Antes de publicar |
+| Licencia del código | Antes de publicar |
+| Resultados de las [pruebas](pruebas/README.md), guía de instalación y manual de uso | Con el código |
+| Conclusiones de la memoria | Al final |

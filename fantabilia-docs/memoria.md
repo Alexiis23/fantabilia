@@ -26,7 +26,7 @@ Los viajes pasan por tres estados: deseado, planeado y hecho. Los planeados sale
 
 **Del enlace suelto a buscar dentro.** La web no vende ni cobra, pero tampoco se limita a poner enlaces: vuelos, alojamiento, comida y visitas se buscan y se filtran en Fantabilia, y solo se sale para comprar. Está en [el mapa de sitio y recorrido](album/16-mapa-de-sitio-y-recorrido.md).
 
-**El planificador, en el centro.** Empezó siendo un paso más y ahora es la pantalla principal. Se dibujaron [seis propuestas](album/17-propuestas-del-planificador.md) y un recorrido completo en el que [cada elección monta la ruta y cambia las sugerencias](album/18-como-sugiere-la-ruta.md). Falta elegir la versión definitiva.
+**El planificador, en el centro.** Empezó siendo un paso más y ahora es la pantalla principal. Se dibujaron [seis propuestas](album/17-propuestas-del-planificador.md) y un recorrido completo en el que [cada elección monta la ruta y cambia las sugerencias](album/18-como-sugiere-la-ruta.md). La versión definitiva une partes de todas, con [un mapa propio](album/22-el-planificador-y-su-mapa.md) que cambia de día a noche cuando se pasa de la vida real a la historia.
 
 **De fotografías a ilustraciones en la portada.** [La pantalla de inicio](album/15-pantalla-de-inicio.md) usa ilustraciones propias con la paleta del proyecto. Las guías siguen usando fotos con licencia libre.
 
@@ -71,7 +71,7 @@ La paleta se llama **Ciruela y oro**: un morado profundo con dorado sobre fondo 
 
 ## Siguiente paso
 
-Con todas las páginas dibujadas, falta elegir la versión definitiva del planificador, aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño, poner fechas a la [planificación](producto/planificacion.md) y revisar los borradores de [datos](datos/README.md), [arquitectura](arquitectura/README.md) y [API](api/README.md). Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
+Con todas las páginas dibujadas, falta aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño, poner fechas a la [planificación](producto/planificacion.md) y revisar los borradores de [datos](datos/README.md), [arquitectura](arquitectura/README.md) y [API](api/README.md). Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
 
 ---
 

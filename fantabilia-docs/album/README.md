@@ -22,11 +22,12 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 14 | [Spoilers y lugares sensibles](14-spoilers-y-lugares-sensibles.md) | 28 dic 2026 | Vigente |
 | 15 | [La pantalla de inicio](15-pantalla-de-inicio.md) | 28 dic 2026 | Vigente |
 | 16 | [Mapa de sitio y recorrido del viaje](16-mapa-de-sitio-y-recorrido.md) | 28 dic 2026 | Vigente |
-| 17 | [Propuestas para el planificador](17-propuestas-del-planificador.md) | 28 dic 2026 | En estudio |
-| 18 | [Cómo sugiere y monta la ruta](18-como-sugiere-la-ruta.md) | 28 dic 2026 | Propuesta |
+| 17 | [Propuestas para el planificador](17-propuestas-del-planificador.md) | 28 dic 2026 | Vigente, ampliada por la 22 |
+| 18 | [Cómo sugiere y monta la ruta](18-como-sugiere-la-ruta.md) | 28 dic 2026 | Vigente |
 | 19 | [Obras y guías](19-obras-y-guias.md) | 29 dic 2026 | Vigente |
 | 20 | [Viajes y cuenta](20-viajes-y-cuenta.md) | 29 dic 2026 | Vigente |
 | 21 | [Panel, páginas legales y 404](21-panel-legales-y-404.md) | 29 dic 2026 | Vigente |
+| 22 | [El planificador y su mapa](22-el-planificador-y-su-mapa.md) | 29 dic 2026 | Vigente |
 
 ---
 

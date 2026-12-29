@@ -1,6 +1,6 @@
 # 18. Cómo sugiere y monta la ruta el planificador
 
-**Fecha:** 28 dic 2026 · **Estado:** Propuesta
+**Fecha:** 28 dic 2026 · **Estado:** Vigente
 
 ## El problema
 
@@ -14,7 +14,7 @@ Al elegir una serie, el planificador tiene que sugerir sus sitios más populares
 
 ## La decisión
 
-**Paso a paso.** La persona siempre decide; el planificador propone. Se puede probar en el [prototipo del recorrido](../diseno/wireframes/prototipos/6-recorrido.html).
+**Paso a paso.** La persona siempre decide; el planificador propone. Se puede probar en el [prototipo del planificador](../diseno/wireframes/prototipos/pantallas/planificador.html).
 
 ```mermaid
 flowchart TD

@@ -1,0 +1,7 @@
+Mapas de Dubrovnik, Sevilla y Londres.
+
+Redibujados para este prototipo a partir de OpenStreetMap.
+© colaboradores de OpenStreetMap. Datos con licencia ODbL 1.0:
+https://www.openstreetmap.org/copyright
+
+Al enseñarlos hay que mantener la cita visible sobre el mapa.

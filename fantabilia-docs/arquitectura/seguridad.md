@@ -57,6 +57,11 @@ No se guardan nombre, teléfono, ubicación ni datos de pago.
 
 **Problema abierto con reCAPTCHA:** si alguien rechaza sus cookies, no puede registrarse. Hay que ofrecer otra vía o cambiar a Turnstile o hCaptcha, como ya apunta la decisión 10.
 
+## Huecos encontrados al revisar el diseño
+
+- **Recuperar la contraseña.** La pantalla de [entrar](../diseno/wireframes/pantallas.md#entrar-o-registrarse) lo ofrece, pero no está en los [requisitos](../producto/requisitos.md) ni en la [API](../api/README.md), y falta elegir con qué se envían los correos.
+- **Teselas del mapa.** El proveedor recibe la IP de quien abre el mapa. Hay que decirlo en la política de privacidad.
+
 ## Derechos de la persona
 
 Desde el perfil se podrán descargar los datos en un archivo, corregirlos y borrar la cuenta con todos sus viajes (RF-24).

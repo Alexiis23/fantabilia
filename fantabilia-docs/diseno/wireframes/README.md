@@ -5,15 +5,15 @@ Cómo se ve cada página de la web. Hay capturas en color y en blanco y negro, y
 | Documento | Qué hay |
 |---|---|
 | [Pantallas elegidas](pantallas.md) | El diseño que se va a construir, página a página |
-| [Planificador](planificador.md) | Seis propuestas y el recorrido completo. Falta elegir |
+| [Propuestas del planificador](planificador.md) | Las seis versiones y el recorrido que se probaron |
 | [Propuestas que se compararon](propuestas.md) | Las versiones que se dibujaron antes de decidir |
 
 ## Estado de cada página
 
 | Página | Diseño | Prototipo | Decisión |
 |---|---|---|---|
-| Inicio | Elegido, falta actualizar el menú | [Figma](https://www.figma.com/design/lnaqyD5VlCjUx1KYVi0cvH) | [15](../../album/15-pantalla-de-inicio.md) |
-| Planificador | En estudio | [Recorrido](prototipos/6-recorrido.html) y [seis propuestas](planificador.md) | [17](../../album/17-propuestas-del-planificador.md) y [18](../../album/18-como-sugiere-la-ruta.md) |
+| Inicio | Elegido, falta el menú nuevo y llevarlo al estilo de las demás | [Figma](https://www.figma.com/design/lnaqyD5VlCjUx1KYVi0cvH) | [15](../../album/15-pantalla-de-inicio.md) |
+| Planificador | Elegido | [Empezar](prototipos/pantallas/planificador.html) y [tu ruta](prototipos/pantallas/planificador-ruta.html) | [22](../../album/22-el-planificador-y-su-mapa.md) |
 | Obras | Elegido | [Abrir](prototipos/pantallas/obras.html) | [19](../../album/19-obras-y-guias.md) |
 | Ficha de una obra | Elegido | [Abrir](prototipos/pantallas/ficha-de-obra.html) | [19](../../album/19-obras-y-guias.md) |
 | Guías | Elegido | [Abrir](prototipos/pantallas/guias.html) | [19](../../album/19-obras-y-guias.md) |
@@ -36,6 +36,7 @@ Para todas falta dibujar los estados de carga y de error, la versión de tablet 
 Descarga el repositorio y abre en el navegador cualquier archivo `.html` de la carpeta [`prototipos`](prototipos). No hay que instalar nada. Las pantallas elegidas están en `prototipos/pantallas` y se enlazan entre sí: se puede empezar por `obras.html`. Si añades `?wireframe=1` al final de la dirección, la página se ve en blanco y negro.
 
 - Los viajes, fechas, precios, restaurantes y hoteles son **de ejemplo**, y las posiciones del mapa son aproximadas.
+- Los mapas de las pantallas elegidas están redibujados a partir de OpenStreetMap, con licencia ODbL. La cita sobre el mapa no se puede quitar.
 - Los textos entre corchetes son datos que faltan.
 - Nada se guarda al cerrar la página.
 - `prototipo.js` es un motor mínimo solo para enseñar el diseño. No es código de la web, que se hará en Angular.
@@ -52,7 +53,7 @@ wireframes/
 │   ├── planificador/    color y blanco-y-negro
 │   └── propuestas/      las que se compararon
 └── prototipos/
-    ├── pantallas/       las elegidas, con sus ilustraciones
+    ├── pantallas/       las elegidas, con sus ilustraciones y sus mapas
     └── 0-columnas.html … 6-recorrido.html
 ```
 

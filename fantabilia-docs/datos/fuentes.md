@@ -16,6 +16,7 @@ Las condiciones marcadas como **consultadas** se revisaron el 29 de diciembre de
 | Fuente | Para qué | Condiciones | Revisión |
 |---|---|---|---|
 | Nominatim | Buscar direcciones | Una petición por segundo **para toda la web**, no por persona. Hay que identificarse, citar a OpenStreetMap y guardar en caché. **Prohíbe autocompletar mientras se escribe** | [Consultada](https://operations.osmfoundation.org/policies/nominatim/) |
+| Teselas del mapa | Fondo del mapa en MapLibre | **Falta elegir proveedor.** Tiene que dar teselas vectoriales, permitir estilo propio y citar a OpenStreetMap. El navegador las pide directamente, así que el proveedor ve la IP de la persona | Por revisar |
 | Overpass | Restaurantes y alojamientos cercanos | Datos de OpenStreetMap, con cita. Falta mirar los límites | Por revisar |
 | Open-Meteo | Clima | Sin clave. Menos de 10.000 peticiones al día y solo uso no comercial. Licencia CC BY 4.0, con cita | [Consultada](https://open-meteo.com/en/terms) |
 | Frankfurter | Cambio de moneda | Datos del Banco Central Europeo | Por revisar |

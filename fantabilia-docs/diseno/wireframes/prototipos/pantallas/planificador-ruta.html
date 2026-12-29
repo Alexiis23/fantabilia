@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador, tu ruta · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72;color:#fff}
+.pieza{color:#2A1B33;text-decoration:none;display:block}.pieza:hover{color:#4E2A72}.marco>img{transition:scale 250ms ease-out}.pieza:hover .marco>img{scale:1.04}
+.num{container-type:inline-size;position:relative;display:block;overflow:hidden;aspect-ratio:3/4}.num>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:var(--o)}.num>img.baja{height:74%}.num>b{position:absolute;left:5cqw;right:5cqw;top:5cqw;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:var(--f);line-height:.92;letter-spacing:-.035em}
+.est{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.cam{height:52px;box-sizing:border-box;width:100%;padding:0 16px;border:1px solid #7A6A82;border-radius:8px;background:#fff;color:#2A1B33;font-size:16px}
+.pes{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;color:#2A1B33;font-size:17px;font-weight:600}.lin{align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#4E2A72;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.frase{font-weight:600;font-size:76px;line-height:1.22;letter-spacing:-.03em;color:#2A1B33;max-width:15.5em}.hue{appearance:none;-webkit-appearance:none;field-sizing:content;max-width:100%;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1em;line-height:1.15;letter-spacing:inherit;color:#4E2A72;background:transparent;border:0;border-bottom:5px solid #D9A441;border-radius:0;padding:0 .5em 0 .04em;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E2A72' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0 top 58%;background-size:.4em}.hue:hover{background-color:#EDE4F3}.hue option{font-family:Inter,sans-serif;font-size:18px;color:#2A1B33}
+.pai{height:540px;overflow:hidden;background:#E0D2C6}.pai img{display:block;width:100%;height:100%;object-fit:cover}
+.cab{position:relative;height:380px;overflow:hidden;background:#3B1E58}.cie{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 500ms ease-in-out}.rotu{position:absolute;left:0;bottom:0;background:#2A1B33;color:#fff;padding:22px 40px 18px max(24px,calc((100vw - 1140px)/2));max-width:100%;box-sizing:border-box}.t1{font-weight:700;font-size:72px;line-height:1;letter-spacing:-.04em}
+.dos{position:absolute;right:max(24px,calc((100vw - 1140px)/2));bottom:24px;display:flex;border:2px solid #2A1B33;border-radius:999px;overflow:hidden}.dos button{min-height:44px;padding:0 20px;border:0;font-size:15px;font-weight:600}
+.barra{position:sticky;top:0;z-index:20;background:#2A1B33;color:#fff;border-top:1px solid #5C4A66}.dias{display:flex;gap:28px;flex:1 1 auto;overflow-x:auto}.dias button{flex:none;min-height:72px;padding:8px 4px 6px;border:0;border-bottom:4px solid transparent;background:transparent;text-align:left}.acc{display:flex;gap:10px;padding:10px 0}
+.vistas{display:none;gap:28px;border-bottom:1px solid #D9CBBF}.vistas button{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;color:#2A1B33;font-size:17px;font-weight:600}
+.mesa{max-width:1188px;margin:0 auto;box-sizing:border-box;padding:48px 24px 80px;display:flex;gap:48px;align-items:flex-start}.ruta{flex:1 1 0;min-width:0}.mas{flex:0 0 400px;background:#F1E7DD}
+.paso{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 20px;padding-bottom:20px}.mom{font-weight:600;color:#8B3A5A;padding-top:12px;border-top:2px solid #2A1B33}.mom:empty{border-color:transparent}
+.visita{display:flex;background:#fff;border:1px solid #D9CBBF;cursor:grab}.ima{position:relative;flex:0 0 240px;min-height:216px;overflow:hidden;background:#E0D2C6}.lle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.letra{display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700;color:#D9A441;font-size:120px;line-height:1}.nume{position:absolute;left:0;top:0;min-width:48px;height:48px;display:grid;place-items:center;background:#D9A441;color:#2A1B33;font-weight:700;font-size:26px}.datos{flex:1 1 0;min-width:0;padding:18px 20px 16px 24px;display:flex;flex-direction:column;gap:4px}.mandos{display:flex;gap:8px;margin-top:auto;padding-top:14px}.ico{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #7A6A82;border-radius:8px;background:#fff;color:#4E2A72}.ico:hover:enabled{background:#EDE4F3}
+.come{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px 14px 20px;background:#F1E7DD}.libre{background:transparent;border:1px dashed #7A6A82}.idea{flex:1 1 220px;min-height:56px;padding:8px 16px;border:1px solid #4E2A72;border-radius:8px;background:#fff;text-align:left;font-size:16px;line-height:1.35}.idea:hover{background:#EDE4F3}
+.nada{padding:48px 32px;border:1px dashed #7A6A82}.fuera{margin-left:104px;padding:18px 20px;border:1px solid #6B4600;background:#FFF1CC;color:#6B4600;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mapw{position:relative;user-select:none;-webkit-user-select:none}.mapa{position:relative;height:520px;overflow:hidden;cursor:grab;touch-action:pan-y}.mapa:active{cursor:grabbing}.pla{position:absolute;left:0;top:0;width:1480px;height:auto;max-width:none;transform-origin:0 0;transition:opacity 250ms}.det{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.rut{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.agu,.tra{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}.agu{font-style:italic;font-size:21px;letter-spacing:.04em}.tra{padding:0 10px;border-radius:999px;background:#2A1B33;color:#fff;font-size:14px;font-weight:600;line-height:26px;z-index:3}
+.pin{position:absolute;left:-24px;top:-24px;width:48px;height:48px;padding:0;border:0;background:transparent;display:grid;place-items:center}.pin>span:first-child{display:grid;place-items:center;box-sizing:border-box;border-radius:50%;overflow:hidden;font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1;box-shadow:0 3px 10px rgba(42,27,51,.4)}.pin:hover>span:first-child{scale:1.1}.par{width:46px;height:46px;background:#D9A441;color:#2A1B33;border:3px solid #2A1B33;font-size:22px}.fot{width:44px;height:44px;background:#4E2A72;color:#D9A441;border:3px solid #fff;font-size:20px}.fot img{width:100%;height:100%;object-fit:cover;display:block}.pto{width:18px;height:18px;background:#fff;border:4px solid #4E2A72}.pto.dia{background:#4E2A72;border-color:#fff}.pin:focus-visible{outline-offset:0;border-radius:50%}
+.nom{position:absolute;left:50%;top:50px;translate:-50% 0;padding:3px 10px;background:#FBF6EE;color:#2A1B33;font-size:14px;font-weight:600;line-height:20px;white-space:nowrap;box-shadow:0 2px 6px rgba(42,27,51,.3)}
+.ctl{position:absolute;top:20px;left:max(24px,calc((100vw - 1140px)/2));display:flex;gap:10px;align-items:flex-start;z-index:6}.zoo{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #7A6A82;background:#FBF6EE;color:#4E2A72}.zoo+.zoo{border-top:0}.zoo:hover{background:#EDE4F3}
+.pie{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:16px;padding:4px 12px 4px max(24px,calc((100vw - 1140px)/2));background:rgba(251,246,238,.92);font-size:14px;z-index:6}.esca{border:solid #2A1B33;border-width:0 2px 2px;line-height:1.3;text-align:center;white-space:nowrap}
+.tarj{position:absolute;right:max(24px,calc((100vw - 1140px)/2));top:24px;width:300px;background:#FBF6EE;box-shadow:0 16px 40px rgba(42,27,51,.35);z-index:7}.tfo{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 60%}.tfo.letra{display:grid;font-size:90px}
+.sug{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #D9CBBF}.sug:last-child{border:0}.mini{flex:none;width:68px;height:68px;object-fit:cover}.mini.letra{font-size:38px}
+.suma{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:32px;margin-top:36px}.suma>li{border-top:2px solid #2A1B33}.suma button{width:100%;min-height:76px;padding:14px 0 10px;border:0;background:transparent;color:#2A1B33;text-align:left;font-size:16px}.suma button:hover{color:#4E2A72}
+@media (max-width:900px){.frase{font-size:37px;line-height:1.32}.hue{border-bottom-width:4px}.pai{height:300px}.t1{font-size:46px}.cab{height:auto;display:flex;flex-direction:column}.cab:before{content:"";height:200px}.rotu{position:relative;padding:18px 24px 8px}.dos{position:absolute;top:16px;right:24px;bottom:auto}.dias{flex:1 1 100%;gap:22px}.dias button{min-height:60px}.acc{padding:4px 0 10px;width:100%}.acc .b{flex:1 1 0}.vistas{display:flex;margin-top:12px}.mesa{flex-direction:column;padding-bottom:56px}.mapa{height:380px}.tarj{position:static;width:auto;box-shadow:none;background:#F1E7DD;display:flex}.tarj .tfo{flex:0 0 116px;width:116px;height:auto;min-height:150px}.tarj>div:last-child{flex:1 1 0;min-width:0}.pie{bottom:auto;top:350px;padding-left:12px;font-size:14px}.ctl{left:12px;top:12px}.lar{display:none}.pie{white-space:nowrap}.ruta,.mas{flex:none;width:100%}.mesa[data-vista=ruta] .mas,.mesa[data-vista=mas] .ruta{display:none}.paso{grid-template-columns:minmax(0,1fr)}.mom{padding:8px 0}.mom:empty{display:none}.visita{flex-direction:column}.ima{flex:none;height:180px;min-height:0}.fuera{margin-left:0}.mandos{padding-top:12px}.datos{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+<header style="max-width: 1188px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="obras.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 28px; text-decoration: none">Fantabilia</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 28px; flex-grow: 1"><a href="obras.html">Obras</a><a href="guias.html">Guías</a><a href="viajes.html">Viajes</a><a href="planificador.html" aria-current="page">Planificador</a><a href="viajes-guardados.html">Mis viajes</a></nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button aria-pressed="true" style="min-width: 48px; height: 44px; border: 0; background: #4E2A72; color: #fff; font-weight: 600; font-size: 15px">ES</button><button aria-pressed="false" style="min-width: 48px; height: 44px; border: 0; background: transparent; color: #4E2A72; font-weight: 600; font-size: 15px">EN</button></div>
+<a class="b b1" href="entrar.html">Entrar</a>
+</header>
+
+<main>
+<sc-if value="{{ eligiendo }}">
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 72px 24px 56px"><h1 class="serif frase">Quiero pisar <select class="hue" aria-label="Serie o película" value="{{ s_obra }}" onChange="{{ f_obra }}"><option value="got">Juego de Tronos</option><option value="hp">Harry Potter</option></select> en <sc-if value="{{ esGot }}"><select class="hue" aria-label="Destino" value="{{ s_zona }}" onChange="{{ f_zona }}"><option value="dbv">Dubrovnik</option><option value="svq">Sevilla</option></select></sc-if><sc-if value="{{ esHp }}"><select class="hue" aria-label="Destino" value="{{ s_zona }}" onChange="{{ f_zona }}"><option value="lon">Londres</option></select></sc-if> durante <select class="hue" aria-label="Días" value="{{ s_n }}" onChange="{{ f_n }}"><option value="2">2 días</option><option value="3">3 días</option><option value="4">4 días</option></select>, a ritmo <select class="hue" aria-label="Ritmo" value="{{ s_ritmo }}" onChange="{{ f_ritmo }}"><option value="2">tranquilo</option><option value="3">equilibrado</option><option value="4">intenso</option></select>.</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px"><button class="b b1" onClick="{{ empezar }}" style="min-height: 56px; padding: 0 36px; font-size: 18px">{{ textoEmpezar }}</button><p style="max-width: 44ch; color: #5C4A66">{{ cuantos }}</p></div></section>
+<section aria-hidden="true" class="pai"><img src="{{ z.g }}" alt="" style="object-position: {{ z.pos }}"></section></sc-if><sc-if value="{{ planeando }}">
+<section class="cab"><img src="{{ z.g }}" alt="" class="cie" style="object-position: {{ z.pos }}"><img src="{{ z.gn }}" alt="" class="cie" style="object-position: {{ z.pos }}; opacity: {{ noche }}; filter: {{ filtro }}">
+<div class="osc rotu"><h1 class="serif t1">{{ titulo }}</h1><p style="font-size: 18px">{{ resumen }} <button class="lin" onClick="{{ cambiar }}" style="color: #fff; display: inline; min-height: 32px">Cambiar</button></p></div>
+<div role="group" aria-label="Qué nombres ves" class="dos"><button onClick="{{ verReal }}" aria-pressed="{{ real }}" style="background: {{ f1 }}; color: {{ c1 }}">En la vida real</button><button onClick="{{ verSerie }}" aria-pressed="{{ serie }}" style="background: {{ f2 }}; color: {{ c2 }}">En la historia</button></div></section>
+<div class="osc barra"><div style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px"><div role="group" aria-label="Días del viaje" class="dias"><sc-for list="{{ dias }}" as="d"><button onClick="{{ d.f }}" onDragOver="{{ d.encima }}" onDrop="{{ d.soltar }}" aria-pressed="{{ d.on }}" style="border-color: {{ d.raya }}; color: {{ d.c }}"><span class="serif" style="display: block; font-weight: 600; font-size: 22px; line-height: 1.2">{{ d.t }}</span><span style="display: block; font-size: 14px">{{ d.s }}</span></button></sc-for></div>
+<div class="acc"><button class="b bc" onClick="{{ deshacer }}" disabled="{{ sinHist }}" style="min-height: 44px; padding: 0 20px; opacity: {{ oDes }}">Deshacer</button><button class="b b3" onClick="{{ guardar }}" style="min-height: 44px; padding: 0 24px">Guardar viaje</button></div></div></div>
+<div style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 14px 24px"><p role="status" style="min-height: 26px; font-weight: 600; color: #4E2A72">{{ msg }}</p></div>
+<section aria-label="Mapa" class="mapw"><div class="mapa" style="background: {{ m.mar }}"><img src="{{ m.g }}" alt="" draggable="false" class="pla" style="transform: {{ m.tg }}"><img src="{{ m.c }}" alt="" draggable="false" class="pla det" style="transform: {{ m.tc }}; opacity: {{ m.oc }}">
+<sc-for list="{{ m.aguas }}" as="a"><span aria-hidden="true" class="serif agu" style="transform: {{ a.t }}; color: {{ m.tinta }}">{{ a.n }}</span></sc-for>
+<svg aria-hidden="true" class="rut"><polyline points="{{ m.linea }}" fill="none" stroke="{{ m.borde }}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="{{ m.linea }}" fill="none" stroke="#D9A441" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 11"></polyline></svg>
+<sc-for list="{{ m.tramos }}" as="t"><span aria-hidden="true" class="tra" style="transform: {{ t.t }}">{{ t.d }}</span></sc-for>
+<sc-for list="{{ m.pines }}" as="p"><button onClick="{{ p.f }}" aria-label="{{ p.n }}" aria-pressed="{{ p.on }}" class="pin" style="transform: {{ p.t }}; z-index: {{ p.z }}"><span class="{{ p.k }}" style="outline: {{ p.ol }}"><sc-if value="{{ p.foto }}"><img src="{{ p.img }}" alt="" draggable="false"></sc-if>{{ p.tx }}</span><sc-if value="{{ p.rot }}"><span class="nom">{{ p.a }}</span></sc-if></button></sc-for></div>
+<div class="ctl"><div style="display: flex; flex-direction: column"><button onClick="{{ m.mas }}" aria-label="Acercar el mapa" class="zoo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></button><button onClick="{{ m.menos }}" aria-label="Alejar el mapa" class="zoo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></svg></button></div><sc-if value="{{ m.hayDia }}"><button onClick="{{ m.todo }}" class="zoo" style="width: auto; padding: 0 16px; font-weight: 600; font-size: 15px">{{ m.ttodo }}</button></sc-if></div>
+<div class="pie"><span aria-hidden="true" class="esca" style="width: {{ m.escW }}">{{ m.escT }}</span><span><span class="lar">Mapa: </span>© <span class="lar">colaboradores de </span><a href="https://www.openstreetmap.org/copyright" style="color: #2A1B33">OpenStreetMap</a></span></div>
+<div class="tarj" aria-live="polite"><sc-if value="{{ pt.img }}"><img src="{{ pt.img }}" alt="" class="tfo"></sc-if><sc-if value="{{ pt.sin }}"><span aria-hidden="true" class="tfo letra" style="background: {{ pt.tono }}">{{ pt.ini }}</span></sc-if><div style="padding: 14px 18px 18px"><p style="font-size: 14px; font-weight: 600; color: #5C4A66">{{ pt.e }}</p><p class="serif" style="font-weight: 600; font-size: 25px; line-height: 1.12; margin-top: 2px">{{ pt.a }}</p><p style="color: #8B3A5A; font-weight: 600">{{ pt.b }}</p><p style="font-size: 15px; color: #5C4A66">{{ pt.d }}</p><sc-if value="{{ pt.libre }}"><button class="b b1" onClick="{{ pt.f }}" style="min-height: 44px; width: 100%; margin-top: 12px">Añadir a la ruta</button></sc-if></div></div></section>
+<div style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 0 24px"><div role="group" aria-label="Qué quieres ver" class="vistas"><button onClick="{{ vRuta }}" aria-pressed="{{ enRuta }}" style="border-color: {{ r1 }}">Tu ruta</button><button onClick="{{ vMas }}" aria-pressed="{{ enMas }}" style="border-color: {{ r2 }}">Añadir sitios</button></div></div>
+<div data-vista="{{ vista }}" class="mesa">
+<section aria-label="Tu ruta" class="ruta"><sc-if value="{{ vacio }}"><div class="nada"><p class="serif" style="font-weight: 600; font-size: 32px; line-height: 1.15">Este día está en blanco</p><p style="margin-top: 8px; max-width: 46ch">{{ vacioTxt }}</p></div></sc-if>
+<ol><sc-for list="{{ pasos }}" as="p"><li class="paso"><p class="mom">{{ p.m }}</p>
+<sc-if value="{{ p.visita }}"><article class="visita" draggable="true" onDragStart="{{ p.coger }}"><span class="ima"><sc-if value="{{ p.img }}"><img src="{{ p.img }}" alt="" class="lle"></sc-if><sc-if value="{{ p.sin }}"><span aria-hidden="true" class="lle letra" style="background: {{ p.tono }}">{{ p.ini }}</span></sc-if><span class="serif nume">{{ p.i }}</span></span><div class="datos"><h2 class="serif" style="font-weight: 600; font-size: 29px; line-height: 1.1; letter-spacing: -.015em">{{ p.a }}</h2><p style="color: #8B3A5A; font-weight: 600">{{ p.b }}</p><p style="color: #5C4A66; font-size: 15px">{{ p.d }}</p>
+<div class="mandos"><button onClick="{{ p.sube }}" disabled="{{ p.primera }}" aria-label="Poner antes {{ p.n }}" class="ico" style="opacity: {{ p.o1 }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button onClick="{{ p.baja }}" disabled="{{ p.ultima }}" aria-label="Poner después {{ p.n }}" class="ico" style="opacity: {{ p.o2 }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></button><sc-if value="{{ p.c2 }}"><select value="{{ p.dia }}" onChange="{{ p.mover }}" aria-label="Día de {{ p.n }}" class="cam" style="width: 104px; height: 44px; padding: 0 10px"><option value="0">Día 1</option><option value="1">Día 2</option></select></sc-if><sc-if value="{{ p.c3 }}"><select value="{{ p.dia }}" onChange="{{ p.mover }}" aria-label="Día de {{ p.n }}" class="cam" style="width: 104px; height: 44px; padding: 0 10px"><option value="0">Día 1</option><option value="1">Día 2</option><option value="2">Día 3</option></select></sc-if><sc-if value="{{ p.c4 }}"><select value="{{ p.dia }}" onChange="{{ p.mover }}" aria-label="Día de {{ p.n }}" class="cam" style="width: 104px; height: 44px; padding: 0 10px"><option value="0">Día 1</option><option value="1">Día 2</option><option value="2">Día 3</option><option value="3">Día 4</option></select></sc-if><button onClick="{{ p.quita }}" aria-label="Quitar {{ p.n }}" class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div></article></sc-if>
+<sc-if value="{{ p.mesa }}"><div class="come"><div style="flex: 1 1 220px"><p style="font-weight: 600">{{ p.a }}</p><p style="color: #5C4A66; font-size: 15px">{{ p.d }}</p></div><button onClick="{{ p.quita }}" aria-label="Quitar {{ p.a }}" class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
+<sc-if value="{{ p.hueco }}"><div class="come libre"><p style="flex: 1 1 100%; font-weight: 600">{{ p.a }}</p><sc-for list="{{ p.ideas }}" as="i"><button onClick="{{ i.f }}" class="idea"><span style="display: block; font-weight: 600; color: #4E2A72">{{ i.n }}</span><span style="font-size: 14px; color: #5C4A66">{{ i.d }}</span></button></sc-for></div></sc-if></li></sc-for></ol>
+<sc-if value="{{ hayFuera }}"><div class="fuera"><p style="font-weight: 600">Por colocar</p><p style="font-size: 15px">No caben con este ritmo. Puedes ponerlos en el día que estás viendo.</p><sc-for list="{{ fuera }}" as="x"><button class="b b2" onClick="{{ x.f }}" style="min-height: 44px; padding: 0 18px; font-size: 15px">{{ x.t }}</button></sc-for></div></sc-if></section>
+<aside aria-label="Añadir sitios" class="mas"><div style="padding: 12px 24px 28px"><div role="group" aria-label="Qué buscas" style="display: flex; gap: 24px; border-bottom: 1px solid #C9B8A9"><sc-for list="{{ tabs }}" as="t"><button onClick="{{ t.f }}" aria-pressed="{{ t.on }}" class="pes" style="border-color: {{ t.raya }}">{{ t.t }}</button></sc-for></div>
+<h2 class="serif" style="font-weight: 600; font-size: 27px; line-height: 1.15; margin-top: 20px">{{ tit }}</h2><p style="font-size: 15px; color: #5C4A66">{{ sub }}</p>
+<sc-if value="{{ esVuelo }}"><div style="margin-top: 14px"><label for="ori" style="font-weight: 600">Sales de</label><select id="ori" class="cam" value="{{ origen }}" onChange="{{ setOrigen }}" style="height: 44px; margin-top: 6px"><option value="0">Madrid</option><option value="1">Barcelona</option></select></div></sc-if>
+<ul style="margin-top: 10px"><sc-for list="{{ lista }}" as="l"><li class="sug"><sc-if value="{{ l.foto }}"><sc-if value="{{ l.img }}"><img src="{{ l.img }}" alt="" class="mini"></sc-if><sc-if value="{{ l.sin }}"><span aria-hidden="true" class="mini letra" style="background: {{ l.tono }}">{{ l.ini }}</span></sc-if></sc-if><div style="flex: 1 1 0; min-width: 0"><p style="font-weight: 600; line-height: 1.3">{{ l.a }}</p><p style="font-size: 15px; line-height: 1.35; color: #8B3A5A">{{ l.b }}</p><p style="font-size: 14px; line-height: 1.4; color: #5C4A66">{{ l.d }}</p></div><button onClick="{{ l.f }}" aria-label="{{ l.aria }}" class="b b2" style="min-height: 44px; padding: 0 16px; font-size: 15px; background: {{ l.bg }}; color: {{ l.c }}">{{ l.t }}</button></li></sc-for></ul><sc-if value="{{ nada }}"><p style="padding: 16px 0">{{ nadaTxt }}</p></sc-if></div></aside></div>
+<section style="background: #EDE4F3"><div style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 64px 24px 72px"><div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px"><h2 class="serif" style="font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -.03em; color: #4E2A72">El viaje entero</h2><button class="b b2" onClick="{{ reordenar }}">Buscar un orden más corto</button></div>
+<ol class="suma"><sc-for list="{{ sumario }}" as="d"><li><button onClick="{{ d.f }}"><span class="serif" style="display: block; font-weight: 600; font-size: 27px; line-height: 1.2">{{ d.t }}</span><span style="display: block; color: #5C4A66">{{ d.s }}</span></button><ul><sc-for list="{{ d.v }}" as="v"><li style="padding: 8px 0; border-bottom: 1px solid #C9B8D8">{{ v.n }}</li></sc-for></ul></li></sc-for><li><p class="serif" style="font-weight: 600; font-size: 27px; line-height: 1.2; padding-top: 14px">Lo demás</p><dl style="margin-top: 26px"><dt style="font-weight: 600">Dormir</dt><dd style="padding-bottom: 10px">{{ cama }}</dd><dt style="font-weight: 600">Vuelo</dt><dd>{{ vuelo }}</dd></dl></li></ol>
+<p style="margin-top: 40px; font-size: 14px; color: #5C4A66">Restaurantes, alojamientos y precios de ejemplo. Distancias en línea recta. Ilustraciones: Fantabilia.</p></div></section></sc-if>
+</main>
+
+<footer class="osc" style="background: #4E2A72; color: #fff">
+<div style="max-width: 1188px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px">Fantabilia</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 0 24px; flex-grow: 1; font-size: 15px"><a href="legales.html#aviso" style="color: #fff; padding: 11px 0">Aviso legal</a><a href="legales.html#privacidad" style="color: #fff; padding: 11px 0">Privacidad</a><a href="legales.html#cookies" style="color: #fff; padding: 11px 0">Cookies</a><a href="legales.html#creditos" style="color: #fff; padding: 11px 0">Créditos de imágenes</a></nav>
+</div>
+</footer>
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+function km(a, b) {
+  const r = Math.PI / 180, x = (b.lo - a.lo) * r * Math.cos((a.la + b.la) / 2 * r), y = (b.la - a.la) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+function dist(k) { return k < 1 ? Math.max(10, Math.round(k * 100) * 10) + ' m' : k.toFixed(k < 20 ? 1 : 0).replace('.', ',') + ' km'; }
+
+const OBRAS = {
+  got: { t: 'Juego de Tronos', z: {
+    dbv: { t: 'Dubrovnik', h: 'Desembarco del Rey', g: 'ilustraciones/dubrovnik.svg', gn: 'ilustraciones/dubrovnik-noche.svg', pos: '50% 14%', v: [[120, 190], [110, 170]], a: 'Dubrovnik (DBV)', l: [
+      ['pil', 'Puerta de Pile', 'Desembarco del Rey', 0.9, 42.6417, 18.10685], ['lov', 'Fuerte Lovrijenac', 'Fortaleza Roja', 0.95, 42.6408, 18.10424], ['min', 'Torre Minčeta', 'Qarth', 0.8, 42.64297, 18.10844],
+      ['jes', 'Escalera de los Jesuitas', 'Desembarco del Rey', 0.85, 42.6396, 18.10938], ['rec', 'Palacio del Rector', 'Qarth', 0.7, 42.6404, 18.1106], ['lok', 'Isla de Lokrum', 'Qarth', 0.75, 42.6246, 18.1235],
+      ['str', 'Calle Stradun', '', 0.88, 42.64131, 18.10923], ['sju', 'Fuerte de San Juan', '', 0.5, 42.64002, 18.11238], ['tel', 'Teleférico del monte Srđ', '', 0.72, 42.64308, 18.11165], ['ban', 'Playa de Banje', '', 0.6, 42.6416, 18.1163]] },
+    svq: { t: 'Sevilla', h: 'Dorne', g: 'ilustraciones/alcazar.svg', gn: 'ilustraciones/alcazar-noche.svg', pos: '50% 60%', v: [[45, 95], [40, 90]], a: 'Sevilla (SVQ)', l: [
+      ['alc', 'Real Alcázar', 'Jardines del Agua', 0.97, 37.3831, -5.9902], ['ita', 'Ruinas de Itálica', 'Pozo Dragón', 0.7, 37.444, -6.0468], ['ata', 'Reales Atarazanas', 'Fortaleza Roja', 0.45, 37.3842, -5.9953],
+      ['gir', 'Catedral y Giralda', '', 0.95, 37.3861, -5.9926], ['esp', 'Plaza de España', '', 0.93, 37.3772, -5.9869], ['oro', 'Torre del Oro', '', 0.75, 37.3824, -5.9963], ['set', 'Setas de Sevilla', '', 0.7, 37.3933, -5.9917]] } } },
+  hp: { t: 'Harry Potter', z: {
+    lon: { t: 'Londres', h: 'Callejón Diagon', g: 'ilustraciones/leadenhall.svg', gn: 'ilustraciones/leadenhall.svg', pos: '50% 62%', v: [[60, 140], [50, 130]], a: 'Londres (varios)', l: [
+      ['kin', 'Estación de King’s Cross', 'Andén 9 y 3/4', 0.95, 51.532, -0.1233], ['lea', 'Leadenhall Market', 'Callejón Diagon', 0.8, 51.5128, -0.0835], ['mil', 'Puente del Milenio', 'Puente del Milenio', 0.82, 51.5095, -0.0985],
+      ['aus', 'Australia House', 'Banco Gringotts', 0.5, 51.513, -0.1155], ['zoo', 'Zoo de Londres', 'Casa de los reptiles', 0.7, 51.5353, -0.1534], ['pau', 'Catedral de San Pablo', 'Escalera de Hogwarts', 0.9, 51.5138, -0.0984],
+      ['tor', 'Torre de Londres', '', 0.94, 51.5081, -0.0759], ['cov', 'Covent Garden', '', 0.78, 51.5117, -0.124], ['bri', 'Museo Británico', '', 0.96, 51.5194, -0.127]] } } }
+};
+const GEO = {"dbvc": [0.5502837391, 0.3688002294, 4.41074e-05, 1.90735e-05], "dbvg": [0.550129913, 0.3687564158, 0.0003528595, 0.0001525879], "svqc": [0.4832649565, 0.3878500178, 0.0001764297, 7.62939e-05], "svqg": [0.4829153815, 0.387632466, 0.000705719, 0.0003051758], "lonc": [0.4996205121, 0.3324585143, 0.0001764297, 7.62939e-05], "long": [0.4994993574, 0.3323897161, 0.0003528595, 0.0001525879]};
+const PLANO = { dbv_cd: 'mapas/dubrovnik-ciudad-dia.webp', dbv_cn: 'mapas/dubrovnik-ciudad-noche.webp', dbv_gd: 'mapas/dubrovnik-zona-dia.webp', dbv_gn: 'mapas/dubrovnik-zona-noche.webp', svq_cd: 'mapas/sevilla-ciudad-dia.webp', svq_cn: 'mapas/sevilla-ciudad-noche.webp', svq_gd: 'mapas/sevilla-zona-dia.webp', svq_gn: 'mapas/sevilla-zona-noche.webp', lon_cd: 'mapas/londres-ciudad-dia.webp', lon_cn: 'mapas/londres-ciudad-noche.webp', lon_gd: 'mapas/londres-zona-dia.webp', lon_gn: 'mapas/londres-zona-noche.webp' };
+const AGUAS = { dbv: [['Mar Adriático', 42.6382, 18.1155], ['Mar Adriático', 42.6275, 18.103]], svq: [['Guadalquivir', 37.3887, -6.0017]], lon: [['Támesis', 51.5087, -0.1105]] };
+const mx = (lo) => (lo + 180) / 360, my = (la) => (1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2;
+const FOTO = { pil: 'ilustraciones/puerta-de-pile.svg', lov: 'ilustraciones/lovrijenac.svg', min: 'ilustraciones/torre-minceta.svg', jes: 'ilustraciones/escalera-jesuitas.svg', rec: 'ilustraciones/rectores.svg', lok: 'ilustraciones/lokrum.svg', str: 'ilustraciones/stradun.svg', alc: 'ilustraciones/alcazar.svg', ita: 'ilustraciones/italica.svg', lea: 'ilustraciones/leadenhall.svg' };
+const TONO = ['#5D2E4F', '#4E2A72', '#7A3350', '#3B1E58', '#6B3F63'];
+const RITMO = { 2: 'tranquilo', 3: 'equilibrado', 4: 'intenso' };
+const ABRIR_DIA = 1; // km que "cuesta" empezar un día vacío, para que lo cercano vaya junto
+const LETRAS = 'ABCDEFGH';
+const vacios = (n) => Array.from({ length: n }, () => ({ v: [], com: null, cen: null }));
+const LIMPIO = { fuera: [], fijas: [], cama: null, vuelo: false, hist: [], dia: 0, tab: 'ver', ultima: null, punto: null, vis: null, todo: false };
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+class Vivo extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.px = 0; this.mover = () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.capas()); }; this.raton = (e) => { this.px = e.clientX / innerWidth - .5; this.mover(); }; }
+  componentDidMount() { document.addEventListener('scroll', this.mover, { capture: true, passive: true }); document.addEventListener('pointermove', this.raton, { passive: true }); addEventListener('resize', this.mover); quieto.addEventListener('change', this.mover); this.mover(); }
+  componentDidUpdate() { this.mover(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener('scroll', this.mover, { capture: true }); document.removeEventListener('pointermove', this.raton); removeEventListener('resize', this.mover); quieto.removeEventListener('change', this.mover); }
+  capas() {
+    const r = this.raiz.current; if (!r) return; const alto = innerHeight, no = quieto.matches;
+    r.querySelectorAll('[data-capa]').forEach((e) => { const k = +e.getAttribute('data-capa'), c = e.closest('[data-escena]').getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; e.style.translate = no ? 'none' : (this.px * (k - .4) * 44).toFixed(1) + 'px ' + (Math.max(0, -c.top) * k).toFixed(1) + 'px'; });
+    r.querySelectorAll('[data-marco]').forEach((e) => { const c = e.parentNode.getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; const t = Math.max(-1, Math.min(1, (c.top + c.height / 2 - alto / 2) / alto)); e.style.translate = no ? 'none' : '0 ' + (t * -5).toFixed(2) + '%'; });
+  }
+}
+class Component extends Vivo {
+  state = { paso: 3, obra: 'got', zona: 'dbv', n: 3, ritmo: 3, d: [{ v: ['lov', 'pil', 'min'], com: null, cen: null }, { v: ['jes', 'rec'], com: null, cen: null }, { v: [], com: null, cen: null }], fuera: [], fijas: [], dia: 0, tab: 'ver', cama: null, vuelo: false, origen: 0, ultima: null, punto: null, vis: null, todo: false, mw: 1280, mh: 520, hist: [], msg: 'Llevas 5 paradas en 2 días. El tercero está en blanco.', modo: 'real', vista: 'ruta' };
+  constructor(p) { super(p); this.medir = () => { const m = this.raiz.current && this.raiz.current.querySelector('.mapa'), s = this.state; if (m && m.offsetWidth && (m.offsetWidth !== s.mw || m.offsetHeight !== s.mh)) this.setState({ mw: m.offsetWidth, mh: m.offsetHeight }); };
+    this.coge = (e) => { if (e.button || !e.target.closest || !e.target.closest('.mapa') || e.target.closest('button')) return; this.arr = { x: e.clientX, y: e.clientY, v: this.ver }; };
+    this.lleva = (e) => { const a = this.arr; if (!a) return; this.setState({ vis: this.dentro({ x: a.v.x - (e.clientX - a.x) / a.v.k, y: a.v.y - (e.clientY - a.y) / a.v.k, k: a.v.k }) }); }; this.deja = () => { this.arr = null; }; }
+  componentDidMount() { super.componentDidMount(); this.medir(); addEventListener('resize', this.medir); document.addEventListener('pointerdown', this.coge); document.addEventListener('pointermove', this.lleva); document.addEventListener('pointerup', this.deja); document.addEventListener('pointercancel', this.deja); }
+  componentDidUpdate() { super.componentDidUpdate(); this.medir(); }
+  componentWillUnmount() { super.componentWillUnmount(); removeEventListener('resize', this.medir); document.removeEventListener('pointerdown', this.coge); document.removeEventListener('pointermove', this.lleva); document.removeEventListener('pointerup', this.deja); document.removeEventListener('pointercancel', this.deja); }
+  // el mapa no se aleja más que el plano ni enseña su borde
+  dentro(v) { const E = this.state, g = GEO[E.zona + 'g'], c = GEO[E.zona + 'c'], k = Math.min(1.9 * 1480 / c[2], Math.max(E.mw / g[2], E.mh / g[3], v.k)), a = E.mw / 2 / k, b = E.mh / 2 / k; return { k, x: Math.min(g[0] + g[2] - a, Math.max(g[0] + a, v.x)), y: Math.min(g[1] + g[3] - b, Math.max(g[1] + b, v.y)) }; }
+  mapa(S, v, puestas, usadas, sel, nom) {
+    const E = this.state, W = E.mw, H = E.mh, ancho = W > 900, todos = Object.keys(S).filter((id) => S[id].t === 'ver'), L = (v.length > 1 && !E.todo ? v : todos).map((id) => [mx(S[id].lo), my(S[id].la)]), X = L.map((p) => p[0]), Y = L.map((p) => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+    const libre = ancho ? W - 380 : W, k0 = Math.min((libre - (ancho ? 260 : 150)) / (x1 - x0), (H - 170) / (y1 - y0), 1.3 * 1480 / GEO[E.zona + 'c'][2]), V = this.dentro(E.vis || { k: k0, x: (x0 + x1) / 2 + (W - libre) / 2 / k0, y: (y0 + y1) / 2 }); this.ver = V;
+    const k = V.k, p = (id) => ({ x: W / 2 + (mx(S[id].lo) - V.x) * k, y: H / 2 + (my(S[id].la) - V.y) * k }), tr = (q) => 'translate(' + q.x.toFixed(1) + 'px, ' + q.y.toFixed(1) + 'px)', base = (g) => 'translate(' + (W / 2 + (g[0] - V.x) * k).toFixed(1) + 'px, ' + (H / 2 + (g[1] - V.y) * k).toFixed(1) + 'px) scale(' + (g[2] * k / 1480).toFixed(5) + ')', n = E.modo === 'historia' ? 'n' : 'd', gc = GEO[E.zona + 'c'], gg = GEO[E.zona + 'g'], puestos = [], qs = sel && p(sel);
+    const pines = [...v, ...todos.filter((id) => !v.includes(id)).sort((a, b) => (b === sel) - (a === sel) || S[b].p - S[a].p)].map((id) => { const q = p(id), i = v.indexOf(id), otro = i < 0 && puestas.includes(id), on = id === sel, cabe = i >= 0 || on || !otro && puestos.every((o) => Math.hypot(o.x - q.x, o.y - q.y) > 50); const solo = puestos.every((o) => Math.abs(o.x - q.x) > 120 || Math.abs(o.y - q.y) > 60); if (cabe) puestos.push(q);
+      const foto = i < 0 && cabe && !!FOTO[id]; return { q, t: tr(q), n: S[id].n + (i >= 0 ? ', parada ' + (i + 1) : otro ? ', en otro día' : ''), a: nom(id), on, rot: on || i >= 0 && solo && (!qs || Math.abs(qs.x - q.x) > 120 || Math.abs(qs.y - q.y) > 60), foto, img: FOTO[id] || '', tx: i >= 0 ? i + 1 : foto || !cabe || otro ? '' : this.mini(id).ini, k: i >= 0 ? 'par' : cabe ? 'fot' : otro ? 'pto dia' : 'pto', ol: on ? '3px solid #8B3A5A' : 'none', z: on ? 5 : i >= 0 ? 4 : cabe ? 3 : 2, f: () => this.setState({ punto: id, vis: this.ver }) }; }).filter((x) => x.q.x > -30 && x.q.x < W + 30 && x.q.y > -30 && x.q.y < H + 30);
+    const mpp = 40075016 * Math.cos(S[todos[0]].la * Math.PI / 180) / k, paso = [20, 50, 100, 200, 500, 1000, 2000, 5000].find((m) => m / mpp >= 56) || 5000, zoom = (f) => () => this.setState({ vis: this.dentro({ ...V, k: k * f }) });
+    return { mar: n === 'n' ? '#24153C' : '#B7A3D0', tinta: n === 'n' ? '#CDBFDB' : '#4E2A72', borde: n === 'n' ? '#24153C' : '#4E2A72', g: PLANO[E.zona + '_g' + n], c: PLANO[E.zona + '_c' + n], tg: base(gg), tc: base(gc), oc: gc[2] * k / 1480 > .2 ? 1 : 0, pines,
+      aguas: AGUAS[E.zona].filter((_, i) => (gc[2] * k / 1480 > .3) === !i).map(([t, la, lo]) => ({ n: t, t: tr({ x: W / 2 + (mx(lo) - V.x) * k, y: H / 2 + (my(la) - V.y) * k }) + ' translate(-50%, -50%)' })), linea: v.map((id) => { const q = p(id); return q.x.toFixed(1) + ',' + q.y.toFixed(1); }).join(' '),
+      tramos: v.slice(1).map((id, i) => { const a = p(v[i]), b = p(id); return { l: Math.hypot(a.x - b.x, a.y - b.y), d: dist(km(S[v[i]], S[id])), t: tr({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }) + ' translate(-50%, -50%)' }; }).filter((x) => x.l > (ancho ? 150 : 180)),
+      escT: paso < 1000 ? paso + ' m' : paso / 1000 + ' km', escW: Math.round(paso / mpp) + 'px', mas: zoom(1.6), menos: zoom(1 / 1.6), todo: () => this.setState({ todo: !E.todo, vis: null }), hayDia: v.length > 1, ttodo: E.todo ? 'Ver el día' : 'Ver toda la zona' };
+  }
+  datos() {
+    const E = this.state; if (!E.zona) return {};
+    const k = E.obra + E.zona; if (this.k === k) return this.c;
+    const z = OBRAS[E.obra].z[E.zona], r = {};
+    z.l.forEach((x) => { r[x[0]] = { n: x[1], f: x[2], p: x[3], la: x[4], lo: x[5], t: 'ver' }; });
+    // restaurantes y alojamientos de ejemplo, repartidos junto a los lugares de la zona
+    z.l.slice(0, 8).forEach((x, i) => { r['c' + i] = { n: 'Restaurante de ejemplo ' + LETRAS[i], t: 'comer', la: x[4] + 0.0009 * (i % 2 ? 1 : -1), lo: x[5] + 0.0012 }; });
+    z.l.slice(0, 6).forEach((x, i) => { r['h' + i] = { n: (i % 2 ? 'Apartamento' : 'Hotel') + ' de ejemplo ' + LETRAS[i], t: 'dormir', la: x[4] + 0.0014, lo: x[5] - 0.001 * (i % 3) }; });
+    this.k = k; this.c = r; return r;
+  }
+  largo(v) { const S = this.datos(); return v.reduce((t, x, i) => i ? t + km(S[v[i - 1]], S[x]) : 0, 0); }
+  hueco(d, id) {
+    // día y posición donde menos camino añade
+    let m = null;
+    d.forEach((x, i) => {
+      if (x.v.length >= this.state.ritmo) return;
+      if (!x.v.length) { if (!m || ABRIR_DIA < m.k) m = { i, j: 0, k: ABRIR_DIA }; return; }
+      for (let j = 0; j <= x.v.length; j++) { const w = [...x.v]; w.splice(j, 0, id); const k = this.largo(w) - this.largo(x.v); if (!m || k < m.k) m = { i, j, k }; }
+    });
+    return m;
+  }
+  copia() { return this.state.d.map((x) => ({ ...x, v: [...x.v] })); }
+  hacer(c, msg) { const { d, fuera, fijas, cama, vuelo, dia } = this.state; this.setState({ ...c, vis: null, punto: null, msg, hist: [...this.state.hist, { d, fuera, fijas, cama, vuelo, dia }].slice(-30) }); }
+  anadir(id) {
+    const d = this.copia(), m = this.hueco(d, id), n = this.datos()[id].n;
+    if (!m) { this.hacer({ fuera: [...this.state.fuera, id], ultima: id }, n + ' no cabe con este ritmo. Queda en «Por colocar».'); return; }
+    d[m.i].v.splice(m.j, 0, id);
+    this.hacer({ d, dia: m.i, ultima: id }, n + ' va al día ' + (m.i + 1) + (d[m.i].v.length > 1 ? ', donde solo añade ' + dist(m.k) + '.' : '.') + ' Las sugerencias ya cuentan con ello.');
+  }
+  llevar(id, i) {
+    if (!id) return;
+    const d = this.copia(); d.forEach((x) => { x.v = x.v.filter((y) => y !== id); });
+    let j = d[i].v.length, k = Infinity;
+    for (let q = 0; q <= d[i].v.length; q++) { const w = [...d[i].v]; w.splice(q, 0, id); const l = this.largo(w); if (l < k) { k = l; j = q; } }
+    d[i].v.splice(j, 0, id);
+    this.hacer({ d, dia: i, fuera: this.state.fuera.filter((x) => x !== id), fijas: [...new Set([...this.state.fijas, id])] }, this.datos()[id].n + ' queda fijado en el día ' + (i + 1) + '.');
+  }
+  subir(id) { const d = this.copia(), v = d[this.state.dia].v, i = v.indexOf(id); if (i < 1) return; v[i] = v[i - 1]; v[i - 1] = id; this.hacer({ d }, this.datos()[id].n + ' pasa antes.'); }
+  quitar(id) { const d = this.copia(); d.forEach((x) => { x.v = x.v.filter((y) => y !== id); }); this.hacer({ d, fijas: this.state.fijas.filter((x) => x !== id) }, this.datos()[id].n + ' ya no está en la ruta.'); }
+  comer(i, k, id) { const d = this.copia(); d[i][k] = id; this.hacer({ d }, id ? this.datos()[id].n + ' añadido.' : 'Hueco libre otra vez.'); }
+  reordenar() {
+    const S = this.datos(), E = this.state, antes = E.d.reduce((t, x) => t + this.largo(x.v), 0), d = this.copia().map((x) => ({ ...x, v: x.v.filter((y) => E.fijas.includes(y)) }));
+    const q = E.d.reduce((r, x) => r.concat(x.v), []).filter((x) => !E.fijas.includes(x)).sort((a, b) => S[b].p - S[a].p);
+    q.forEach((id) => { const m = this.hueco(d, id); d[m.i].v.splice(m.j, 0, id); });
+    const luego = d.reduce((t, x) => t + this.largo(x.v), 0);
+    if (luego > antes - 0.02) { this.setState({ msg: 'No encuentro un orden más corto. Tu ruta se queda como está.' }); return; }
+    this.hacer({ d }, 'Ruta reordenada: de ' + dist(antes) + ' a ' + dist(luego) + '. Lo que moviste a mano sigue en su día.');
+  }
+  bajar(id) { const d = this.copia(), v = d[this.state.dia].v, i = v.indexOf(id); if (i < 0 || i === v.length - 1) return; v[i] = v[i + 1]; v[i + 1] = id; this.hacer({ d }, this.datos()[id].n + ' pasa después.'); }
+  mini(id) { const s = this.datos()[id]; return { img: FOTO[id] || '', sin: !FOTO[id], ini: s.n.replace(/^(Catedral y|Catedral de|Puente del|Torre de|Torre del|Plaza de|Fuerte de|Playa de|Estación de|Zoo de|Museo|Setas de|Reales|Teleférico del monte) /, '')[0], tono: TONO[Math.round(s.p * 100) % 5] }; }
+  renderVals() {
+    const E = this.state, O = OBRAS[E.obra], Z = O.z[E.zona], S = this.datos(), hist = E.modo === 'historia', plan = E.paso === 3;
+    const puestas = E.d.reduce((r, x) => r.concat(x.v), []), hay = puestas.length + E.fuera.length > 0, rod = Z.l.filter((x) => x[2]).length;
+    const nom = (id) => hist && S[id].f ? S[id].f : S[id].n, otro = (id) => !S[id].f ? 'Visita turística' : hist ? 'es ' + S[id].n : 'hace de ' + S[id].f;
+    const base = { raiz: this.raiz, eligiendo: !plan, planeando: plan, z: Z,
+      s_obra: E.obra, s_zona: E.zona, s_n: String(E.n), s_ritmo: String(E.ritmo),
+      esGot: E.obra === 'got', esHp: E.obra === 'hp',
+      f_obra: (e) => { const o = e.target.value; this.setState({ ...LIMPIO, obra: o, zona: Object.keys(OBRAS[o].z)[0], d: vacios(E.n) }); }, f_zona: (e) => this.setState({ ...LIMPIO, zona: e.target.value, d: vacios(E.n) }), f_n: (e) => this.setState({ n: +e.target.value }), f_ritmo: (e) => this.setState({ ritmo: +e.target.value }),
+      textoEmpezar: hay ? 'Seguir con mi ruta' : 'Montar el viaje', cuantos: rod + ' lugares de rodaje en ' + Z.t + '. Caben unas ' + E.ritmo + ' visitas al día. Podrás cambiarlo todo.',
+      empezar: () => { const sobran = E.d.slice(E.n).reduce((r, x) => r.concat(x.v), []), d = [...E.d.slice(0, E.n), ...vacios(Math.max(0, E.n - E.d.length))]; this.setState({ paso: 3, d, dia: Math.min(E.dia, E.n - 1), fuera: [...E.fuera, ...sobran], hist: [], vista: hay ? 'ruta' : 'mas', msg: !hay ? 'Empieza por el sitio que más ilusión te haga.' : sobran.length ? 'Ahora son ' + E.n + ' días. Lo que ya no cabe está en «Por colocar».' : 'Tu ruta sigue como estaba.' }); }
+    };
+    if (!plan) return base;
+    const usadas = puestas.concat(E.fuera), dd = E.d[E.dia], v = dd.v, corte = Math.ceil(v.length / 2), ult = E.ultima && S[E.ultima];
+    const cerca = (s, l) => l.map((x) => ({ k: km(s, S[x]), n: S[x].n })).sort((a, b) => a.k - b.k)[0], B = (on) => on ? { t: 'Elegido', bg: '#4E2A72', c: '#fff' } : { t: 'Elegir', bg: '#fff', c: '#4E2A72' };
+    const visitas = Object.keys(S).filter((id) => S[id].t === 'ver' && !usadas.includes(id)).map((id) => { const s = S[id], c = puestas.length ? cerca(s, puestas) : null;
+      return { ...this.mini(id), id, foto: true, q: 0.5 * s.p + 0.4 * (c ? Math.max(0, 1 - c.k / 3) : 0) + 0.1 * (ult && !!ult.f !== !!s.f ? 1 : 0), a: nom(id), b: otro(id), d: c ? 'A ' + dist(c.k) + ' de ' + c.n : s.p >= 0.85 ? 'De los más populares' : 'Popular', t: 'Añadir', aria: 'Añadir ' + s.n, bg: '#fff', c: '#4E2A72', f: () => this.anadir(id) }; }).sort((a, b) => b.q - a.q);
+    const camas = puestas.length < 2 ? [] : Object.keys(S).filter((id) => S[id].t === 'dormir').map((id) => { const k = puestas.reduce((t, x) => t + km(S[id], S[x]), 0) / puestas.length, on = E.cama === id; return { ...B(on), k, foto: false, a: S[id].n, b: 'Precio y plazas en la web de reservas', d: 'A ' + dist(k) + ' de media de tus paradas', aria: 'Elegir ' + S[id].n, f: () => this.hacer({ cama: on ? null : id }, on ? 'Alojamiento sin elegir.' : S[id].n + ' elegido. Es céntrico para toda la ruta.') }; }).sort((a, b) => a.k - b.k).slice(0, 4);
+    const pr = Z.v[E.origen], de = ['Madrid', 'Barcelona'][E.origen], vuelos = [{ ...B(E.vuelo), foto: false, a: de + ' a ' + Z.t, b: 'Ida y vuelta, entre ' + pr[0] + ' y ' + pr[1] + ' €', d: 'Aeropuerto: ' + Z.a, aria: 'Elegir vuelo', f: () => this.hacer({ vuelo: !E.vuelo }, E.vuelo ? 'Vuelo sin elegir.' : 'Vuelo de referencia guardado.') }];
+    const lista = { ver: visitas.slice(0, 5), dormir: camas, vuelo: vuelos }[E.tab], comidas = E.d.reduce((r, x) => r.concat(x.com || [], x.cen || []), []);
+    const ideas = (k, ref) => { const todas = Object.keys(S).filter((id) => S[id].t === 'comer' && !comidas.includes(id)).map((id) => ({ id, k: km(S[id], S[ref]) })).sort((a, b) => a.k - b.k), r = [0.5, 1, 2, 99].find((x) => todas.some((y) => y.k <= x)); return todas.filter((y) => y.k <= r).slice(0, 2).map((y) => ({ n: S[y.id].n, d: 'A ' + dist(y.k) + ' de ' + S[ref].n, f: () => this.comer(E.dia, k, y.id) })); };
+    const visita = (m) => (id, q) => { const i = v.indexOf(id); return { ...this.mini(id), m: q ? '' : m, visita: true, i: i + 1, n: S[id].n, a: nom(id), b: otro(id), d: (i ? 'A ' + dist(km(S[v[i - 1]], S[id])) + ' de la anterior' : 'Primera parada') + (E.fijas.includes(id) ? '. Fijada por ti' : ''), primera: !i, ultima: i === v.length - 1, o1: i ? 1 : .35, o2: i === v.length - 1 ? .35 : 1, sube: () => this.subir(id), baja: () => this.bajar(id), quita: () => this.quitar(id), dia: String(E.dia), c2: E.n === 2, c3: E.n === 3, c4: E.n === 4, mover: (e) => this.llevar(id, +e.target.value), coger: (e) => { this.cog = id; if (e.dataTransfer) e.dataTransfer.setData('text/plain', id); } }; };
+    const mesa = (m, k, ref, a) => dd[k] ? { m, mesa: true, a: S[dd[k]].n, d: 'A ' + dist(km(S[dd[k]], S[ref])) + ' de ' + S[ref].n, quita: () => this.comer(E.dia, k, null) } : { m, hueco: true, a, ideas: ideas(k, ref) };
+    const pasos = v.length ? [...v.slice(0, corte).map(visita('Mañana')), mesa('Comida', 'com', v[corte - 1], '¿Dónde comes?'), ...v.slice(corte).map(visita('Tarde')), mesa('Cena', 'cen', v[v.length - 1], '¿Dónde cenas?')] : [];
+    const sp = E.punto && S[E.punto] ? E.punto : visitas.length ? visitas[0].id : v[0], en = E.d.findIndex((x) => x.v.includes(sp)), sv = visitas.find((x) => x.id === sp);
+    const falta = E.d.filter((x) => x.v.length).reduce((t, x) => t + (x.com ? 0 : 1) + (x.cen ? 0 : 1), 0), cuenta = (x) => x.v.length ? x.v.length + (x.v.length === 1 ? ' visita' : ' visitas, ' + dist(this.largo(x.v))) : 'En blanco';
+    return { ...base, titulo: hist ? Z.h : Z.t, resumen: O.t + ', ' + E.n + ' días a ritmo ' + RITMO[E.ritmo] + '.', cambiar: () => this.setState({ paso: 0, msg: '' }), noche: hist ? 1 : 0, filtro: Z.g === Z.gn ? 'brightness(.62) hue-rotate(-35deg) saturate(1.3)' : 'none',
+      real: !hist, serie: hist, verReal: () => this.setState({ modo: 'real' }), verSerie: () => this.setState({ modo: 'historia' }), f1: hist ? '#2A1B33' : '#D9A441', c1: hist ? '#fff' : '#2A1B33', f2: hist ? '#D9A441' : '#2A1B33', c2: hist ? '#2A1B33' : '#fff',
+      msg: E.msg, sinHist: !E.hist.length, oDes: E.hist.length ? 1 : .5, deshacer: () => E.hist.length && this.setState({ ...E.hist[E.hist.length - 1], hist: E.hist.slice(0, -1), msg: 'Cambio deshecho.' }),
+      guardar: () => this.setState({ msg: !puestas.length ? 'Añade al menos una parada antes de guardar.' : 'Para guardar el viaje te pediremos entrar o crear una cuenta. Tu ruta no se pierde.' + (falta ? ' Te quedan ' + falta + ' comidas o cenas por decidir.' : '') }),
+      vista: E.vista, enRuta: E.vista === 'ruta', enMas: E.vista === 'mas', vRuta: () => this.setState({ vista: 'ruta' }), vMas: () => this.setState({ vista: 'mas' }), r1: E.vista === 'ruta' ? '#D9A441' : 'transparent', r2: E.vista === 'mas' ? '#D9A441' : 'transparent',
+      dias: E.d.map((x, i) => ({ t: 'Día ' + (i + 1), s: cuenta(x), on: i === E.dia, raya: i === E.dia ? '#D9A441' : 'transparent', c: i === E.dia ? '#fff' : '#D9CBE6', f: () => this.setState({ dia: i, punto: null, vis: null, todo: false, msg: '' }), encima: (ev) => ev.preventDefault(), soltar: (ev) => { ev.preventDefault(); this.llevar(this.cog, i); this.cog = null; } })),
+      pasos, vacio: !v.length, vacioTxt: puestas.length ? 'Se llenará con lo que quede lejos de los otros días. También puedes traer una parada cambiándole el día.' : 'Elige un sitio en el mapa o en la lista y tu ruta empezará aquí.',
+      hayFuera: E.fuera.length > 0, fuera: E.fuera.map((id) => ({ t: 'Poner ' + S[id].n + ' en el día ' + (E.dia + 1), f: () => this.llevar(id, E.dia) })),
+      m: this.mapa(S, v, puestas, usadas, sp, nom), pt: { ...this.mini(sp), a: nom(sp), b: otro(sp), libre: !usadas.includes(sp), e: en === E.dia ? 'Parada ' + (v.indexOf(sp) + 1) : en >= 0 ? 'En el día ' + (en + 1) : !usadas.includes(sp) ? E.punto ? 'Sin añadir' : puestas.length ? 'Lo siguiente que te sugerimos' : 'Empieza por aquí' : 'Por colocar', d: sv ? sv.d : '', f: () => this.anadir(sp) },
+      tabs: [['ver', 'Visitas'], ['dormir', 'Dormir'], ['vuelo', 'Vuelo']].map((x) => ({ t: x[1], on: E.tab === x[0], raya: E.tab === x[0] ? '#D9A441' : 'transparent', f: () => this.setState({ tab: x[0] }) })),
+      tit: E.tab === 'ver' ? puestas.length ? 'Cerca de tu ruta' : 'Los más populares' : E.tab === 'dormir' ? 'Céntrico para tu ruta' : 'Vuelo de referencia', sub: E.tab === 'ver' ? puestas.length ? 'Cambian con cada parada que añades.' : 'Añade uno y te diremos qué queda cerca.' : E.tab === 'dormir' ? 'Uno para todo el viaje.' : 'Precio orientativo por persona, no en directo.',
+      esVuelo: E.tab === 'vuelo', origen: String(E.origen), setOrigen: (ev) => this.setState({ origen: +ev.target.value, vuelo: false }), lista, nada: !lista.length, nadaTxt: E.tab === 'dormir' ? 'Añade al menos dos paradas y buscaremos lo más céntrico para todas.' : 'Ya has añadido todo lo que hay en esta zona.',
+      sumario: E.d.map((x, i) => ({ t: 'Día ' + (i + 1), s: cuenta(x), v: x.v.map((id) => ({ n: nom(id) })), f: () => this.setState({ dia: i, punto: null, vista: 'ruta', vis: null, todo: false, msg: '' }) })), cama: E.cama ? S[E.cama].n : 'Sin elegir', vuelo: E.vuelo ? de + ', entre ' + pr[0] + ' y ' + pr[1] + ' €' : 'Sin elegir', reordenar: () => this.reordenar()
+    };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 17. Propuestas para el planificador
 
-**Fecha:** 28 dic 2026 · **Estado:** En estudio
+**Fecha:** 28 dic 2026 · **Estado:** Vigente, ampliada por la 22
 
 ## El problema
 
@@ -21,7 +21,7 @@ Todas se pueden ver y probar en [wireframes](../diseno/wireframes/planificador.m
 
 ## La decisión
 
-Pendiente de confirmar. La combinación propuesta es la **3 como entrada**, la **2 como pantalla principal** con el mapa de la 1 para el día elegido, y el cambio «En la serie / En la vida real» de la 4. La 5 quedaría como resumen en escritorio si sobra tiempo.
+La **3 como entrada**, la **2 como pantalla principal** con el mapa de la 1 para el día elegido, y el cambio «En la serie / En la vida real» de la 4. La 5 queda como resumen al final, «El viaje entero». El resultado está en la [decisión 22](22-el-planificador-y-su-mapa.md).
 
 ## Lo que cuesta
 

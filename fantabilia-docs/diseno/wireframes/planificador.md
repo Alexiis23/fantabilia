@@ -1,6 +1,6 @@
-# Planificador
+# Propuestas del planificador
 
-Seis propuestas y un recorrido completo que une varias. **Falta elegir la versión definitiva** ([decisión 17](../../album/17-propuestas-del-planificador.md)) y pasarla al estilo de las [pantallas elegidas](pantallas.md).
+Las seis propuestas y el recorrido que se probaron antes de decidir. **La versión que se construye está en [pantallas elegidas](pantallas.md#planificador)** y une partes de todas ([decisión 22](../../album/22-el-planificador-y-su-mapa.md)).
 
 ## 0. Columnas
 

@@ -34,4 +34,4 @@ El resultado está en [pantallas elegidas](../diseno/wireframes/pantallas.md#pan
 
 ---
 
-[Anterior](20-viajes-y-cuenta.md) · [Índice](README.md)
+[Anterior](20-viajes-y-cuenta.md) · [Índice](README.md) · [Siguiente](22-el-planificador-y-su-mapa.md)

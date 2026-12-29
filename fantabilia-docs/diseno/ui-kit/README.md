@@ -15,6 +15,7 @@ La paleta sale de la [decisión 13](../../album/13-una-sola-paleta.md). Los avis
 | [5. Avisos y estados](#5-avisos-y-estados) | Avisos, estado del viaje, acceso, lugares sensibles y spoilers |
 | [6. Tarjetas y piezas](#6-tarjetas-y-piezas) | Tarjetas, cabecera, pie y marcadores |
 | [7. Medidas y movimiento](#7-medidas-y-movimiento) | Espaciado, esquinas, sombras, movimiento y rejilla |
+| [8. Mapa](#8-mapa) | Colores de día y de noche |
 
 ## Principios
 
@@ -85,13 +86,33 @@ Un botón desactivado siempre se acompaña de un texto que explique por qué.
 
 Los puntos de corte son los de Bootstrap 5. El movimiento dura entre 150 y 250 ms y se desactiva con `prefers-reduced-motion`. La única excepción es el cambio de portada de las obras, que llega a 700 ms ([decisión 19](../../album/19-obras-y-guias.md)).
 
+## 8. Mapa
+
+Dos estilos: **día** para la vida real y **noche** para la historia. El color solo separa zonas; los nombres van siempre en una etiqueta con fondo ([decisión 22](../../album/22-el-planificador-y-su-mapa.md)).
+
+| Pieza | Día | Noche |
+|---|---|---|
+| Agua | `#B7A3D0` | `#24153C` |
+| Suelo | `#F4E8D8` | `#4A3563` |
+| Edificios | `#E2CBB4` | `#5F4779` |
+| Zonas verdes | `#D6D6B2` | `#3D3A5C` |
+| Calles | `#FFFFFF` | `#7E659B` |
+| Avenidas | `#EBC987` | `#B08A55` |
+| Costa | `#7B5C9C` | `#8E6FB0` |
+| Murallas y contornos destacados | `#8B3A5A` | `#D9A441` |
+
+- **Parada:** círculo de oro con borde tinta y su número.
+- **Sugerencia:** círculo con su ilustración y borde blanco.
+- **Parada de otro día:** punto ciruela pequeño.
+- **Ruta:** línea de puntos en oro sobre ciruela, en línea recta.
+
 ## Cómo se usan los tokens
 
 [`tokens.css`](tokens.css) define variables `--fa-*`. Bootstrap se alimenta de ellas mediante sus variables CSS y Tailwind las recibe en un bloque `@theme`. Ese bloque está comentado en el archivo, porque la sintaxis depende de la versión de Tailwind que se instale. Ambas integraciones están **por comprobar** cuando se cree el proyecto Angular.
 
 ## Pendiente
 
-- Añadir las piezas nuevas de las [pantallas elegidas](../wireframes/pantallas.md): portada en capas, comparador que se arrastra, portada de viaje, control del viaje, etiqueta «Bloqueado» y tabla del panel.
+- Añadir las piezas nuevas de las [pantallas elegidas](../wireframes/pantallas.md): portada en capas, comparador que se arrastra, portada de viaje, control del viaje, frase que se completa, ficha del mapa, etiqueta «Bloqueado» y tabla del panel.
 - Probar la paleta con fotografías reales de los lugares.
 - Revisar el contraste de las capas del mapa de MapLibre una vez elegido el estilo base.
 - Medir con una herramienta automática (axe o Lighthouse) cuando existan las pantallas.

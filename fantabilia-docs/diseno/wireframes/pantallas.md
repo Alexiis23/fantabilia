@@ -1,6 +1,6 @@
 # Pantallas elegidas
 
-El diseño que se va a construir, salvo el planificador, que está en [su página](planificador.md). La lista completa de rutas está en el [mapa de sitio](../../producto/mapa-de-sitio.md).
+El diseño que se va a construir. La lista completa de rutas está en el [mapa de sitio](../../producto/mapa-de-sitio.md).
 
 ## Inicio
 
@@ -9,6 +9,32 @@ El diseño que se va a construir, salvo el planificador, que está en [su págin
 ![Inicio en escritorio](img/pantallas/inicio-escritorio.png)
 
 Las versiones de móvil y tablet están en [Figma](https://www.figma.com/design/lnaqyD5VlCjUx1KYVi0cvH). El menú de esta captura es anterior a la [decisión 16](../../album/16-mapa-de-sitio-y-recorrido.md) y hay que actualizarlo.
+
+## Planificador
+
+El porqué está en la [decisión 22](../../album/22-el-planificador-y-su-mapa.md).
+
+### Empezar
+
+`/planificador` · [Abrir el prototipo](prototipos/pantallas/planificador.html)
+
+Una sola frase que se completa: obra, destino, días y ritmo. El paisaje cambia con el destino.
+
+| | Escritorio | Móvil |
+|---|---|---|
+| Blanco y negro | <img src="img/pantallas/planificador-escritorio-bn.png" width="480" alt="Planificador, empezar, escritorio en blanco y negro"> | <img src="img/pantallas/planificador-movil-bn.png" width="160" alt="Planificador, empezar, móvil en blanco y negro"> |
+| Color | <img src="img/pantallas/planificador-escritorio.png" width="480" alt="Planificador, empezar, escritorio en color"> | <img src="img/pantallas/planificador-movil.png" width="160" alt="Planificador, empezar, móvil en color"> |
+
+### Tu ruta
+
+`/planificador` · [Abrir el prototipo](prototipos/pantallas/planificador-ruta.html)
+
+El mapa del día a todo el ancho y, debajo, la mañana, la comida, la tarde y la cena junto a las sugerencias. Al final, el viaje entero. Se puede ver con los nombres reales o con los de la historia.
+
+| | Escritorio | Móvil |
+|---|---|---|
+| Blanco y negro | <img src="img/pantallas/planificador-ruta-escritorio-bn.png" width="480" alt="Planificador, tu ruta, escritorio en blanco y negro"> | <img src="img/pantallas/planificador-ruta-movil-bn.png" width="160" alt="Planificador, tu ruta, móvil en blanco y negro"> |
+| Color | <img src="img/pantallas/planificador-ruta-escritorio.png" width="480" alt="Planificador, tu ruta, escritorio en color"> | <img src="img/pantallas/planificador-ruta-movil.png" width="160" alt="Planificador, tu ruta, móvil en color"> |
 
 ## Obras y guías
 
@@ -178,4 +204,4 @@ Una plantilla para los cuatro documentos, con botón «Resumen» o «Texto compl
 
 ---
 
-[Wireframes](README.md) · [Siguiente: planificador](planificador.md)
+[Wireframes](README.md) · [Siguiente: propuestas del planificador](planificador.md)

@@ -37,8 +37,8 @@ Se eligieron el panel A, las legales C y el 404 A ([decisión 21](../../album/21
 | Páginas legales | <img src="img/propuestas/final-a-legal.png" width="260" alt="Páginas legales, propuesta A"> | <img src="img/propuestas/final-b-legal.png" width="260" alt="Páginas legales, propuesta B"> | <img src="img/propuestas/final-c-legal.png" width="260" alt="Páginas legales, propuesta C"> |
 | No encontrada | <img src="img/propuestas/final-a-noesta.png" width="260" alt="No encontrada, propuesta A"> | <img src="img/propuestas/final-b-noesta.png" width="260" alt="No encontrada, propuesta B"> | <img src="img/propuestas/final-c-noesta.png" width="260" alt="No encontrada, propuesta C"> |
 
-Las seis propuestas del planificador siguen abiertas y están en [su página](planificador.md).
+Las seis propuestas del planificador están en [su página](planificador.md).
 
 ---
 
-[Anterior: planificador](planificador.md) · [Wireframes](README.md)
+[Anterior: propuestas del planificador](planificador.md) · [Wireframes](README.md)
