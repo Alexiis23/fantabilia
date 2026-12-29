@@ -83,7 +83,7 @@ Un botón desactivado siempre se acompaña de un texto que explique por qué.
 
 ![Medidas y movimiento](img/07-medidas.png)
 
-Los puntos de corte son los de Bootstrap 5. El movimiento dura entre 150 y 250 ms y se desactiva con `prefers-reduced-motion`.
+Los puntos de corte son los de Bootstrap 5. El movimiento dura entre 150 y 250 ms y se desactiva con `prefers-reduced-motion`. La única excepción es el cambio de portada de las obras, que llega a 700 ms ([decisión 19](../../album/19-obras-y-guias.md)).
 
 ## Cómo se usan los tokens
 
@@ -91,6 +91,7 @@ Los puntos de corte son los de Bootstrap 5. El movimiento dura entre 150 y 250 m
 
 ## Pendiente
 
+- Añadir las piezas nuevas de las [pantallas elegidas](../wireframes/pantallas.md): portada en capas, comparador que se arrastra, portada de viaje, control del viaje, etiqueta «Bloqueado» y tabla del panel.
 - Probar la paleta con fotografías reales de los lugares.
 - Revisar el contraste de las capas del mapa de MapLibre una vez elegido el estilo base.
 - Medir con una herramienta automática (axe o Lighthouse) cuando existan las pantallas.

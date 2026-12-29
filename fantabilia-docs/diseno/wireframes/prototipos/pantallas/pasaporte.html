@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72;color:#fff}
+.pieza{color:#2A1B33;text-decoration:none;display:block}.pieza:hover{color:#4E2A72}.marco>img{transition:scale 250ms ease-out}.pieza:hover .marco>img{scale:1.04}
+.num{container-type:inline-size;position:relative;display:block;overflow:hidden;aspect-ratio:3/4}.num>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:var(--o)}.num>img.baja{height:74%}.num>b{position:absolute;left:5cqw;right:5cqw;top:5cqw;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:var(--f);line-height:.92;letter-spacing:-.035em}
+.est{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.luces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.luz{position:relative;display:block;height:360px;overflow:hidden;color:#fff;text-decoration:none;background:#1E1226}.luz:hover{color:#fff}.luz>img{width:100%;height:100%;object-fit:cover;display:block;transition:filter 500ms ease-out,scale 400ms ease-out}.luz:hover>img{filter:none!important;scale:1.03}.pie{position:absolute;left:0;bottom:0;background:#2A1B33;padding:14px 22px 12px 20px;max-width:86%}
+.mat{position:absolute;right:20px;top:20px;width:92px;height:92px;box-sizing:border-box;border:3px solid #8B3A5A;outline:2px solid #8B3A5A;outline-offset:-10px;border-radius:50%;background:#FBF6EE;color:#8B3A5A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:700;line-height:1;rotate:-9deg}
+@media (max-width:991px){.luces{grid-template-columns:repeat(2,minmax(0,1fr))}.t1{font-size:58px!important}}@media (max-width:600px){.luces{grid-template-columns:1fr}.luz{height:260px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+<header style="max-width: 1188px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="obras.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 28px; text-decoration: none">Fantabilia</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 28px; flex-grow: 1"><a href="obras.html">Obras</a><a href="guias.html">Guías</a><a href="viajes.html">Viajes</a><a href="../6-recorrido.html">Planificador</a><a href="viajes-guardados.html" aria-current="page">Mis viajes</a></nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button aria-pressed="true" style="min-width: 48px; height: 44px; border: 0; background: #4E2A72; color: #fff; font-weight: 600; font-size: 15px">ES</button><button aria-pressed="false" style="min-width: 48px; height: 44px; border: 0; background: transparent; color: #4E2A72; font-weight: 600; font-size: 15px">EN</button></div>
+<a class="b b2" href="perfil.html">Perfil</a>
+</header>
+
+<main>
+<section class="osc" style="background: #2A1B33; color: #fff"><div style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 56px"><nav aria-label="Mis viajes" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 17px"><a href="viajes-guardados.html" style="color: #fff; text-decoration: none; font-weight: 500; padding: 10px 0; border-bottom: 3px solid transparent">Guardados</a><a href="calendario.html" style="color: #fff; text-decoration: none; font-weight: 500; padding: 10px 0; border-bottom: 3px solid transparent">Calendario</a><a href="pasaporte.html" aria-current="page" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 0; border-bottom: 3px solid #D9A441">Pasaporte</a></nav><div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; margin-top: 28px"><h1 class="serif t1" style="font-weight: 700; font-size: 104px; line-height: .95; letter-spacing: -.04em; color: #fff; max-width: 11ch">Lo que visitas se ilumina</h1><div style="flex: 0 1 380px"><p role="status" class="serif" style="font-size: 27px">{{ cuenta }}</p><div aria-hidden="true" style="height: 8px; margin-top: 12px; border-radius: 4px; background: #5D3A82; overflow: hidden"><span style="display: block; height: 100%; width: {{ pct }}; background: #D9A441; transition: width 250ms"></span></div></div></div>
+<div class="oc" style="margin-top: 32px"><div role="group" aria-label="Filtrar por obra" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ filtros }}" as="c"><button onClick="{{ c.f }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid {{ c.borde }}; background: {{ c.fondo }}; color: {{ c.color }}; font-size: 15px; font-weight: 600">{{ c.t }}</button></sc-for></div></div></div>
+<ul class="luces"><sc-for list="{{ lugares }}" as="l"><li><a class="luz" href="guia-de-destino.html"><img src="{{ l.img }}" alt="" style="object-position: {{ l.pos }}; filter: {{ l.fil }}"><sc-if value="{{ l.cu }}"><span class="mat"><span>{{ l.mes }}</span><span style="font-size: 22px; line-height: 1">{{ l.any }}</span></span></sc-if><span class="pie"><span class="serif" style="display: block; font-weight: 600; font-size: 25px; line-height: 1.15">{{ l.n }}</span><span style="display: block; color: {{ l.col }}">{{ l.sub }}</span></span></a></li></sc-for></ul></section>
+</main>
+
+<footer class="osc" style="background: #4E2A72; color: #fff">
+<div style="max-width: 1188px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px">Fantabilia</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 0 24px; flex-grow: 1; font-size: 15px"><a href="legales.html#aviso" style="color: #fff; padding: 11px 0">Aviso legal</a><a href="legales.html#privacidad" style="color: #fff; padding: 11px 0">Privacidad</a><a href="legales.html#cookies" style="color: #fff; padding: 11px 0">Cookies</a><a href="legales.html#creditos" style="color: #fff; padding: 11px 0">Créditos de imágenes</a></nav>
+</div>
+</footer>
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+const LUGARES = [
+  { n: 'Real Alcázar', f: 'Dorne', o: 'Juego de Tronos', z: 'Sevilla', p: 'España', cu: 'mar 2026', img: 'ilustraciones/alcazar.svg', pos: '50% 50%' },
+  { n: 'Itálica', f: 'Pozo Dragón', o: 'Juego de Tronos', z: 'Santiponce', p: 'España', cu: 'mar 2026', img: 'ilustraciones/italica.svg', pos: '50% 60%' },
+  { n: 'Leadenhall Market', f: 'Callejón Diagon', o: 'Harry Potter', z: 'Londres', p: 'Inglaterra', cu: 'oct 2025', img: 'ilustraciones/leadenhall.svg', pos: '50% 60%' },
+  { n: 'Castle Ward', f: 'Invernalia', o: 'Juego de Tronos', z: 'Strangford', p: 'Irlanda del Norte', cu: 'jun 2025', img: 'ilustraciones/castle-ward.svg', pos: '55% 50%' },
+  { n: 'Dubrovnik', f: 'Desembarco del Rey', o: 'Juego de Tronos', z: 'Croacia', img: 'ilustraciones/dubrovnik.svg', pos: '24% 60%' },
+  { n: 'Glenfinnan', f: 'puente a Hogwarts', o: 'Harry Potter', z: 'Escocia', img: 'ilustraciones/glenfinnan.svg', pos: '30% 60%' },
+  { n: 'Ogrodzieniec', f: 'Sodden', o: 'The Witcher', z: 'Polonia', img: 'ilustraciones/ogrodzieniec.svg', pos: '56% 50%' },
+  { n: 'Matamata', f: 'Hobbiton', o: 'El Señor de los Anillos', z: 'Nueva Zelanda', img: 'ilustraciones/matamata.svg', pos: '76% 50%' },
+  { n: 'Mount Sunday', f: 'Edoras', o: 'El Señor de los Anillos', z: 'Nueva Zelanda', img: 'ilustraciones/mount-sunday.svg', pos: '60% 50%' }
+];
+const chip = (t, on, f) => ({ t, on, f, fondo: on ? '#4E2A72' : '#fff', color: on ? '#fff' : '#2A1B33', borde: on ? '#4E2A72' : '#7A6A82' });
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+class Vivo extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.px = 0; this.mover = () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.capas()); }; this.raton = (e) => { this.px = e.clientX / innerWidth - .5; this.mover(); }; }
+  componentDidMount() { document.addEventListener('scroll', this.mover, { capture: true, passive: true }); document.addEventListener('pointermove', this.raton, { passive: true }); addEventListener('resize', this.mover); quieto.addEventListener('change', this.mover); this.mover(); }
+  componentDidUpdate() { this.mover(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener('scroll', this.mover, { capture: true }); document.removeEventListener('pointermove', this.raton); removeEventListener('resize', this.mover); quieto.removeEventListener('change', this.mover); }
+  capas() {
+    const r = this.raiz.current; if (!r) return; const alto = innerHeight, no = quieto.matches;
+    r.querySelectorAll('[data-capa]').forEach((e) => { const k = +e.getAttribute('data-capa'), c = e.closest('[data-escena]').getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; e.style.translate = no ? 'none' : (this.px * (k - .4) * 44).toFixed(1) + 'px ' + (Math.max(0, -c.top) * k).toFixed(1) + 'px'; });
+    r.querySelectorAll('[data-marco]').forEach((e) => { const c = e.parentNode.getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; const t = Math.max(-1, Math.min(1, (c.top + c.height / 2 - alto / 2) / alto)); e.style.translate = no ? 'none' : '0 ' + (t * -5).toFixed(2) + '%'; });
+  }
+}
+class Component extends Vivo {
+  state = { o: '' };
+  renderVals() {
+    const s = this.state, ls = LUGARES.filter((l) => !s.o || l.o === s.o), si = ls.filter((l) => l.cu).length;
+    return { raiz: this.raiz, cuenta: si + ' de ' + ls.length + ' lugares encendidos', pct: si / ls.length * 100 + '%',
+      lugares: ls.map((l) => ({ ...l, mes: l.cu && l.cu.slice(0, 3), any: l.cu && l.cu.slice(4), fil: l.cu ? 'none' : 'grayscale(.75) brightness(.36) sepia(.5) hue-rotate(215deg) saturate(1.8)', sub: l.cu ? 'hizo de ' + l.f : 'Te espera para ser ' + l.f, col: l.cu ? '#D9A441' : '#EDE4F3' })),
+      filtros: ['', 'Juego de Tronos', 'Harry Potter', 'El Señor de los Anillos', 'The Witcher'].map((o) => { const on = s.o === o; return { ...chip(o || 'Todas', on, () => this.setState({ o })), fondo: on ? '#D9A441' : 'transparent', color: on ? '#2A1B33' : '#fff', borde: on ? '#D9A441' : '#CDBFDB' }; }) };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

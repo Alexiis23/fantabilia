@@ -17,7 +17,7 @@ El planificador es el centro de Fantabilia. Tiene que ser cómodo, interactivo y
 | 4. Tu viaje es una temporada | Días como episodios y paradas como escenas | Diferenciarse | Una ilustración por lugar |
 | 5. Todo de un vistazo | Tabla de días y momentos | Una semana en escritorio | En móvil obliga a deslizar |
 
-Todas se pueden ver y probar en [wireframes](../diseno/wireframes/README.md), junto con el **recorrido completo**, que ya une la 3, la 2 y el mapa de la 1.
+Todas se pueden ver y probar en [wireframes](../diseno/wireframes/planificador.md), junto con el **recorrido completo**, que ya une la 3, la 2 y el mapa de la 1.
 
 ## La decisión
 

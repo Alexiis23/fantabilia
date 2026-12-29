@@ -81,7 +81,7 @@ Está en [`fantabilia-docs`](fantabilia-docs/README.md):
 - [Memoria](fantabilia-docs/memoria.md): el proyecto contado de principio a fin.
 - [Álbum](fantabilia-docs/album/README.md): una página por cada decisión importante.
 - [Producto](fantabilia-docs/producto/README.md): [mapa de sitio](fantabilia-docs/producto/mapa-de-sitio.md), requisitos y planificación.
-- [Diseño](fantabilia-docs/diseno/README.md): UI Kit, wireframes y prototipos que se pueden probar.
+- [Diseño](fantabilia-docs/diseno/README.md): UI Kit, [pantallas elegidas](fantabilia-docs/diseno/wireframes/pantallas.md) y prototipos que se pueden probar.
 - [Datos](fantabilia-docs/datos/README.md): modelo, esquema de la base de datos y fuentes.
 - [Arquitectura](fantabilia-docs/arquitectura/README.md): estructura, seguridad y despliegue.
 - [API](fantabilia-docs/api/README.md): cómo hablan el front y el back.

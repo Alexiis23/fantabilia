@@ -58,6 +58,17 @@ El **pasaporte** no es una tabla: es una vista que se calcula con los viajes hec
 
 Datos de pago, la ubicación de la persona y los resultados de búsquedas de vuelos, hoteles o restaurantes que no haya elegido.
 
+## Cambios que pide el diseño
+
+Las pantallas elegidas enseñan datos que [`esquema.sql`](esquema.sql) todavía no guarda. Hay que decidirlos antes de crear las tablas.
+
+| Qué enseña la pantalla | Qué hay ahora | Propuesta | Decisión |
+|---|---|---|---|
+| Guías por mes | `mejor_epoca` es un texto por idioma | Añadir `meses_recomendados SMALLINT[]` en `lugar` | [19](../album/19-obras-y-guias.md) |
+| Una guía de Dubrovnik con varios lugares | `guia` cuelga de un solo `lugar` | Que cuelgue de `zona` | [19](../album/19-obras-y-guias.md) |
+| Ilustración en tres capas y versión de noche | `imagen` no distingue capas ni versiones | Añadir la capa y la versión en `imagen` | [19](../album/19-obras-y-guias.md) |
+| Título de cada día del viaje | `parada` solo guarda el número del día | Una tabla para los días, o quitar el título | [20](../album/20-viajes-y-cuenta.md) |
+
 ## Dudas abiertas
 
 - Un viaje pertenece a una sola zona. Una ruta por Dubrovnik, Split y Šibenik necesitaría una zona «Croacia» o varias zonas por viaje.

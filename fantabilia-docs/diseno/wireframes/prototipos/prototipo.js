@@ -7,6 +7,8 @@
    <sc-if value>            muestra u oculta          (Angular: @if)
    onClick="{{ accion }}"   responde a un evento      (Angular: (click))
 
+   <x-table>, <x-tr>…       tabla con filas repetidas  (en Angular, <table> normal)
+
    Abre cualquier prototipo con ?wireframe=1 para verlo en blanco y negro. */
 (function () {
   'use strict';
@@ -41,10 +43,11 @@
       });
       return;
     }
-    var el = document.createElementNS(nodo.namespaceURI, nombre), luego = [];
+    var el = document.createElementNS(nodo.namespaceURI, nombre.replace(/^x-/, '')), luego = [];
     Array.prototype.forEach.call(nodo.attributes, function (a) {
       var v = a.value.indexOf('{{') < 0 ? a.value : valor(a.value, datos), n = a.name.toLowerCase();
       if (n.slice(0, 2) === 'on') { if (typeof v === 'function') el.addEventListener(n.slice(2), v); return; }
+      if (n === 'ref') { if (v) v.current = el; return; }
       if (n === 'value' || n === 'checked') { luego.push([n, v]); return; }
       if (v === null || v === undefined) return;
       if (n === 'disabled') { if (v !== false) el.setAttribute(n, ''); return; }
@@ -69,10 +72,12 @@
     var mov = antes.map(function (e, i) { return [i, e.scrollLeft, e.scrollTop, e.tagName]; }).filter(function (x) { return x[1] || x[2]; });
     hijos(document.getElementById('vista').content, this.renderVals(), nuevo);
     raiz.replaceChildren(nuevo);
+    if (this.montado && this.componentDidUpdate) this.componentDidUpdate();
+    this.montado = true;
     var ahora = raiz.querySelectorAll('*');
     mov.forEach(function (x) { var e = ahora[x[0]]; if (e && e.tagName === x[3]) { e.scrollLeft = x[1]; e.scrollTop = x[2]; } });
     if (foco >= 0 && ahora[foco] && ahora[foco].focus) ahora[foco].focus({ preventScroll: true });
   };
   window.DCLogic = DCLogic;
-  window.arrancar = function (Clase) { var c = new Clase(); if (bn) document.body.style.background = '#FFFFFF'; c.refrescar(); if (c.componentDidMount) c.componentDidMount(); window.prototipo = c; };
+  window.arrancar = function (Clase) { var c = new Clase(); if (bn) { document.body.style.background = '#FFFFFF'; document.documentElement.classList.add('bn'); } c.refrescar(); if (c.componentDidMount) c.componentDidMount(); window.prototipo = c; };
 })();

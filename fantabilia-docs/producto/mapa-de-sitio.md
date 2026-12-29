@@ -31,6 +31,8 @@ Todas las direcciones llevan delante el idioma: `/es` o `/en`.
 | Aviso legal, privacidad, cookies y créditos | `/legal/:pagina` | Todos | Servidor |
 | No encontrada | cualquier otra | Todos | Servidor, con código 404 |
 
+Cómo se ve cada una está en [wireframes](../diseno/wireframes/README.md).
+
 **Menú principal:** Obras, Guías, Viajes, Planificador y Mis viajes.
 
 Las páginas que tienen que salir en Google se generan en el servidor ([decisión 05](../album/05-renderizado-en-servidor.md)). Las demás son personales o muy interactivas y se cargan en el navegador.

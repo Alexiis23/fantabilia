@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72;color:#fff}
+.pieza{color:#2A1B33;text-decoration:none;display:block}.pieza:hover{color:#4E2A72}.marco>img{transition:scale 250ms ease-out}.pieza:hover .marco>img{scale:1.04}
+.num{container-type:inline-size;position:relative;display:block;overflow:hidden;aspect-ratio:3/4}.num>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:var(--o)}.num>img.baja{height:74%}.num>b{position:absolute;left:5cqw;right:5cqw;top:5cqw;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:var(--f);line-height:.92;letter-spacing:-.035em}
+.est{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.cam{height:52px;box-sizing:border-box;width:100%;padding:0 16px;border:1px solid #7A6A82;border-radius:8px;background:#fff;color:#2A1B33;font-size:16px}
+.pes{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;color:#2A1B33;font-size:17px;font-weight:600}.lin{align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#4E2A72;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.cam{height:44px;font-size:16px}.ta{height:auto;padding:10px 14px;line-height:1.45;font-family:inherit;resize:vertical;display:block}select.cam{font-family:inherit}.cand{min-height:32px;padding:0 12px;border:1px solid #4E2A72;border-radius:999px;font-size:14px;font-weight:600}.cas{display:flex;gap:12px;align-items:center;min-height:44px}.cas input{width:22px;height:22px;margin:0;accent-color:#4E2A72}.rec{padding:12px 16px;border:1px solid;border-radius:12px}
+.adm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px;background:#3B1E58;color:#fff}.adm a{color:#fff}
+.mesa{display:flex;align-items:stretch;min-height:860px}.lado{flex:0 0 200px;background:#3B1E58;padding:20px 0;display:flex;flex-direction:column}.lado a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 24px;color:#fff;text-decoration:none;font-weight:500}.lado a:hover{background:#4E2A72}.lado a[aria-current]{background:#4E2A72;font-weight:700;box-shadow:inset 0 -3px #D9A441}.lado a span{background:#D9A441;color:#2A1B33;font-size:14px;font-weight:700;min-width:26px;text-align:center;border-radius:13px;line-height:26px}
+.edi{flex:0 0 380px;box-sizing:border-box;background:#F1E7DD;padding:32px 28px 40px;display:flex;flex-direction:column;gap:14px}.tp{border-collapse:separate;border-spacing:0;font-size:15px}.tp th,.tp td{text-align:left;padding:10px 14px;border-bottom:1px solid #D9CBBF}.tp thead th{font-weight:600;font-size:14px;color:#5C4A66}.tp tbody th{padding:0}.tp tbody tr:last-child>*{border-bottom:0}.fila{width:100%;min-height:58px;padding:8px 14px;border:0;background:transparent;text-align:left;font-size:16px;line-height:1.35}.fila:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1100px){.mesa{flex-direction:column}.lado{flex:none;flex-direction:row;overflow-x:auto;padding:0}.lado a{gap:8px;padding:0 16px;white-space:nowrap}.edi{flex:none;width:100%}.mesa>section{flex:none!important;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+
+
+<main>
+<div class="osc adm"><span class="serif" style="font-weight: 700; font-size: 25px">Fantabilia</span><span style="font-weight: 600; color: #D9A441; margin-right: auto">Panel</span><a href="obras.html" style="font-weight: 600; text-underline-offset: 4px; padding: 10px 0">Ver la web</a></div><div class="mesa"><nav aria-label="Panel" class="osc lado"><a href="#Pendientes">Pendientes<span>{{ npen }}</span></a><a href="#Obras">Obras</a><a href="#Lugares" aria-current="page">Lugares</a><a href="#Rodajes">Rodajes</a><a href="#Guías">Guías</a><a href="#Zonas">Zonas</a><a href="#Imágenes">Imágenes</a><a href="#Sincronización">Sincronización</a></nav>
+<section style="flex: 1 1 0; min-width: 0; padding: 32px 28px 56px; box-sizing: border-box"><div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px"><div><h1 class="serif" style="font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -.03em; color: #4E2A72">Lugares</h1><p role="status" style="color: #5C4A66; margin-top: 6px">{{ cuenta }}</p></div><button class="b b2" style="min-height: 44px; padding: 0 20px">Nuevo lugar</button></div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 16px; margin: 24px 0 18px"><div style="flex: 1 1 200px"><label for="bus" style="font-weight: 600; font-size: 14px">Buscar</label><input id="bus" type="search" value="{{ q }}" onInput="{{ buscar }}" class="cam"></div><div role="group" aria-label="Filtrar lugares" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ filtros }}" as="c"><button onClick="{{ c.f }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid {{ c.borde }}; background: {{ c.fondo }}; color: {{ c.color }}; font-size: 15px; font-weight: 600">{{ c.t }}</button></sc-for></div></div>
+<div style="overflow-x: auto; background: #fff; border: 1px solid #D9CBBF; border-radius: 12px"><x-table class="tp" style="width: 100%; min-width: 560px"><x-thead><x-tr><x-th scope="col" style="width: 38%">Lugar</x-th><x-th scope="col" style="width: 22%">Acceso</x-th><x-th scope="col" style="width: 24%">Falta</x-th><x-th scope="col" style="width: 16%">Bloqueos</x-th></x-tr></x-thead><x-tbody><sc-for list="{{ filas }}" as="r"><x-tr><x-th scope="row" style="background: {{ r.bg }}"><button onClick="{{ r.ver }}" aria-pressed="{{ r.on }}" class="fila"><span style="display: block; font-weight: 600; color: #4E2A72">{{ r.n }}</span><span style="display: block; font-weight: 400; font-size: 14px; color: #5C4A66">{{ r.z }}</span></button></x-th><x-td style="background: {{ r.bg }}">{{ r.at }}</x-td><x-td style="background: {{ r.bg }}; color: {{ r.cf }}; font-weight: {{ r.wf }}">{{ r.fa }}</x-td><x-td style="background: {{ r.bg }}">{{ r.nb }}</x-td></x-tr></sc-for></x-tbody></x-table></div><sc-if value="{{ vacio }}"><p style="padding: 24px 0">Ningún lugar coincide. Cambia la búsqueda o el filtro.</p></sc-if></section>
+<aside aria-label="Editar lugar" class="edi"><h2 class="serif" style="font-weight: 600; font-size: 29px; line-height: 1.15">{{ x.n }}</h2><div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px"><label for="i_n" style="font-weight: 600">Nombre</label><button onClick="{{ c_n.g }}" aria-pressed="{{ c_n.b }}" aria-label="Nombre: {{ c_n.t }}" class="cand" style="background: {{ c_n.bg }}; color: {{ c_n.c }}">{{ c_n.t }}</button></div><input id="i_n" type="text" value="{{ c_n.v }}" onInput="{{ c_n.f }}" class="cam"></div><div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px"><label for="i_a" style="font-weight: 600">Acceso</label><button onClick="{{ c_a.g }}" aria-pressed="{{ c_a.b }}" aria-label="Acceso: {{ c_a.t }}" class="cand" style="background: {{ c_a.bg }}; color: {{ c_a.c }}">{{ c_a.t }}</button></div><select id="i_a" value="{{ c_a.v }}" onChange="{{ c_a.f }}" class="cam"><option value="libre">Libre</option><option value="restringido">Restringido</option><option value="propiedad_privada">Propiedad privada</option><option value="plato">Plató de estudio</option></select></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px"><label for="i_h" style="font-weight: 600">Horario</label></div><input id="i_h" type="text" value="{{ c_h.v }}" onInput="{{ c_h.f }}" class="cam"></div><div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px"><label for="i_p" style="font-weight: 600">Precio</label></div><input id="i_p" type="text" value="{{ c_p.v }}" onInput="{{ c_p.f }}" class="cam"></div></div><div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px"><label for="i_d" style="font-weight: 600">Descripción en español</label><button onClick="{{ c_d.g }}" aria-pressed="{{ c_d.b }}" aria-label="Descripción en español: {{ c_d.t }}" class="cand" style="background: {{ c_d.bg }}; color: {{ c_d.c }}">{{ c_d.t }}</button></div><textarea id="i_d" rows="2" value="{{ c_d.v }}" onInput="{{ c_d.f }}" class="cam ta"></textarea></div><div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px"><label for="i_en" style="font-weight: 600">Descripción en inglés</label></div><textarea id="i_en" rows="2" value="{{ c_en.v }}" onInput="{{ c_en.f }}" class="cam ta"></textarea></div><div><label class="cas"><input type="checkbox" checked="{{ dec }}" onChange="{{ fDec }}"><span>El decorado todavía existe</span></label><label class="cas"><input type="checkbox" checked="{{ sen }}" onChange="{{ fSen }}"><span>Lugar peligroso o frágil</span></label></div><sc-if value="{{ vale }}"><p class="rec" style="border-color: #1E5B34; background: #E6F2E9; color: #1E5B34"><strong style="font-weight: 600">Se recomienda en viajes.</strong> Tendrá el botón «Añadir al viaje».</p></sc-if><sc-if value="{{ novale }}"><p class="rec" style="border-color: #6B4600; background: #FFF1CC; color: #6B4600"><strong style="font-weight: 600">No se recomienda en viajes</strong>, porque {{ por }}.</p></sc-if><div style="display: flex; flex-direction: column; gap: 10px"><button class="b b1" onClick="{{ guardar }}">Guardar</button><p role="status" style="color: #1E5B34; font-weight: 600; min-height: 26px">{{ ok }}</p></div></aside></div>
+</main>
+
+
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+const FILAS = [
+  { id: 1, n: 'Puerta de Pile', z: 'Dubrovnik', a: 'libre', h: 'Siempre abierta', p: 'Gratis', d: 'Entrada principal al casco antiguo.', en: 'Main gate to the old town.', f: 'Desembarco del Rey', o: 'Juego de Tronos', dec: true, sen: false, bl: ['h', 'd'], img: 'ilustraciones/puerta-de-pile.svg' },
+  { id: 2, n: 'Fuerte Lovrijenac', z: 'Dubrovnik', a: 'libre', h: '', p: '', d: 'Fortaleza sobre el mar, fuera de las murallas.', en: '', f: 'Fortaleza Roja', o: 'Juego de Tronos', dec: true, sen: false, bl: [], img: 'ilustraciones/lovrijenac.svg' },
+  { id: 3, n: 'Torre Minčeta', z: 'Dubrovnik', a: 'libre', h: '', p: '', d: 'El punto más alto de las murallas.', en: 'Highest point of the city walls.', f: 'Qarth', o: 'Juego de Tronos', dec: true, sen: false, bl: ['n'], img: 'ilustraciones/torre-minceta.svg' },
+  { id: 4, n: 'Real Alcázar', z: 'Sevilla', a: 'libre', h: 'Con entrada', p: '[Precio]', d: 'Palacio con patios, jardines y estanques.', en: 'Palace with courtyards, gardens and pools.', f: 'Dorne', o: 'Juego de Tronos', dec: true, sen: false, bl: ['d'], img: 'ilustraciones/alcazar.svg' },
+  { id: 5, n: 'Ruinas de Itálica', z: 'Sevilla', a: 'libre', h: 'Consultar antes', p: '[Precio]', d: 'Ciudad romana con un gran anfiteatro.', en: '', f: '', o: 'Juego de Tronos', dec: true, sen: false, bl: [], img: 'ilustraciones/italica.svg' },
+  { id: 6, n: 'Castle Ward', z: 'Irlanda del Norte', a: 'libre', h: 'Con entrada', p: '[Precio]', d: 'Finca con castillo y patio de granja.', en: 'Estate with a castle and farmyard.', f: 'Invernalia', o: 'Juego de Tronos', dec: true, sen: false, bl: [], img: 'ilustraciones/castle-ward.svg' },
+  { id: 7, n: 'Titanic Studios', z: 'Belfast', a: 'plato', h: 'Cerrado al público', p: '', d: 'Estudio donde se rodaron los interiores.', en: 'Studio used for the interior scenes.', f: 'El Salón del Trono', o: 'Juego de Tronos', dec: true, sen: false, bl: ['a'], img: 'ilustraciones/stradun.svg' },
+  { id: 8, n: 'Glenfinnan', z: 'Escocia', a: 'libre', h: 'Siempre abierto', p: 'Gratis', d: 'Viaducto ferroviario en uso.', en: 'Railway viaduct still in use.', f: 'Puente a Hogwarts', o: 'Harry Potter', dec: true, sen: false, bl: ['f'], img: 'ilustraciones/glenfinnan.svg' },
+  { id: 9, n: 'Ogrodzieniec', z: 'Polonia', a: 'libre', h: 'Con entrada', p: '[Precio]', d: 'Ruinas de un castillo sobre rocas.', en: '', f: 'Sodden', o: 'The Witcher', dec: true, sen: false, bl: [], img: 'ilustraciones/ogrodzieniec.svg' }
+];
+const ACC = { libre: 'Libre', restringido: 'Restringido', propiedad_privada: 'Propiedad privada', plato: 'Plató de estudio' };
+const falta = (x) => [!x.f && 'papel', !x.en && 'inglés', !x.h && 'horario'].filter(Boolean);
+const vale = (x) => x.a === 'libre' && x.dec && !x.sen;
+const llano = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const chip = (t, on, f) => ({ t, on, f, fondo: on ? '#4E2A72' : '#fff', color: on ? '#fff' : '#2A1B33', borde: on ? '#4E2A72' : '#7A6A82' });
+class Component extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.state = { id: 2, q: '', fi: '', ed: {}, ok: '' }; }
+  lista() { return FILAS.map((x) => ({ ...x, ...(this.state.ed[x.id] || {}) })); }
+  ficha(x) {
+    const s = this.state, pon = (c) => this.setState({ ed: { ...s.ed, [x.id]: { ...(s.ed[x.id] || {}), ...c } }, ok: '' }), o = { x, vale: vale(x), novale: !vale(x), acc: ACC[x.a], ok: s.ok, por: x.a !== 'libre' ? 'el acceso no es libre' : !x.dec ? 'el decorado ya no existe' : 'está marcado como sensible' };
+    ['n', 'h', 'p', 'd', 'en', 'f', 'a'].forEach((k) => { const b = x.bl.includes(k); o['c_' + k] = { v: x[k], f: (e) => pon({ [k]: e.target.value, bl: b ? x.bl : [...x.bl, k] }), b, t: b ? 'Bloqueado' : 'Se sincroniza', bg: b ? '#4E2A72' : 'transparent', c: b ? '#fff' : '#4E2A72', g: () => pon({ bl: b ? x.bl.filter((i) => i !== k) : [...x.bl, k] }) }; });
+    o.dec = x.dec; o.sen = x.sen; o.fDec = () => pon({ dec: !x.dec }); o.fSen = () => pon({ sen: !x.sen }); o.guardar = () => this.setState({ ok: 'Guardado. La sincronización respetará los campos bloqueados.' });
+    return o;
+  }
+  renderVals() {
+    const s = this.state, t = this.lista(), q = llano(s.q.trim()), ls = t.filter((x) => llano(x.n + ' ' + x.z).includes(q) && (!s.fi || (s.fi === 'f' ? falta(x).length : !vale(x))));
+    return { raiz: this.raiz, q: s.q, buscar: (e) => this.setState({ q: e.target.value }), vacio: !ls.length, cuenta: ls.length === 1 ? '1 lugar' : ls.length + ' lugares', npen: t.filter((x) => falta(x).length).length,
+      filtros: [['Todos', ''], ['Incompletos', 'f'], ['No recomendados', 'n']].map(([a, b]) => chip(a, s.fi === b, () => this.setState({ fi: b }))),
+      filas: ls.map((x) => { const f = falta(x), on = x.id === s.id; return { ...x, on, at: ACC[x.a], fa: f.length ? f.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'Completo', cf: f.length ? '#8B3A5A' : '#5C4A66', wf: f.length ? 600 : 400, nb: x.bl.length || 'Ninguno', bg: on ? '#EDE4F3' : 'transparent', ver: () => this.setState({ id: x.id, ok: '' }) }; }), ...this.ficha(t.find((x) => x.id === s.id)) };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

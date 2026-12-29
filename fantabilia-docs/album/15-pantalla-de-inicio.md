@@ -17,7 +17,7 @@ La portada tiene que explicar qué es Fantabilia y llevar a la persona de su ser
 - **Propuesta A, el globo**, con continentes de puntos sobre ciruela.
 - **Ilustraciones propias** hechas con la paleta Ciruela y oro, en lugar de fotografías.
 
-![Pantalla de inicio en escritorio](../diseno/wireframes/img/color/inicio-escritorio.png)
+![Pantalla de inicio en escritorio](../diseno/wireframes/img/pantallas/inicio-escritorio.png)
 
 ## Lo que cuesta
 

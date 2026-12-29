@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de un destino · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.llena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rot{position:absolute;bottom:24px;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.4}
+.asa{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#D9A441;pointer-events:none}.asa svg{position:absolute;top:50%;left:50%;margin:-28px;padding:14px;border-radius:50%;background:#D9A441}
+.tira{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.comp:focus-within{outline:3px solid #4E2A72;outline-offset:3px}
+@media (max-width:700px){.comp{height:380px!important}.rot{bottom:12px;font-size:14px;max-width:42%;padding:8px 12px;border-radius:12px;box-sizing:border-box}}
+.portada{container-type:inline-size;aspect-ratio:16/8.6}.tit{position:absolute;left:0;right:0;top:3.2cqw;text-align:center;font-weight:700;font-size:17.4cqw;line-height:.95;letter-spacing:-.045em;color:#3B1E58}
+.dato{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #D9CBBF}.dato dt{font-weight:600}.dato dd{color:#5C4A66}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72}
+.carril{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(24px,calc((100% - 1140px)/2)) 20px;scrollbar-color:#D9A441 transparent}.carril li{flex:0 0 min(380px,82vw);scroll-snap-align:center}
+@media (max-width:700px){.portada{aspect-ratio:3/3.4}.capa.p{object-position:26% 100%}.tit{top:7cqw}.entrada{font-size:29px!important}.t2{font-size:42px!important}.art{display:flex!important;flex-direction:column;gap:40px!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+<header style="max-width: 1188px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="obras.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 28px; text-decoration: none">Fantabilia</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 28px; flex-grow: 1"><a href="obras.html">Obras</a><a href="guias.html" aria-current="page">Guías</a><a href="viajes.html">Viajes</a><a href="../6-recorrido.html">Planificador</a><a href="viajes-guardados.html">Mis viajes</a></nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button aria-pressed="true" style="min-width: 48px; height: 44px; border: 0; background: #4E2A72; color: #fff; font-weight: 600; font-size: 15px">ES</button><button aria-pressed="false" style="min-width: 48px; height: 44px; border: 0; background: transparent; color: #4E2A72; font-weight: 600; font-size: 15px">EN</button></div>
+<a class="b b1" href="entrar.html">Entrar</a>
+</header>
+
+<main>
+<section data-escena="1" class="portada" style="position: relative; overflow: hidden; background: #E0AE63">
+<img data-capa=".34" src="ilustraciones/dubrovnik-fondo.svg" alt="" class="capa p"><h1 data-capa=".24" class="serif tit">Dubrovnik</h1>
+<img data-capa=".12" src="ilustraciones/dubrovnik-medio.svg" alt="Ilustración de la ciudad amurallada de Dubrovnik junto al mar al atardecer" class="capa p"><img data-capa="0" src="ilustraciones/dubrovnik-frente.svg" alt="" class="capa p">
+</section>
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 64px 24px 104px; display: flex; flex-wrap: wrap; gap: 44px 88px; align-items: flex-start">
+<div style="flex: 1.7 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px"><p class="serif entrada" style="font-size: 38px; line-height: 1.25; letter-spacing: -.01em; color: #4E2A72; text-wrap: pretty">Una ciudad de piedra sobre el mar que ha sido la capital de Poniente y un casino de otra galaxia.</p><p style="font-size: 18px; max-width: 62ch">Durante siglos fue la capital de la República de Ragusa, una pequeña potencia comercial. Su casco antiguo es Patrimonio Mundial desde 1979.</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="b b1" href="../6-recorrido.html">Planear un viaje aquí</a><a class="b b2" href="#escenas">Ver las escenas</a></div></div>
+<dl style="flex: 1 1 320px; min-width: 0; border-top: 2px solid #2A1B33"><div class="dato"><dt>País</dt><dd>Croacia</dd></div><div class="dato"><dt>Acceso</dt><dd>Libre por las calles, murallas con entrada</dd></div><div class="dato"><dt>Mejor época</dt><dd>Mayo, junio y septiembre</dd></div><div class="dato"><dt>Accesibilidad</dt><dd>Muchas escaleras. La calle Stradun es llana</dd></div><div class="dato"><dt>Horario y precio</dt><dd>[Horario y precio de las murallas]</dd></div></dl>
+</section>
+<section id="escenas" class="osc" style="background: #2A1B33; color: #fff; padding: 96px 0 96px">
+<div style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 0 24px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px"><div><h2 class="serif t2" style="font-weight: 600; font-size: 64px; line-height: 1.02; letter-spacing: -.02em">Sus papeles</h2><div style="margin-top: 14px"><button role="switch" aria-checked="{{ sin }}" onClick="{{ cambiarSin }}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #fff; font-size: 16px"><span aria-hidden="true" style="display: flex; justify-content: {{ sinLado }}; width: 48px; height: 28px; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{ sinPista }}; box-shadow: 0 0 0 2px #fff"><span style="width: 22px; height: 22px; border-radius: 50%; background: #fff"></span></span><span><strong style="font-weight: 600">Modo sin spoilers</strong> {{ sinTexto }}</span></button></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center"><div role="group" aria-label="Filtrar por obra" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ obras }}" as="c"><button onClick="{{ c.f }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid {{ c.borde }}; background: {{ c.fondo }}; color: {{ c.color }}; font-size: 15px; font-weight: 600">{{ c.t }}</button></sc-for></div><div role="group" aria-label="Mover la galería" style="display: flex; gap: 8px"><button class="b bc" onClick="{{ izq }}" aria-label="Escenas anteriores" style="width: 48px; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="b bc" onClick="{{ der }}" aria-label="Escenas siguientes" style="width: 48px; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button></div></div></div>
+<ul ref="{{ carril }}" class="carril" data-sale="1"><sc-for list="{{ sitios }}" as="p"><li><img src="{{ p.img }}" alt="" style="display: block; width: 100%; height: 480px; object-fit: cover">
+<div style="padding: 20px 4px 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><h3 class="serif" style="font-weight: 600; font-size: 29px; line-height: 1.15">{{ p.n }}<span style="display: block; font-weight: 400; font-size: 21px; margin-top: 4px; color: #D9A441">hace de {{ p.fic }}</span></h3>
+<sc-if value="{{ p.ver }}"><p style="color: #EDE4F3; min-height: 52px">{{ p.esc }}</p></sc-if><sc-if value="{{ p.tapa }}"><button onClick="{{ p.mostrar }}" style="min-height: 52px; padding: 0 16px; border: 2px dashed #CDBFDB; border-radius: 8px; background: transparent; color: #fff; font-size: 16px; font-weight: 600">Mostrar escena con spoiler</button></sc-if>
+<button class="b {{ p.clase }}" onClick="{{ p.anadir }}" aria-pressed="{{ p.mio }}" style="min-height: 44px; padding: 0 20px">{{ p.textoMio }}</button></div></li></sc-for></ul>
+</section>
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 104px 24px 112px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 28px" class="art">
+<div style="grid-column: 1 / span 7"><h2 class="serif t2" style="font-weight: 600; font-size: 52px; line-height: 1.05; letter-spacing: -.02em; color: #4E2A72">Lo que no sale en pantalla</h2><p style="margin-top: 20px; font-size: 20px; line-height: 1.6; max-width: 56ch">En la primera temporada, Desembarco del Rey se rodó sobre todo en Malta. El rodaje pasó a Dubrovnik a partir de la segunda.</p></div>
+<div style="grid-column: 9 / span 4; align-self: end"><h2 class="serif" style="font-weight: 600; font-size: 29px; line-height: 1.2">Antes de ir</h2><p style="margin-top: 10px">Recorre las murallas a primera hora: casi no hay sombra. Lleva calzado que agarre, porque la piedra resbala.</p></div>
+<div style="grid-column: 1 / span 4"><h2 class="serif" style="font-weight: 600; font-size: 29px; line-height: 1.2">Aquí vive gente</h2><p style="margin-top: 10px">No ocupes las escaleras para hacer fotos y baja la voz por la noche.</p></div>
+<div style="grid-column: 6 / span 7; border-top: 2px solid #D9A441; padding-top: 24px"><h2 class="serif" style="font-weight: 600; font-size: 29px; line-height: 1.2">Y muy cerca, Lokrum</h2><p style="margin-top: 10px; max-width: 56ch">Una isla frente al puerto viejo a la que se llega en barco. También hace de Qarth.</p></div>
+</section>
+</main>
+
+<footer class="osc" style="background: #4E2A72; color: #fff">
+<div style="max-width: 1188px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px">Fantabilia</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 0 24px; flex-grow: 1; font-size: 15px"><a href="legales.html#aviso" style="color: #fff; padding: 11px 0">Aviso legal</a><a href="legales.html#privacidad" style="color: #fff; padding: 11px 0">Privacidad</a><a href="legales.html#cookies" style="color: #fff; padding: 11px 0">Cookies</a><a href="legales.html#creditos" style="color: #fff; padding: 11px 0">Créditos de imágenes</a></nav>
+</div>
+</footer>
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+const G = 'Juego de Tronos', J = 'Los últimos Jedi';
+const SITIOS = [
+  { id: 'lov', img: 'ilustraciones/lovrijenac.svg', n: 'Fuerte Lovrijenac', fic: 'Fortaleza Roja', o: G, la: 42.6407, lo: 18.1042, esc: 'La fortaleza sobre el mar acoge el torneo del rey.' },
+  { id: 'pil', img: 'ilustraciones/puerta-de-pile.svg', n: 'Puerta de Pile', fic: 'Desembarco del Rey', o: G, la: 42.6417, lo: 18.1066, esc: 'La entrada al casco antiguo es también una puerta de la capital.' },
+  { id: 'min', img: 'ilustraciones/torre-minceta.svg', n: 'Torre Minčeta', fic: 'Qarth', o: G, la: 42.6426, lo: 18.1078, esc: 'Por fuera, la torre es la Casa de los Eternos.' },
+  { id: 'str', img: 'ilustraciones/stradun.svg', n: 'Calle Stradun', fic: 'Canto Bight', o: J, la: 42.6413, lo: 18.1086, esc: 'La calle mayor, de noche, se convierte en la ciudad casino.' },
+  { id: 'rec', img: 'ilustraciones/rectores.svg', n: 'Palacio del Rector', fic: 'Qarth', o: G, la: 42.6404, lo: 18.1106, esc: 'El atrio es el palacio del Rey de las Especias.' },
+  { id: 'jes', img: 'ilustraciones/escalera-jesuitas.svg', n: 'Escalera de los Jesuitas', fic: 'Desembarco del Rey', o: G, sp: true, la: 42.6393, lo: 18.1094, esc: 'Aquí empieza el paseo de la vergüenza de Cersei.' }
+];
+const chip = (t, on, f) => ({ t, on, f, fondo: on ? '#4E2A72' : '#fff', color: on ? '#fff' : '#2A1B33', borde: on ? '#4E2A72' : '#7A6A82' });
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+class Vivo extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.px = 0; this.mover = () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.capas()); }; this.raton = (e) => { this.px = e.clientX / innerWidth - .5; this.mover(); }; }
+  componentDidMount() { document.addEventListener('scroll', this.mover, { capture: true, passive: true }); document.addEventListener('pointermove', this.raton, { passive: true }); addEventListener('resize', this.mover); quieto.addEventListener('change', this.mover); this.mover(); }
+  componentDidUpdate() { this.mover(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener('scroll', this.mover, { capture: true }); document.removeEventListener('pointermove', this.raton); removeEventListener('resize', this.mover); quieto.removeEventListener('change', this.mover); }
+  capas() {
+    const r = this.raiz.current; if (!r) return; const alto = innerHeight, no = quieto.matches;
+    r.querySelectorAll('[data-capa]').forEach((e) => { const k = +e.getAttribute('data-capa'), c = e.closest('[data-escena]').getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; e.style.translate = no ? 'none' : (this.px * (k - .4) * 44).toFixed(1) + 'px ' + (Math.max(0, -c.top) * k).toFixed(1) + 'px'; });
+    r.querySelectorAll('[data-marco]').forEach((e) => { const c = e.parentNode.getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; const t = Math.max(-1, Math.min(1, (c.top + c.height / 2 - alto / 2) / alto)); e.style.translate = no ? 'none' : '0 ' + (t * -5).toFixed(2) + '%'; });
+  }
+}
+class Component extends Vivo {
+  constructor(p) { super(p); this.carril = { current: null }; this.state = { o: '', sin: true, vistos: {}, mios: {} }; }
+  renderVals() {
+    const s = this.state, ls = SITIOS.filter((p) => !s.o || p.o === s.o), lado = (d) => () => { const c = this.carril.current; if (c) c.scrollBy({ left: d * 408, behavior: quieto.matches ? 'auto' : 'smooth' }); };
+    return { raiz: this.raiz, carril: this.carril, izq: lado(-1), der: lado(1), sin: s.sin, sinTexto: s.sin ? 'activado' : 'desactivado', sinLado: s.sin ? 'flex-end' : 'flex-start', sinPista: s.sin ? '#4E2A72' : '#7A6A82', cambiarSin: () => this.setState({ sin: !s.sin, vistos: {} }),
+      obras: ['', G, J].map((o) => { const on = s.o === o; return { ...chip(o || 'Todas', on, () => this.setState({ o })), fondo: on ? '#D9A441' : 'transparent', color: on ? '#2A1B33' : '#fff', borde: on ? '#D9A441' : '#CDBFDB' }; }),
+      sitios: ls.map((p) => { const tapa = !!p.sp && s.sin && !s.vistos[p.id], mio = !!s.mios[p.id]; return { ...p, tapa, ver: !tapa, mio, clase: mio ? 'b3' : 'bc', textoMio: mio ? 'En tu viaje' : 'Añadir al viaje', mostrar: () => this.setState({ vistos: { ...s.vistos, [p.id]: true } }), anadir: () => this.setState({ mios: { ...s.mios, [p.id]: !mio } }) }; }) };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

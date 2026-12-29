@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar o registrarse · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72;color:#fff}
+.pieza{color:#2A1B33;text-decoration:none;display:block}.pieza:hover{color:#4E2A72}.marco>img{transition:scale 250ms ease-out}.pieza:hover .marco>img{scale:1.04}
+.num{container-type:inline-size;position:relative;display:block;overflow:hidden;aspect-ratio:3/4}.num>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:var(--o)}.num>img.baja{height:74%}.num>b{position:absolute;left:5cqw;right:5cqw;top:5cqw;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:var(--f);line-height:.92;letter-spacing:-.035em}
+.est{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.cam{height:52px;box-sizing:border-box;width:100%;padding:0 16px;border:1px solid #7A6A82;border-radius:8px;background:#fff;color:#2A1B33;font-size:16px}
+.pes{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;color:#2A1B33;font-size:17px;font-weight:600}.lin{align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#4E2A72;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.dos{display:flex;min-height:820px}.lado{flex:0 0 52%;position:relative;overflow:hidden;background:#E0AE63;container-type:inline-size}.gran{position:absolute;left:7cqw;right:4cqw;top:3.5cqw;font-weight:700;font-size:15.5cqw;line-height:.9;letter-spacing:-.04em;color:#3B1E58}
+@media (max-width:991px){.dos{flex-direction:column;min-height:0}.lado{flex:none;height:300px}.gran{font-size:13cqw}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+<header style="max-width: 1188px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="obras.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 28px; text-decoration: none">Fantabilia</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 28px; flex-grow: 1"><a href="obras.html">Obras</a><a href="guias.html">Guías</a><a href="viajes.html">Viajes</a><a href="../6-recorrido.html">Planificador</a><a href="viajes-guardados.html">Mis viajes</a></nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button aria-pressed="true" style="min-width: 48px; height: 44px; border: 0; background: #4E2A72; color: #fff; font-weight: 600; font-size: 15px">ES</button><button aria-pressed="false" style="min-width: 48px; height: 44px; border: 0; background: transparent; color: #4E2A72; font-weight: 600; font-size: 15px">EN</button></div>
+<a class="b b1" href="entrar.html">Entrar</a>
+</header>
+
+<main>
+<section class="dos"><div data-escena="1" class="lado"><img data-capa=".2" src="ilustraciones/dubrovnik-fondo.svg" alt="" class="capa" style="object-position: 26% 100%"><p data-capa=".12" class="serif gran">Buen viaje</p><img data-capa=".08" src="ilustraciones/dubrovnik-medio.svg" alt="" class="capa" style="object-position: 26% 100%"><img data-capa="0" src="ilustraciones/dubrovnik-frente.svg" alt="" class="capa" style="object-position: 26% 100%"></div>
+<div style="flex: 1 1 0; min-width: 0; display: grid; place-items: center; padding: 64px 24px"><div style="width: 100%; max-width: 440px"><div style="display: flex; flex-direction: column; gap: 20px">
+<h1 class="serif" style="font-weight: 600; font-size: 52px; line-height: 1.05; letter-spacing: -.02em; color: #4E2A72">{{ titulo }}</h1><p style="max-width: 46ch">{{ ayuda }}</p>
+<sc-if value="{{ conTabs }}"><div role="group" aria-label="Qué quieres hacer" style="display: flex; gap: 24px; border-bottom: 1px solid #D9CBBF"><button onClick="{{ irEntrar }}" aria-pressed="{{ esEntrar }}" class="pes" style="border-color: {{ r1 }}">Entrar</button><button onClick="{{ irRegistro }}" aria-pressed="{{ esRegistro }}" class="pes" style="border-color: {{ r2 }}">Crear cuenta</button></div></sc-if>
+<sc-if value="{{ enviado }}"><div role="status" style="display: flex; gap: 12px; padding: 16px 18px; border: 1px solid #1E5B34; border-radius: 12px; background: #E6F2E9; color: #1E5B34"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"></path></svg><p>Si hay una cuenta con ese correo, te llegará un enlace en unos minutos.</p></div></sc-if>
+<sc-if value="{{ pide }}"><div style="display: flex; flex-direction: column; gap: 6px"><label for="correo" style="font-weight: 600">Correo</label><input id="correo" type="email" autocomplete="email" class="cam"></div></sc-if>
+<sc-if value="{{ conClave }}"><div style="display: flex; flex-direction: column; gap: 6px"><label for="clave" style="font-weight: 600">Contraseña</label><input id="clave" type="password" autocomplete="{{ auto }}" class="cam" aria-describedby="nota-clave"><p id="nota-clave" style="font-size: 14px; color: #5C4A66">{{ notaClave }}</p></div></sc-if>
+<sc-if value="{{ esRegistro }}"><label style="display: flex; gap: 12px; align-items: flex-start; min-height: 44px"><input type="checkbox" style="width: 24px; height: 24px; margin: 0; accent-color: #4E2A72; flex: none"><span>Acepto las condiciones y la <a href="#privacidad">política de privacidad</a>.</span></label></sc-if>
+<button class="b b1" onClick="{{ enviar }}" style="width: 100%">{{ accion }}</button>
+<sc-if value="{{ conTabs }}"><button class="b b2" style="width: 100%">Continuar con Google</button></sc-if>
+<sc-if value="{{ esEntrar }}"><button class="lin" onClick="{{ irRecuperar }}">He olvidado la contraseña</button></sc-if><sc-if value="{{ esRecuperar }}"><button class="lin" onClick="{{ irEntrar }}">Volver a entrar</button></sc-if></div></div></div></section>
+</main>
+
+<footer class="osc" style="background: #4E2A72; color: #fff">
+<div style="max-width: 1188px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px">Fantabilia</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 0 24px; flex-grow: 1; font-size: 15px"><a href="legales.html#aviso" style="color: #fff; padding: 11px 0">Aviso legal</a><a href="legales.html#privacidad" style="color: #fff; padding: 11px 0">Privacidad</a><a href="legales.html#cookies" style="color: #fff; padding: 11px 0">Cookies</a><a href="legales.html#creditos" style="color: #fff; padding: 11px 0">Créditos de imágenes</a></nav>
+</div>
+</footer>
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+const AYUDA = { entrar: ['Hola de nuevo', 'Tu borrador de Dubrovnik sigue aquí. Se guardará en cuanto entres.', 'Entrar'], registro: ['Crea tu cuenta', 'Para guardar viajes, ver tu calendario y llenar el pasaporte.', 'Crear cuenta'], recuperar: ['Recupera tu contraseña', 'Escribe tu correo y te enviamos un enlace para cambiarla.', 'Enviar enlace'] };
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+class Vivo extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.px = 0; this.mover = () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.capas()); }; this.raton = (e) => { this.px = e.clientX / innerWidth - .5; this.mover(); }; }
+  componentDidMount() { document.addEventListener('scroll', this.mover, { capture: true, passive: true }); document.addEventListener('pointermove', this.raton, { passive: true }); addEventListener('resize', this.mover); quieto.addEventListener('change', this.mover); this.mover(); }
+  componentDidUpdate() { this.mover(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener('scroll', this.mover, { capture: true }); document.removeEventListener('pointermove', this.raton); removeEventListener('resize', this.mover); quieto.removeEventListener('change', this.mover); }
+  capas() {
+    const r = this.raiz.current; if (!r) return; const alto = innerHeight, no = quieto.matches;
+    r.querySelectorAll('[data-capa]').forEach((e) => { const k = +e.getAttribute('data-capa'), c = e.closest('[data-escena]').getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; e.style.translate = no ? 'none' : (this.px * (k - .4) * 44).toFixed(1) + 'px ' + (Math.max(0, -c.top) * k).toFixed(1) + 'px'; });
+    r.querySelectorAll('[data-marco]').forEach((e) => { const c = e.parentNode.getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; const t = Math.max(-1, Math.min(1, (c.top + c.height / 2 - alto / 2) / alto)); e.style.translate = no ? 'none' : '0 ' + (t * -5).toFixed(2) + '%'; });
+  }
+}
+class Component extends Vivo {
+  state = { modo: 'entrar', enviado: false };
+  acceso(s) {
+    const [titulo, ayuda, accion] = AYUDA[s.modo], ir = (modo) => () => this.setState({ modo, enviado: false });
+    return { titulo, ayuda, accion: s.enviado ? 'Enviar otra vez' : accion, esEntrar: s.modo === 'entrar', esRegistro: s.modo === 'registro', esRecuperar: s.modo === 'recuperar', conTabs: s.modo !== 'recuperar', conClave: s.modo !== 'recuperar', pide: true, enviado: s.enviado,
+      auto: s.modo === 'registro' ? 'new-password' : 'current-password', notaClave: s.modo === 'registro' ? 'Al menos 12 caracteres.' : 'La que usaste al crear la cuenta.', r1: s.modo === 'entrar' ? '#D9A441' : 'transparent', r2: s.modo === 'registro' ? '#D9A441' : 'transparent',
+      irEntrar: ir('entrar'), irRegistro: ir('registro'), irRecuperar: ir('recuperar'), enviar: () => { if (s.modo === 'recuperar') this.setState({ enviado: true }); } };
+  }
+  renderVals() { return { raiz: this.raiz, ...this.acceso(this.state) }; }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

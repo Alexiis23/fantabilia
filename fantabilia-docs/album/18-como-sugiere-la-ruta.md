@@ -126,4 +126,4 @@ LIMIT 12;
 
 ---
 
-[Anterior](17-propuestas-del-planificador.md) · [Índice](README.md)
+[Anterior](17-propuestas-del-planificador.md) · [Índice](README.md) · [Siguiente](19-obras-y-guias.md)

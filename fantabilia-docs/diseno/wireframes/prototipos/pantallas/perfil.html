@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72;color:#fff}
+.pieza{color:#2A1B33;text-decoration:none;display:block}.pieza:hover{color:#4E2A72}.marco>img{transition:scale 250ms ease-out}.pieza:hover .marco>img{scale:1.04}
+.num{container-type:inline-size;position:relative;display:block;overflow:hidden;aspect-ratio:3/4}.num>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:var(--o)}.num>img.baja{height:74%}.num>b{position:absolute;left:5cqw;right:5cqw;top:5cqw;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:var(--f);line-height:.92;letter-spacing:-.035em}
+.est{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.cam{height:52px;box-sizing:border-box;width:100%;padding:0 16px;border:1px solid #7A6A82;border-radius:8px;background:#fff;color:#2A1B33;font-size:16px}
+.pes{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;color:#2A1B33;font-size:17px;font-weight:600}.lin{align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#4E2A72;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ida{min-height:48px;padding:0 24px;border:0;font-size:16px;font-weight:600}.br{background:#fff;color:#9B1C14;border-color:#9B1C14}.br:hover{background:#FCE8E6}.bx{background:#9B1C14;color:#fff}.bx:hover{background:#7E150F;color:#fff}
+.fila2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px 32px}.fila2 dt{font-weight:600}.fila2 dd{color:#5C4A66}
+.demo{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:#fff;border:1px solid #D9CBBF;padding:20px;box-sizing:border-box;width:100%}
+.ap{display:grid;grid-template-columns:5fr 7fr;gap:24px 56px;padding:44px 0;border-top:2px solid #2A1B33}.ap>div{max-width:620px;width:100%}
+@media (max-width:700px){.t1{font-size:80px!important}.ap{grid-template-columns:1fr;padding:32px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+<header style="max-width: 1188px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="obras.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 28px; text-decoration: none">Fantabilia</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 28px; flex-grow: 1"><a href="obras.html">Obras</a><a href="guias.html">Guías</a><a href="viajes.html">Viajes</a><a href="../6-recorrido.html">Planificador</a><a href="viajes-guardados.html">Mis viajes</a></nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button aria-pressed="true" style="min-width: 48px; height: 44px; border: 0; background: #4E2A72; color: #fff; font-weight: 600; font-size: 15px">ES</button><button aria-pressed="false" style="min-width: 48px; height: 44px; border: 0; background: transparent; color: #4E2A72; font-weight: 600; font-size: 15px">EN</button></div>
+<a class="b b2" href="perfil.html">Perfil</a>
+</header>
+
+<main>
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 44px 24px 24px"><h1 class="serif t1" style="font-weight: 700; font-size: 104px; line-height: .95; letter-spacing: -.04em; color: #4E2A72">Perfil</h1></section>
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 24px 24px 104px"><div class="ap"><h2 class="serif" style="font-weight: 600; font-size: 36px; line-height: 1.1">Tu cuenta</h2><div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><dl class="fila2"><div><dt>Correo</dt><dd>[tu correo]</dd><button class="lin">Cambiar correo</button></div><div><dt>Contraseña</dt><dd>Guardada y cifrada</dd><button class="lin">Cambiar contraseña</button></div></dl></div></div><div class="ap"><h2 class="serif" style="font-weight: 600; font-size: 36px; line-height: 1.1">Idioma</h2><div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><div role="group" aria-label="Idioma de la web" style="display: inline-flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button onClick="{{ iEs }}" aria-pressed="{{ es }}" class="ida" style="background: {{ f1 }}; color: {{ c1 }}">Español</button><button onClick="{{ iEn }}" aria-pressed="{{ en }}" class="ida" style="background: {{ f2 }}; color: {{ c2 }}">English</button></div></div></div><div class="ap"><h2 class="serif" style="font-weight: 600; font-size: 36px; line-height: 1.1">Spoilers</h2><div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><button role="switch" aria-checked="{{ sin }}" onClick="{{ cambiarSin }}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #2A1B33; font-size: 16px"><span aria-hidden="true" style="display: flex; justify-content: {{ sinLado }}; width: 48px; height: 28px; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{ sinPista }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #fff"></span></span><span><strong style="font-weight: 600">Modo sin spoilers</strong> {{ sinTexto }}</span></button><p style="color: #5C4A66; max-width: 52ch">Las escenas que cuentan la trama quedan tapadas. Puedes destaparlas una a una.</p><div class="demo"><span class="marco" style="width: 180px; height: 150px; flex: none"><img src="ilustraciones/escalera-jesuitas.svg" alt=""></span><div><p style="font-weight: 600">Así se verá</p><p class="serif" style="font-weight: 600; font-size: 23px; line-height: 1.2; margin: 4px 0 8px">Escalera de los Jesuitas</p><sc-if value="{{ sin }}"><p style="padding: 10px 14px; border: 2px dashed #7A6A82; border-radius: 8px">Escena con spoiler, tapada</p></sc-if><sc-if value="{{ con }}"><p>Aquí empieza el paseo de la vergüenza de Cersei.</p></sc-if></div></div></div></div><div class="ap"><h2 class="serif" style="font-weight: 600; font-size: 36px; line-height: 1.1">Tus datos</h2><div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><p style="max-width: 52ch">Un archivo con tu cuenta, tus viajes y tus ajustes.</p><button class="b b2" onClick="{{ descargar }}">Descargar mis datos</button><sc-if value="{{ descargado }}"><p role="status" style="color: #1E5B34; font-weight: 600">Estamos preparando el archivo.</p></sc-if></div></div><div class="ap"><h2 class="serif" style="font-weight: 600; font-size: 36px; line-height: 1.1">Borrar la cuenta</h2><div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><sc-if value="{{ noBaja }}"><p style="max-width: 52ch">Se borran tus viajes, tu calendario y tu pasaporte. No se puede deshacer.</p><button class="b br" onClick="{{ pedir }}">Borrar mi cuenta</button></sc-if><sc-if value="{{ baja }}"><div role="alert" style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid #9B1C14; border-radius: 12px; background: #FCE8E6"><p style="color: #9B1C14; font-weight: 600">Vas a borrar 7 viajes y 4 sellos para siempre.</p><div style="display: flex; flex-direction: column; gap: 6px"><label for="conf" style="font-weight: 600">Escribe tu contraseña para confirmar</label><input id="conf" type="password" autocomplete="current-password" class="cam"></div><div style="display: flex; flex-wrap: wrap; gap: 12px"><button class="b bx">Borrar para siempre</button><button class="b b2" onClick="{{ dejar }}">Conservar la cuenta</button></div></div></sc-if></div></div><div class="ap"><h2 class="serif" style="font-weight: 600; font-size: 36px; line-height: 1.1">Sesión</h2><div><button class="b b2">Cerrar sesión</button></div></div></section>
+</main>
+
+<footer class="osc" style="background: #4E2A72; color: #fff">
+<div style="max-width: 1188px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px">Fantabilia</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 0 24px; flex-grow: 1; font-size: 15px"><a href="legales.html#aviso" style="color: #fff; padding: 11px 0">Aviso legal</a><a href="legales.html#privacidad" style="color: #fff; padding: 11px 0">Privacidad</a><a href="legales.html#cookies" style="color: #fff; padding: 11px 0">Cookies</a><a href="legales.html#creditos" style="color: #fff; padding: 11px 0">Créditos de imágenes</a></nav>
+</div>
+</footer>
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+class Vivo extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.px = 0; this.mover = () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.capas()); }; this.raton = (e) => { this.px = e.clientX / innerWidth - .5; this.mover(); }; }
+  componentDidMount() { document.addEventListener('scroll', this.mover, { capture: true, passive: true }); document.addEventListener('pointermove', this.raton, { passive: true }); addEventListener('resize', this.mover); quieto.addEventListener('change', this.mover); this.mover(); }
+  componentDidUpdate() { this.mover(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener('scroll', this.mover, { capture: true }); document.removeEventListener('pointermove', this.raton); removeEventListener('resize', this.mover); quieto.removeEventListener('change', this.mover); }
+  capas() {
+    const r = this.raiz.current; if (!r) return; const alto = innerHeight, no = quieto.matches;
+    r.querySelectorAll('[data-capa]').forEach((e) => { const k = +e.getAttribute('data-capa'), c = e.closest('[data-escena]').getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; e.style.translate = no ? 'none' : (this.px * (k - .4) * 44).toFixed(1) + 'px ' + (Math.max(0, -c.top) * k).toFixed(1) + 'px'; });
+    r.querySelectorAll('[data-marco]').forEach((e) => { const c = e.parentNode.getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; const t = Math.max(-1, Math.min(1, (c.top + c.height / 2 - alto / 2) / alto)); e.style.translate = no ? 'none' : '0 ' + (t * -5).toFixed(2) + '%'; });
+  }
+}
+class Component extends Vivo {
+  state = { idioma: 'es', sin: true, baja: false, desc: false, vistos: {} };
+  ajustes(s) {
+    return { es: s.idioma === 'es', en: s.idioma === 'en', iEs: () => this.setState({ idioma: 'es' }), iEn: () => this.setState({ idioma: 'en' }), f1: s.idioma === 'es' ? '#4E2A72' : '#fff', c1: s.idioma === 'es' ? '#fff' : '#4E2A72', f2: s.idioma === 'en' ? '#4E2A72' : '#fff', c2: s.idioma === 'en' ? '#fff' : '#4E2A72',
+      baja: s.baja, noBaja: !s.baja, descargado: s.desc, descargar: () => this.setState({ desc: true }), pedir: () => this.setState({ baja: true }), dejar: () => this.setState({ baja: false }) };
+  }
+  renderVals() { const s = this.state; return { raiz: this.raiz, con: !s.sin, sin: s.sin, sinTexto: s.sin ? 'activado' : 'desactivado', sinLado: s.sin ? 'flex-end' : 'flex-start', sinPista: s.sin ? '#4E2A72' : '#7A6A82', cambiarSin: () => this.setState({ sin: !s.sin, vistos: {} }), ...this.ajustes(s) }; }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

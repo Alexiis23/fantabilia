@@ -27,7 +27,7 @@ fantabilia-docs/
 ├── producto/            mapa de sitio, requisitos y planificación
 ├── diseno/
 │   ├── ui-kit/          colores, letra, componentes y tokens.css
-│   └── wireframes/      capturas y prototipos
+│   └── wireframes/      pantallas elegidas, propuestas y prototipos
 ├── datos/               modelo, fuentes y esquema.sql
 ├── arquitectura/        estructura, seguridad y despliegue
 ├── api/                 endpoints
@@ -48,7 +48,11 @@ fantabilia-docs/
 | Elegir la versión definitiva del planificador ([17](album/17-propuestas-del-planificador.md) y [18](album/18-como-sugiere-la-ruta.md)) | Una decisión |
 | Fechas reales y horas en la [planificación](producto/planificacion.md) | La fecha de entrega |
 | Dónde se aloja el back ([11](album/11-donde-se-despliega.md)) | Una decisión |
-| Pantallas de obras, guías, viajes, mis viajes, entrar y panel | Diseño |
+| Aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño | Una decisión |
+| Registro de quien no acepta reCAPTCHA ([21](album/21-panel-legales-y-404.md)) | Una decisión |
+| Resto de secciones del panel, y estados de carga y de error | Diseño |
+| Pasar el planificador al estilo de las pantallas nuevas | Elegir su versión |
+| Textos legales revisados | Los datos del titular y una revisión |
 | Capturas del inicio en móvil y tablet, y su menú actualizado | Diseño |
 | Resultados de las [pruebas](pruebas/README.md) | El código |
 | Guía de instalación y manual de uso | El código |

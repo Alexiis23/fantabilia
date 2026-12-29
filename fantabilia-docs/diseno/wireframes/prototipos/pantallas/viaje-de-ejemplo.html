@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viaje de ejemplo · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72;color:#fff}
+.pieza{color:#2A1B33;text-decoration:none;display:block}.pieza:hover{color:#4E2A72}.marco>img{transition:scale 250ms ease-out}.pieza:hover .marco>img{scale:1.04}
+.num{container-type:inline-size;position:relative;display:block;overflow:hidden;aspect-ratio:3/4}.num>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:var(--o)}.num>img.baja{height:74%}.num>b{position:absolute;left:5cqw;right:5cqw;top:5cqw;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:var(--f);line-height:.92;letter-spacing:-.035em}
+.est{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.ran{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}.ran::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--r,#CDBFDB)}.ran::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;border:4px solid #fff;background:#D9A441;box-shadow:0 2px 8px rgba(42,27,51,.4)}.ran::-moz-range-track{height:6px;border-radius:3px;background:var(--r,#CDBFDB)}.ran::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:4px solid #fff;background:#D9A441}
+.fon{position:absolute;left:0;top:0;width:100%;height:680px;object-fit:cover;object-position:20% 70%;transition:opacity 600ms ease-in-out}.cont{position:relative;height:680px;max-width:1188px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end}.ficha{width:min(400px,100%);background:#FBF6EE;color:#2A1B33;box-shadow:0 24px 60px rgba(42,27,51,.35)}
+.marcas{display:flex;justify-content:space-between}.marcas button{flex:0 0 72px;min-height:48px;padding:0;border:0;background:transparent;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:flex-end}.marcas button span{width:100%}.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px 32px;margin-top:40px}
+@media (max-width:700px){.cont{height:auto;padding:180px 24px 24px}.fon{height:760px;object-position:26% 60%}.marcas button{flex:0 0 40px;font-size:14px}.marcas button span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+<header style="max-width: 1188px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="obras.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 28px; text-decoration: none">Fantabilia</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 28px; flex-grow: 1"><a href="obras.html">Obras</a><a href="guias.html">Guías</a><a href="viajes.html" aria-current="page">Viajes</a><a href="../6-recorrido.html">Planificador</a><a href="viajes-guardados.html">Mis viajes</a></nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button aria-pressed="true" style="min-width: 48px; height: 44px; border: 0; background: #4E2A72; color: #fff; font-weight: 600; font-size: 15px">ES</button><button aria-pressed="false" style="min-width: 48px; height: 44px; border: 0; background: transparent; color: #4E2A72; font-weight: 600; font-size: 15px">EN</button></div>
+<a class="b b1" href="entrar.html">Entrar</a>
+</header>
+
+<main>
+<section aria-label="Recorrido del viaje" class="esce" style="position: relative; overflow: hidden; background: #3B1E58; color: #fff">
+<img src="ilustraciones/dubrovnik.svg" alt="" class="fon"><img src="ilustraciones/dubrovnik-noche.svg" alt="" class="fon" style="opacity: {{ noche }}">
+<div class="cont"><div class="ficha" aria-live="polite"><img src="{{ p.img }}" alt="" style="display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 60%"><div style="padding: 20px 24px 24px"><p style="font-weight: 600; color: #8B3A5A">Día {{ p.k }}, {{ p.mm }}</p><h2 class="serif" style="font-weight: 600; font-size: 32px; line-height: 1.1; margin-top: 4px">{{ p.n }}</h2><p style="color: #8B3A5A; font-weight: 600">hace de {{ p.f }}</p><p style="margin-top: 8px">{{ p.x }}</p></div></div></div>
+<div class="osc" style="position: relative; background: #2A1B33"><div style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 22px 24px 26px"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><h1 class="serif" style="font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -.03em">Dubrovnik en 3 días</h1><button class="b b3" onClick="{{ copiar }}">{{ textoCopia }}</button></div>
+<div style="margin-top: 14px; --r: #7A5C99"><input type="range" min="0" max="6" step="1" value="{{ i }}" onInput="{{ mover }}" aria-label="Avanzar por el viaje" aria-valuetext="{{ p.n }}" class="ran"></div>
+<div class="marcas"><sc-for list="{{ marcas }}" as="m"><button onClick="{{ m.ir }}" aria-pressed="{{ m.on }}" style="color: {{ m.c }}; text-align: {{ m.al }}"><span style="display: block; font-weight: 700">{{ m.dia }}</span><span style="display: block; font-size: 14px">{{ m.m }}</span></button></sc-for></div></div></div></section>
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 80px 24px 96px"><p style="font-size: 19px; max-width: 60ch">Mueve el punto dorado y pasa de la mañana del primer día a la tarde del último. Aquí tienes el recorrido entero:</p>
+<ol class="tres"><sc-for list="{{ dias }}" as="d"><li style="border-top: 2px solid #2A1B33; padding-top: 16px"><p style="font-weight: 600; color: #8B3A5A">Día {{ d.k }}</p><h2 class="serif" style="font-weight: 600; font-size: 32px; line-height: 1.12">{{ d.t }}</h2><ul style="margin-top: 14px"><sc-for list="{{ d.s }}" as="p"><li style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #D9CBBF"><span style="color: #5C4A66">{{ p.m }}</span><span><span style="display: block; font-weight: 600">{{ p.n }}</span><span style="color: #8B3A5A">hace de {{ p.f }}</span></span></li></sc-for></ul></li></sc-for></ol></section>
+</main>
+
+<footer class="osc" style="background: #4E2A72; color: #fff">
+<div style="max-width: 1188px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px">Fantabilia</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 0 24px; flex-grow: 1; font-size: 15px"><a href="legales.html#aviso" style="color: #fff; padding: 11px 0">Aviso legal</a><a href="legales.html#privacidad" style="color: #fff; padding: 11px 0">Privacidad</a><a href="legales.html#cookies" style="color: #fff; padding: 11px 0">Cookies</a><a href="legales.html#creditos" style="color: #fff; padding: 11px 0">Créditos de imágenes</a></nav>
+</div>
+</footer>
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+const DIAS = [
+  { t: 'Las murallas', s: [{ m: 'Mañana', n: 'Puerta de Pile', f: 'Desembarco del Rey', img: 'ilustraciones/puerta-de-pile.svg', x: 'La entrada al casco antiguo es también una puerta de la capital.' }, { m: 'Tarde', n: 'Fuerte Lovrijenac', f: 'Fortaleza Roja', img: 'ilustraciones/lovrijenac.svg', x: 'La fortaleza sobre el mar acoge el torneo del rey.' }] },
+  { t: 'Palacios y casinos', s: [{ m: 'Mañana', n: 'Torre Minčeta', f: 'Qarth', img: 'ilustraciones/torre-minceta.svg', x: 'Por fuera, la torre es la Casa de los Eternos.' }, { m: 'Tarde', n: 'Palacio del Rector', f: 'Qarth', img: 'ilustraciones/rectores.svg', x: 'El atrio es el palacio del Rey de las Especias.' }, { m: 'Noche', n: 'Calle Stradun', f: 'Canto Bight', img: 'ilustraciones/stradun.svg', x: 'La calle mayor, de noche, se convierte en la ciudad casino.' }] },
+  { t: 'Escaleras y mar', s: [{ m: 'Mañana', n: 'Escalera de los Jesuitas', f: 'Desembarco del Rey', img: 'ilustraciones/escalera-jesuitas.svg', x: 'Una de las escaleras más reconocibles de la serie.' }, { m: 'Tarde', n: 'Isla de Lokrum', f: 'Qarth', img: 'ilustraciones/lokrum.svg', x: 'Se llega en barco desde el puerto viejo.' }] }
+];
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+class Vivo extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.px = 0; this.mover = () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.capas()); }; this.raton = (e) => { this.px = e.clientX / innerWidth - .5; this.mover(); }; }
+  componentDidMount() { document.addEventListener('scroll', this.mover, { capture: true, passive: true }); document.addEventListener('pointermove', this.raton, { passive: true }); addEventListener('resize', this.mover); quieto.addEventListener('change', this.mover); this.mover(); }
+  componentDidUpdate() { this.mover(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener('scroll', this.mover, { capture: true }); document.removeEventListener('pointermove', this.raton); removeEventListener('resize', this.mover); quieto.removeEventListener('change', this.mover); }
+  capas() {
+    const r = this.raiz.current; if (!r) return; const alto = innerHeight, no = quieto.matches;
+    r.querySelectorAll('[data-capa]').forEach((e) => { const k = +e.getAttribute('data-capa'), c = e.closest('[data-escena]').getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; e.style.translate = no ? 'none' : (this.px * (k - .4) * 44).toFixed(1) + 'px ' + (Math.max(0, -c.top) * k).toFixed(1) + 'px'; });
+    r.querySelectorAll('[data-marco]').forEach((e) => { const c = e.parentNode.getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; const t = Math.max(-1, Math.min(1, (c.top + c.height / 2 - alto / 2) / alto)); e.style.translate = no ? 'none' : '0 ' + (t * -5).toFixed(2) + '%'; });
+  }
+}
+const PASOS = DIAS.flatMap((d, i) => d.s.map((p, j) => ({ ...p, k: i + 1, j, mm: p.m.toLowerCase() }))), LUZ = { 'Mañana': 0, 'Tarde': .38, 'Noche': 1 };
+class Component extends Vivo {
+  state = { i: 0, copia: false };
+  renderVals() { const s = this.state, p = PASOS[s.i]; return { raiz: this.raiz, copiado: s.copia, copiar: () => this.setState({ copia: true }), textoCopia: s.copia ? 'Copiado a tu planificador' : 'Copiar y modificar', p, i: s.i, noche: LUZ[p.m], mover: (e) => this.setState({ i: +e.target.value }), dias: DIAS.map((d, i) => ({ ...d, k: i + 1 })),
+    marcas: PASOS.map((x, i) => ({ dia: x.j ? '' : 'Día ' + x.k, m: x.m, on: i === s.i, c: i === s.i ? '#D9A441' : '#EDE4F3', al: i ? i === 6 ? 'right' : 'center' : 'left', ir: () => this.setState({ i }) })) }; }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

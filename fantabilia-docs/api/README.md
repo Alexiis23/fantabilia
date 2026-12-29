@@ -79,7 +79,7 @@ El planificador guarda el viaje **entero** con `PUT`, no parada a parada. Es má
 |---|---|
 | `POST`, `PUT` y `DELETE` en `/api/admin/obras`, `/lugares`, `/rodajes`, `/guias`, `/zonas` y `/imagenes` | Edita el catálogo y bloquea los campos cambiados |
 | `POST /api/admin/sincronizacion` | Lanza la sincronización |
-| `GET /api/admin/pendientes` | Rodajes sin escena y textos sin traducir |
+| `GET /api/admin/pendientes` | Rodajes sin escena y textos sin traducir. El [panel](../album/21-panel-legales-y-404.md) pide también los lugares sin horario |
 
 ## Errores
 

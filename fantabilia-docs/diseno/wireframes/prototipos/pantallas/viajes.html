@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viajes predefinidos · Fantabilia</title>
+<link rel="stylesheet" href="../prototipo.css">
+<style>
+body{margin:0;background:#FBF6EE}
+a{color:#4E2A72}a:hover{color:#3B1E58}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button,a,input{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #4E2A72;outline-offset:3px}
+.osc :focus-visible{outline-color:#D9A441}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:16px;font-weight:600;text-decoration:none;transition:background-color 150ms ease-out}
+.b1{background:#4E2A72;color:#fff}.b1:hover{background:#3B1E58;color:#fff}
+.b2{background:#fff;color:#4E2A72;border-color:#4E2A72}.b2:hover{background:#EDE4F3}
+.b3{background:#D9A441;color:#2A1B33}.b3:hover{background:#C48F2B;color:#2A1B33}
+.nav a{color:#2A1B33;text-decoration:none;font-weight:500;padding:10px 0;border-bottom:3px solid transparent}.nav a:hover{color:#4E2A72;border-color:#D9CBBF}.nav a[aria-current]{font-weight:600;border-color:#D9A441}
+.capa{position:absolute;left:-3%;top:-1%;width:106%;height:104%;object-fit:cover;object-position:50% 100%;display:block}
+.marco{position:relative;display:block;overflow:hidden;background:#E0D2C6}.marco>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.serif{font-family:Fraunces,Georgia,serif}
+.bc{background:transparent;color:#fff;border-color:#fff}.bc:hover{background:#4E2A72;color:#fff}
+.pieza{color:#2A1B33;text-decoration:none;display:block}.pieza:hover{color:#4E2A72}.marco>img{transition:scale 250ms ease-out}.pieza:hover .marco>img{scale:1.04}
+.num{container-type:inline-size;position:relative;display:block;overflow:hidden;aspect-ratio:3/4}.num>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:var(--o)}.num>img.baja{height:74%}.num>b{position:absolute;left:5cqw;right:5cqw;top:5cqw;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:var(--f);line-height:.92;letter-spacing:-.035em}
+.est{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
+.quiosco{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:64px 36px}.rev .num{transition:transform 250ms ease-in-out,box-shadow 250ms;box-shadow:0 8px 24px rgba(42,27,51,.12)}.rev:hover .num{transform:translateY(-10px);box-shadow:0 20px 40px rgba(42,27,51,.22)}
+@media (max-width:700px){.t1{font-size:62px!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.bn{filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div ref="{{ raiz }}" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #2A1B33; background: #FBF6EE; overflow: clip">
+
+<header style="max-width: 1188px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="obras.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 28px; text-decoration: none">Fantabilia</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 28px; flex-grow: 1"><a href="obras.html">Obras</a><a href="guias.html">Guías</a><a href="viajes.html" aria-current="page">Viajes</a><a href="../6-recorrido.html">Planificador</a><a href="viajes-guardados.html">Mis viajes</a></nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 2px solid #4E2A72; border-radius: 999px; overflow: hidden"><button aria-pressed="true" style="min-width: 48px; height: 44px; border: 0; background: #4E2A72; color: #fff; font-weight: 600; font-size: 15px">ES</button><button aria-pressed="false" style="min-width: 48px; height: 44px; border: 0; background: transparent; color: #4E2A72; font-weight: 600; font-size: 15px">EN</button></div>
+<a class="b b1" href="entrar.html">Entrar</a>
+</header>
+
+<main>
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 44px 24px 36px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px"><h1 class="serif t1" style="font-weight: 700; font-size: 104px; line-height: .95; letter-spacing: -.04em; color: #4E2A72">Viajes para copiar</h1><p style="flex: 0 1 320px; font-size: 19px; line-height: 1.5">Seis números listos para leer. Elige uno, cópialo y cámbialo a tu gusto.</p></section>
+<section style="max-width: 1188px; margin: 0 auto; box-sizing: border-box; padding: 0 24px 112px; display: flex; flex-direction: column; gap: 40px"><div role="group" aria-label="Filtrar por obra" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ filtros }}" as="c"><button onClick="{{ c.f }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid {{ c.borde }}; background: {{ c.fondo }}; color: {{ c.color }}; font-size: 15px; font-weight: 600">{{ c.t }}</button></sc-for></div>
+<ul class="quiosco"><sc-for list="{{ viajes }}" as="v"><li><a class="pieza rev" href="viaje-de-ejemplo.html"><span class="num" style="background: {{ v.fondo }}; --o: {{ v.pos }}; --f: {{ v.f }}"><sc-if value="{{ v.capas }}"><img src="{{ v.a }}" alt=""><b style="color: {{ v.tinta }}">{{ v.n }}</b><img src="{{ v.b }}" alt=""></sc-if><sc-if value="{{ v.plana }}"><img class="baja" src="{{ v.img }}" alt=""><b style="color: {{ v.tinta }}">{{ v.n }}</b></sc-if></span><span style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px"><span class="serif" style="font-weight: 600; font-size: 26px; line-height: 1.15">{{ v.t }}</span></span><span style="display: block; margin-top: 4px; color: #8B3A5A; font-weight: 600">{{ v.o }}</span><span style="display: block; color: #5C4A66">{{ v.z }}, {{ v.p }} paradas</span></a></li></sc-for></ul>
+<p style="font-size: 14px; color: #5C4A66">Datos de ejemplo. Ilustraciones: Fantabilia.</p></section>
+</main>
+
+<footer class="osc" style="background: #4E2A72; color: #fff">
+<div style="max-width: 1188px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px">Fantabilia</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 0 24px; flex-grow: 1; font-size: 15px"><a href="legales.html#aviso" style="color: #fff; padding: 11px 0">Aviso legal</a><a href="legales.html#privacidad" style="color: #fff; padding: 11px 0">Privacidad</a><a href="legales.html#cookies" style="color: #fff; padding: 11px 0">Cookies</a><a href="legales.html#creditos" style="color: #fff; padding: 11px 0">Créditos de imágenes</a></nav>
+</div>
+</footer>
+</div>
+</template>
+<script src="../prototipo.js"></script>
+<script>
+const N = '#3B1E58', L = '#FBF6EE';
+const VIAJES = [
+  { id: 'dub', n: 'Dubrovnik', t: 'Dubrovnik en 3 días', o: 'Juego de Tronos', z: 'Croacia', d: 3, p: 7, img: 'ilustraciones/dubrovnik.svg', a: 'ilustraciones/dubrovnik-fondo.svg', b: 'ilustraciones/dubrovnik-medio.svg', pos: '24% 60%', capas: true, tinta: N, fondo: '#F6E8CC' },
+  { id: 'svq', n: 'Sevilla', t: 'Sevilla y Dorne en 2 días', o: 'Juego de Tronos', z: 'España', d: 2, p: 5, img: 'ilustraciones/alcazar.svg', pos: '50% 50%', tinta: N, fondo: '#F2E2C3' },
+  { id: 'lon', n: 'Londres', t: 'Londres en 3 días', o: 'Harry Potter', z: 'Inglaterra', d: 3, p: 6, img: 'ilustraciones/leadenhall.svg', pos: '50% 60%', tinta: L, fondo: '#5D2E4F' },
+  { id: 'esc', n: 'Escocia', t: 'Escocia en tren en 4 días', o: 'Harry Potter', z: 'Escocia', d: 4, p: 5, img: 'ilustraciones/glenfinnan.svg', a: 'ilustraciones/glenfinnan-fondo.svg', b: 'ilustraciones/glenfinnan-medio.svg', pos: '30% 60%', capas: true, tinta: N, fondo: '#D9B3BC' },
+  { id: 'nzl', n: 'Nueva Zelanda', t: 'Nueva Zelanda en 12 días', o: 'El Señor de los Anillos', z: 'Nueva Zelanda', d: 12, p: 7, img: 'ilustraciones/matamata.svg', a: 'ilustraciones/matamata-fondo.svg', b: 'ilustraciones/matamata-medio.svg', pos: '76% 60%', capas: true, tinta: N, fondo: '#C9B8D8' },
+  { id: 'pol', n: 'Polonia', t: 'Polonia en 2 días', o: 'The Witcher', z: 'Polonia', d: 2, p: 3, img: 'ilustraciones/ogrodzieniec.svg', a: 'ilustraciones/ogrodzieniec-fondo.svg', b: 'ilustraciones/ogrodzieniec-medio.svg', pos: '56% 60%', capas: true, tinta: L, fondo: '#2A1B33' }
+];
+const por = (v) => ({ ...v, plana: !v.capas, f: v.n.length > 14 ? '14cqw' : v.n === 'Nueva Zelanda' ? '15.6cqw' : v.n.length > 8 ? '16.5cqw' : '22cqw' });
+const chip = (t, on, f) => ({ t, on, f, fondo: on ? '#4E2A72' : '#fff', color: on ? '#fff' : '#2A1B33', borde: on ? '#4E2A72' : '#7A6A82' });
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+class Vivo extends DCLogic {
+  constructor(p) { super(p); this.raiz = { current: null }; this.px = 0; this.mover = () => { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => this.capas()); }; this.raton = (e) => { this.px = e.clientX / innerWidth - .5; this.mover(); }; }
+  componentDidMount() { document.addEventListener('scroll', this.mover, { capture: true, passive: true }); document.addEventListener('pointermove', this.raton, { passive: true }); addEventListener('resize', this.mover); quieto.addEventListener('change', this.mover); this.mover(); }
+  componentDidUpdate() { this.mover(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener('scroll', this.mover, { capture: true }); document.removeEventListener('pointermove', this.raton); removeEventListener('resize', this.mover); quieto.removeEventListener('change', this.mover); }
+  capas() {
+    const r = this.raiz.current; if (!r) return; const alto = innerHeight, no = quieto.matches;
+    r.querySelectorAll('[data-capa]').forEach((e) => { const k = +e.getAttribute('data-capa'), c = e.closest('[data-escena]').getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; e.style.translate = no ? 'none' : (this.px * (k - .4) * 44).toFixed(1) + 'px ' + (Math.max(0, -c.top) * k).toFixed(1) + 'px'; });
+    r.querySelectorAll('[data-marco]').forEach((e) => { const c = e.parentNode.getBoundingClientRect(); if (c.bottom < 0 || c.top > alto) return; const t = Math.max(-1, Math.min(1, (c.top + c.height / 2 - alto / 2) / alto)); e.style.translate = no ? 'none' : '0 ' + (t * -5).toFixed(2) + '%'; });
+  }
+}
+class Component extends Vivo {
+  state = { o: '' };
+  renderVals() { const s = this.state; return { raiz: this.raiz, viajes: VIAJES.filter((v) => !s.o || v.o === s.o).map(por), filtros: ['', 'Juego de Tronos', 'Harry Potter', 'El Señor de los Anillos', 'The Witcher'].map((o) => chip(o || 'Todos', s.o === o, () => this.setState({ o }))) }; }
+}
+arrancar(Component);
+</script>
+</body>
+</html>
