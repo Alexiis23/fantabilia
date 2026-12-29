@@ -38,4 +38,4 @@ El resto de tablas mantiene sus claves y sus reglas. El detalle está en [datos]
 
 ---
 
-[Anterior](23-solo-tailwind.md) · [Índice](README.md)
+[Anterior](23-solo-tailwind.md) · [Índice](README.md) · [Siguiente](25-un-solo-repositorio.md)

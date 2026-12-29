@@ -32,7 +32,7 @@ Los viajes pasan por tres estados: deseado, planeado y hecho. Los planeados sale
 
 **De pantallas correctas a una revista de viajes.** Las tres primeras propuestas para obras y guías funcionaban, pero se veían planas. La segunda ronda cambió el rumbo: ilustraciones por capas, títulos enormes detrás del paisaje y una imagen que se arrastra para pasar de la historia a la vida real. Ese estilo se aplicó después a [viajes y cuenta](album/20-viajes-y-cuenta.md) y al [panel, las legales y el 404](album/21-panel-legales-y-404.md). El camino está en la [página 19](album/19-obras-y-guias.md).
 
-**De «un back-end en Java» a un monolito hexagonal.** Con una sola persona y dos meses, los microservicios serían complejidad sin beneficio. La decisión está en [el monolito modular](album/04-monolito-modular-hexagonal.md).
+**De «un back-end en Java» a un monolito hexagonal.** Con una sola persona y tan poco tiempo, los microservicios serían complejidad sin beneficio. La decisión está en [el monolito modular](album/04-monolito-modular-hexagonal.md).
 
 **Ideas que se quedan fuera por ahora.** Reseñas, fotos de usuarios y comentarios, videojuegos, anime y libros, analítica y el modo oscuro. Alguna volverá si hay tiempo.
 
@@ -48,7 +48,7 @@ Los viajes pasan por tres estados: deseado, planeado y hecho. Los planeados sale
 
 ## Alcance
 
-El proyecto lo desarrollo una sola persona, en dos meses, como trabajo de fin de grado. Por eso hay un orden de prioridades: primero el catálogo de obras, lugares y rodajes con sus guías; después las cuentas y los viajes; y al final el globo, el panel de administración y los detalles de estilo.
+El proyecto lo desarrollo una sola persona, como trabajo de fin de grado. Por eso hay un orden de prioridades: primero el catálogo de obras, lugares y rodajes con sus guías; después las cuentas y los viajes; y al final el globo, el panel de administración y los detalles de estilo.
 
 La monetización queda fuera. Se presenta como modelo de negocio teórico: enlaces de afiliación a plataformas de reserva y de actividades. Más detalle en [las decisiones sobre alcance](album/02-usuario-y-alcance.md).
 
@@ -71,7 +71,7 @@ La paleta se llama **Ciruela y oro**: un morado profundo con dorado sobre fondo 
 
 ## Siguiente paso
 
-Con todas las páginas dibujadas, falta poner fechas a la [planificación](producto/planificacion.md) y revisar los borradores de [datos](datos/README.md), [arquitectura](arquitectura/README.md) y [API](api/README.md). Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
+Con todas las páginas dibujadas, empieza el código, con una [planificación](producto/planificacion.md) de cuatro semanas. Queda revisar los borradores de [datos](datos/README.md), [arquitectura](arquitectura/README.md) y [API](api/README.md). Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
 
 ---
 

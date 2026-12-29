@@ -30,6 +30,7 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 22 | [El planificador y su mapa](22-el-planificador-y-su-mapa.md) | 29 dic 2026 | Vigente |
 | 23 | [Solo Tailwind](23-solo-tailwind.md) | 29 dic 2026 | Vigente |
 | 24 | [Trece tablas en lugar de veintidós](24-trece-tablas.md) | 29 dic 2026 | Vigente |
+| 25 | [Un solo repositorio y sus herramientas](25-un-solo-repositorio.md) | 29 dic 2026 | Vigente |
 
 ---
 

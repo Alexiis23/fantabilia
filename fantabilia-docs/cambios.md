@@ -4,6 +4,7 @@ Qué ha cambiado de idea a lo largo del proyecto, de lo más nuevo a lo más ant
 
 | Fecha | Qué cambia | Antes | Ahora | Por qué | Decisión |
 |---|---|---|---|---|---|
+| 29 dic 2026 | Planificación | Ocho semanas, sin fechas | Cuatro semanas, del 30 de diciembre al 27 de enero | La entrega es hacia el 27 de enero | [Planificación](producto/planificacion.md) |
 | 29 dic 2026 | Base de datos | 19 tablas, que con el diseño nuevo pasaban a 22, con una de traducción por entidad | **13 tablas**, con los dos idiomas en una columna `JSONB` | Menos código y consultas más cortas para una sola persona | [24](album/24-trece-tablas.md) |
 | 29 dic 2026 | Guías | Una por lugar | Una por destino | La guía de Dubrovnik reúne varios lugares | [24](album/24-trece-tablas.md) |
 | 29 dic 2026 | Estilos | Bootstrap para maquetar y Tailwind para personalizar | **Solo Tailwind** | El diseño es a medida y dos librerías se estorban | [23](album/23-solo-tailwind.md) |

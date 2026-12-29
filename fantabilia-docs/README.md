@@ -53,8 +53,6 @@ Son decisiones que cambian la estructura del proyecto. Cambiarlas después cuest
 |---|---|---|
 | 1 | Cómo se protege el registro sin depender de reCAPTCHA ([21](album/21-panel-legales-y-404.md)) | Cloudflare Turnstile, tras revisar sus condiciones |
 | 2 | [Recuperar la contraseña](arquitectura/seguridad.md#huecos-encontrados-al-revisar-el-diseño): añadirlo a requisitos y API, y elegir el servicio de correo | Incluirlo como «Importante» |
-| 3 | Cómo se organiza el código: un repositorio o dos, versiones de Java y Spring Boot, Maven o Gradle, migraciones y textos en dos idiomas | Un repositorio con `front` y `back`, Maven, Flyway y Transloco |
-| 4 | Fechas y horas de la [planificación](producto/planificacion.md) | Contar hacia atrás desde la entrega |
 
 ### Comprobar en la primera semana
 
@@ -68,9 +66,9 @@ Son decisiones que cambian la estructura del proyecto. Cambiarlas después cuest
 
 | Qué | Cuándo hace falta |
 |---|---|
-| Inicio con el estilo y el menú nuevos | Semana 2 |
+| Inicio con el estilo y el menú nuevos | Semana 3, y el globo en la 4 |
 | Estados de carga, vacío y error, y versión de tablet | Con cada pantalla |
-| Resto de secciones del panel | Semana 7 |
+| Resto de secciones del panel | Si sobra tiempo |
 | Ilustraciones o fotos de los lugares que no tienen | Con el contenido real |
 | Textos en inglés | Con cada pantalla |
 | Textos legales revisados y logotipo oficial de TMDB | Antes de publicar |
