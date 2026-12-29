@@ -14,7 +14,7 @@ Al elegir una serie, el planificador tiene que sugerir sus sitios más populares
 
 ## La decisión
 
-**Paso a paso.** La persona siempre decide; el planificador propone. Se puede probar en el [prototipo del recorrido](../wireframes/prototipos/6-recorrido.html).
+**Paso a paso.** La persona siempre decide; el planificador propone. Se puede probar en el [prototipo del recorrido](../diseno/wireframes/prototipos/6-recorrido.html).
 
 ```mermaid
 flowchart TD

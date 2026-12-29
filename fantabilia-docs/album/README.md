@@ -13,8 +13,8 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 05 | [Renderizado en servidor](05-renderizado-en-servidor.md) | 28 dic 2026 | Vigente |
 | 06 | [Obras, lugares y rodajes](06-obras-lugares-y-rodajes.md) | 28 dic 2026 | Vigente |
 | 07 | [Español e inglés desde el principio](07-espanol-e-ingles.md) | 28 dic 2026 | Vigente |
-| 08 | [Solo contenido con licencia libre](08-contenido-con-licencia-libre.md) | 28 dic 2026 | Vigente |
-| 09 | [APIs gratuitas](09-apis-gratuitas.md) | 28 dic 2026 | Vigente |
+| 08 | [Solo contenido con licencia libre](08-contenido-con-licencia-libre.md) | 28 dic 2026 | Vigente, ampliada por la 15 |
+| 09 | [APIs gratuitas](09-apis-gratuitas.md) | 28 dic 2026 | Vigente, ampliada por la 16 |
 | 10 | [Sesión con JWT en cookie y reCAPTCHA](10-sesion-jwt-y-recaptcha.md) | 28 dic 2026 | Vigente |
 | 11 | [Dónde se despliega](11-donde-se-despliega.md) | 28 dic 2026 | Vigente |
 | 12 | [Datos sincronizados y datos editados](12-datos-sincronizados-y-editados.md) | 28 dic 2026 | Vigente |
@@ -24,3 +24,7 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 16 | [Mapa de sitio y recorrido del viaje](16-mapa-de-sitio-y-recorrido.md) | 28 dic 2026 | Vigente |
 | 17 | [Propuestas para el planificador](17-propuestas-del-planificador.md) | 28 dic 2026 | En estudio |
 | 18 | [Cómo sugiere y monta la ruta](18-como-sugiere-la-ruta.md) | 28 dic 2026 | Propuesta |
+
+---
+
+[Volver a la documentación](../README.md)

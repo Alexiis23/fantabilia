@@ -24,7 +24,7 @@ Se compararon siete paletas sobre la misma pantalla de inicio: tres cálidas (bu
 | Color | Código | Para qué |
 |---|---|---|
 | Ciruela | `#4E2A72` | Botones, enlaces y cabecera |
-| Oro | `#D9A441` | Acento. Nunca como texto sobre crema (contraste 2,4:1) |
+| Oro | `#D9A441` | Acento. Nunca como texto sobre crema (contraste 2,1:1) |
 | Crema | `#FBF6EE` | Fondo |
 | Tinta | `#2A1B33` | Texto |
 | Vino | `#8B3A5A` | Detalles y etiquetas |

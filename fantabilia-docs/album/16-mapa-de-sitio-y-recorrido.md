@@ -31,7 +31,9 @@ flowchart TD
   M --> M3["Pasaporte"]
 ```
 
-Todas las rutas llevan delante `/es` o `/en`. Fuera del menú quedan entrar o registrarse, el perfil, el panel de administración y las páginas legales.
+![Mapa de sitio](../producto/img/mapa-de-sitio.png)
+
+El detalle de cada página está en [producto](../producto/mapa-de-sitio.md). Todas las rutas llevan delante `/es` o `/en`. Fuera del menú quedan entrar o registrarse, el perfil, el panel de administración y las páginas legales.
 
 - **Obras** es el catálogo de películas y series. Cada ficha enlaza a sus guías y viajes.
 - **Guías** es la lista de destinos con guía, con filtros y sin mapa, porque el globo del inicio ya cumple esa función.

@@ -2,7 +2,7 @@
 
 Este documento reúne las reglas visuales de Fantabilia: colores, letra, componentes y medidas. Las láminas son la referencia para maquetar. [`tokens.css`](tokens.css) contiene los mismos valores en código.
 
-La paleta sale de la [decisión 13](../album/13-una-sola-paleta.md). Los avisos de spoilers y lugares sensibles aplican la [decisión 14](../album/14-spoilers-y-lugares-sensibles.md).
+La paleta sale de la [decisión 13](../../album/13-una-sola-paleta.md). Los avisos de spoilers y lugares sensibles aplican la [decisión 14](../../album/14-spoilers-y-lugares-sensibles.md).
 
 ## Índice
 
@@ -76,7 +76,7 @@ Un botón desactivado siempre se acompaña de un texto que explique por qué.
 ![Tarjetas y piezas](img/06-piezas.png)
 
 - Los carteles usan proporción 3:4 y las fotos 16:10.
-- Cada foto lleva debajo autor y licencia, tomados de la base de datos ([decisión 08](../album/08-contenido-con-licencia-libre.md)).
+- Cada foto lleva debajo autor y licencia, tomados de la base de datos ([decisión 08](../../album/08-contenido-con-licencia-libre.md)).
 - El globo 3D solo aparece desde el punto de corte `lg` (992 px). En móvil se navega por listas.
 
 ## 7. Medidas y movimiento
@@ -97,4 +97,4 @@ Los puntos de corte son los de Bootstrap 5. El movimiento dura entre 150 y 250 m
 
 ---
 
-[Volver a la documentación](../../../README.md)
+[Diseño](../README.md)

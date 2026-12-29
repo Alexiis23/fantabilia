@@ -1,6 +1,6 @@
 # Memoria del proyecto
 
-Última actualización: 28 de diciembre de 2026. Fase actual: diseño, antes de empezar el código.
+Última actualización: 29 de diciembre de 2026. Fase actual: diseño, antes de empezar el código.
 
 ## De dónde sale
 
@@ -23,6 +23,12 @@ Los viajes pasan por tres estados: deseado, planeado y hecho. Los planeados sale
 **Un modelo de datos más simple.** Una localización real aparece en varias producciones: Nueva Zelanda en El Señor de los Anillos y en El Hobbit, Dubrovnik en Juego de Tronos y en Star Wars. Por eso obras y lugares se relacionan muchos a muchos. El primer planteamiento, con escenas y lugares ficticios como entidades propias, resultaba demasiado complejo para el tiempo disponible y las fuentes externas no aportan esos datos. Ahora un único enlace, el [rodaje](album/06-obras-lugares-y-rodajes.md), guarda la escena y el nombre dentro de la historia.
 
 **Del alojamiento dentro de la web a los enlaces.** Airbnb no tiene API pública, así que la web enlaza a las plataformas de reserva en lugar de reservar por su cuenta. Está recogido en [las APIs gratuitas](album/09-apis-gratuitas.md).
+
+**Del enlace suelto a buscar dentro.** La web no vende ni cobra, pero tampoco se limita a poner enlaces: vuelos, alojamiento, comida y visitas se buscan y se filtran en Fantabilia, y solo se sale para comprar. Está en [el mapa de sitio y recorrido](album/16-mapa-de-sitio-y-recorrido.md).
+
+**El planificador, en el centro.** Empezó siendo un paso más y ahora es la pantalla principal. Se dibujaron [seis propuestas](album/17-propuestas-del-planificador.md) y un recorrido completo en el que [cada elección monta la ruta y cambia las sugerencias](album/18-como-sugiere-la-ruta.md). Falta elegir la versión definitiva.
+
+**De fotografías a ilustraciones en la portada.** [La pantalla de inicio](album/15-pantalla-de-inicio.md) usa ilustraciones propias con la paleta del proyecto. Las guías siguen usando fotos con licencia libre.
 
 **De «un back-end en Java» a un monolito hexagonal.** Con una sola persona y dos meses, los microservicios serían complejidad sin beneficio. La decisión está en [el monolito modular](album/04-monolito-modular-hexagonal.md).
 
@@ -55,7 +61,7 @@ La monetización queda fuera. Se presenta como modelo de negocio teórico: enlac
 
 ## Uso de IA
 
-He usado un asistente de IA para contrastar opciones, comprobar contrastes de color, dibujar las primeras pantallas de prueba y ayudar a redactar esta documentación. Las ideas y las decisiones que recoge el álbum son mías.
+He usado un asistente de IA para contrastar opciones, comprobar contrastes de color, dibujar las pantallas de prueba, programar los prototipos y ayudar a redactar esta documentación. Las ideas y las decisiones que recoge el álbum son mías.
 
 ## El estilo
 
@@ -63,4 +69,8 @@ La paleta se llama **Ciruela y oro**: un morado profundo con dorado sobre fondo 
 
 ## Siguiente paso
 
-Cerrar el diseño: el modelo de datos con su diagrama, los wireframes y el UI Kit. Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
+Elegir la versión definitiva del planificador, poner fechas a la [planificación](producto/planificacion.md) y revisar los borradores de [datos](datos/README.md), [arquitectura](arquitectura/README.md) y [API](api/README.md). Después, el bloque «Base»: abrir la web y recorrer sus pantallas.
+
+---
+
+[Volver a la documentación](README.md)
