@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 1: mapa primero · Fantabilia</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #2A1B33; background: #FBF6EE">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 10px 24px; background: #4E2A72; color: #FFFFFF">
+  <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; margin-right: auto">Fantabilia</span>
+  <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px">
+    <a href="#obras" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Obras</a>
+    <a href="#guias" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Guías</a>
+    <a href="#viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Viajes</a>
+    <a href="#planificador" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 10px 0; border-bottom: 3px solid #D9A441; font-weight: 600">Planificador</a>
+    <a href="#mis-viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Mis viajes</a>
+  </nav>
+</header>
+<main style="box-sizing: border-box; width: 100%; max-width: 1480px; margin: 0 auto; padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+  <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.15; margin-right: auto">Dubrovnik, Juego de Tronos</h1>
+  <div role="group" aria-label="Mostrar en el mapa" style="display: flex; flex-wrap: wrap; gap: 8px">
+    <sc-for list="{{ capas }}" as="c"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.f }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; {{ c.look }}">{{ c.t }}</button></sc-for>
+  </div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+<section aria-label="Mapa" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; border: 1px solid #D9CBBF; border-radius: 20px; overflow: hidden; background: #FFFFFF">
+  <div style="position: relative; width: 100%; aspect-ratio: 640 / 400">
+    <svg viewBox="0 0 640 400" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #CDBFDB">
+      <path d="M0 0H640V128C610 122 590 132 560 126C520 122 480 132 440 160C420 170 412 190 428 212C446 232 424 262 392 274C372 300 340 318 312 312C280 306 262 300 240 268C222 244 204 226 190 196C176 176 164 190 156 204C146 224 112 226 98 206C88 184 80 150 60 132C40 116 20 108 0 104Z" fill="#F1E7DD"></path>
+      <path d="M196 132L246 86L330 104L420 150L432 212L396 268L330 304L268 294L214 226Z" fill="#FBF6EE" stroke="#7A6A82" stroke-width="2" stroke-dasharray="6 5"></path>
+      <polyline points="{{ linea }}" fill="none" stroke="#4E2A72" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"></polyline>
+    </svg>
+    <sc-for list="{{ pines }}" as="p">
+    <button type="button" aria-label="{{ p.aria }}" aria-pressed="{{ p.on }}" onClick="{{ p.f }}" style="position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; border: 0; padding: 0; background: none; display: grid; place-items: center; left: {{ p.x }}; top: {{ p.y }}; z-index: {{ p.z }}"><span style="display: grid; place-items: center; border-radius: 999px; font-size: 14px; font-weight: 600; {{ p.look }}">{{ p.t }}</span></button>
+    </sc-for>
+  </div>
+  <div style="flex: 1; min-height: 92px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 18px">
+    <div style="margin-right: auto"><div style="font-size: 18px; font-weight: 600">{{ sel.n }}</div><div style="font-size: 15px; color: #8B3A5A">{{ sel.s }}</div></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ sel.b }}" as="b"><button type="button" onClick="{{ b.f }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #7A6A82; border-radius: 999px; background: #FFFFFF; font-weight: 500; font-size: 15px">{{ b.t }}</button></sc-for></div>
+  </div>
+</section>
+<aside aria-label="Plan" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; padding: 18px; border: 1px solid #D9CBBF; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+  <div role="group" aria-label="Día" style="display: flex; gap: 8px"><sc-for list="{{ dias }}" as="d"><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.f }}" style="flex: 1; min-height: 44px; border-radius: 999px; font-size: 15px; font-weight: 600; {{ d.look }}">{{ d.t }}</button></sc-for></div>
+  <p style="margin: 0; font-size: 15px; color: #5C4A66">{{ resumen }}</p>
+  <div style="display: flex; flex-direction: column">
+    <sc-for list="{{ paradas }}" as="p">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #D9CBBF">
+      <span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #D9A441; font-weight: 600; font-size: 14px">{{ p.i }}</span>
+      <button type="button" onClick="{{ p.ver }}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; font-size: 15px; font-weight: 600">{{ p.n }}</button>
+      <button type="button" aria-label="{{ p.aSubir }}" onClick="{{ p.subir }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FBF6EE; font-size: 14px; font-weight: 500">↑</button>
+      <button type="button" aria-label="{{ p.aQuitar }}" onClick="{{ p.quitar }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FBF6EE; font-size: 14px; font-weight: 500">✕</button>
+    </div>
+    </sc-for>
+  </div>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <p role="status" style="margin: 0; font-size: 15px; line-height: 1.45">{{ msg }}</p>
+    <button type="button" onClick="{{ repartir }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #7A6A82; border-radius: 999px; background: #FFFFFF; font-weight: 500; font-size: 15px">Repartir los tres días por cercanía</button>
+    <button type="button" onClick="{{ guardar }}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #4E2A72; color: #FFFFFF; font-weight: 600; font-size: 15px">Guardar viaje</button>
+  </div>
+</aside>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5C4A66">Prototipo: restaurantes y hoteles son de ejemplo. Distancias en línea recta. El mapa es un esquema aproximado.</p>
+</main>
+</div>
+</template>
+<script src="prototipo.js"></script>
+<script>
+const ON = 'border: 1px solid #4E2A72; background: #4E2A72; color: #FFFFFF';
+const OFF = 'border: 1px solid #7A6A82; background: #FFFFFF; color: #2A1B33';
+function km(a, b) {
+  const r = Math.PI / 180, x = (b.lo - a.lo) * r * Math.cos((a.la + b.la) / 2 * r), y = (b.la - a.la) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+function dist(k) { return k < 1 ? Math.max(10, Math.round(k * 100) * 10) + ' m' : k.toFixed(k < 20 ? 1 : 0).replace('.', ',') + ' km'; }
+const S = {
+  pil: { n: 'Puerta de Pile', f: 'Desembarco del Rey', c: 'Rodajes', la: 42.6417, lo: 18.1066 },
+  lov: { n: 'Fuerte Lovrijenac', f: 'Fortaleza Roja', c: 'Rodajes', la: 42.6407, lo: 18.1042 },
+  min: { n: 'Torre Minčeta', f: 'Qarth', c: 'Rodajes', la: 42.6426, lo: 18.1078 },
+  jes: { n: 'Escalera de los Jesuitas', f: 'Desembarco del Rey', c: 'Rodajes', la: 42.6393, lo: 18.1094 },
+  rec: { n: 'Palacio del Rector', f: 'Qarth', c: 'Rodajes', la: 42.6404, lo: 18.1106 },
+  str: { n: 'Calle Stradun', f: '', c: 'Turismo', la: 42.6413, lo: 18.1086 },
+  sju: { n: 'Fuerte de San Juan', f: '', c: 'Turismo', la: 42.6399, lo: 18.1121 },
+  tel: { n: 'Teleférico del monte Srđ', f: '', c: 'Turismo', la: 42.643, lo: 18.1115 },
+  ban: { n: 'Playa de Banje', f: '', c: 'Turismo', la: 42.642, lo: 18.1165 },
+  c1: { n: 'Restaurante de ejemplo A', f: '', c: 'Comer', la: 42.6409, lo: 18.1117 },
+  c2: { n: 'Restaurante de ejemplo B', f: '', c: 'Comer', la: 42.6401, lo: 18.1084 },
+  c3: { n: 'Restaurante de ejemplo C', f: '', c: 'Comer', la: 42.6422, lo: 18.1094 }
+};
+
+class Component extends DCLogic {
+  state = { d: { 1: ['pil', 'jes', 'ban'], 2: ['rec', 'min'], 3: ['sju', 'lov'] }, dia: 1, sel: 'str', capas: ['Rodajes', 'Turismo', 'Comer'], msg: 'Pulsa un punto del mapa para añadirlo a un día.' };
+  de(id) { return [1, 2, 3].find((l) => this.state.d[l].includes(id)); }
+  largo(d) { return [1, 2, 3].reduce((t, l) => t + d[l].reduce((r, x, i) => i ? r + km(S[d[l][i - 1]], S[x]) : 0, 0), 0); }
+  poner(id, l) {
+    const d = {}; [1, 2, 3].forEach((k) => { d[k] = this.state.d[k].filter((x) => x !== id); });
+    if (l) d[l].push(id);
+    this.setState({ d, dia: l || this.state.dia, msg: l ? S[id].n + ' está en el día ' + l + '.' : S[id].n + ' ya no está en el viaje.' });
+  }
+  repartir() {
+    let q = [1, 2, 3].reduce((r, l) => r.concat(this.state.d[l]), []);
+    if (!q.length) return;
+    const n = q.length, r = [q.sort((a, b) => S[a].lo - S[b].lo).shift()];
+    while (q.length) { const u = S[r[r.length - 1]]; q.sort((a, b) => km(u, S[a]) - km(u, S[b])); r.push(q.shift()); }
+    const a = Math.ceil(n / 3), b = Math.ceil((n - a) / 2), d = { 1: r.slice(0, a), 2: r.slice(a, a + b), 3: r.slice(a + b) };
+    const x = this.largo(this.state.d), y = this.largo(d);
+    if (y >= x - 0.005) { this.setState({ msg: 'El reparto actual ya es el más corto que encuentro.' }); return; }
+    this.setState({ d, msg: 'Repartido: de ' + dist(x) + ' a ' + dist(y) + ' entre los tres días.' });
+  }
+  renderVals() {
+    const E = this.state, xy = (s) => [(s.lo - 18.1015) * 36785 + 20, (42.6436 - s.la) * 50000 + 20], a = E.d[E.dia], s = S[E.sel], l = this.de(E.sel);
+    return {
+      capas: ['Rodajes', 'Turismo', 'Comer'].map((t) => { const on = E.capas.includes(t); return { t, on, look: on ? ON : OFF, f: () => this.setState({ capas: on ? E.capas.filter((x) => x !== t) : [...E.capas, t] }) }; }),
+      linea: a.map((id) => xy(S[id]).join(',')).join(' '),
+      pines: Object.keys(S).filter((id) => E.capas.includes(S[id].c) || this.de(id)).map((id) => {
+        const p = xy(S[id]), k = this.de(id), i = a.indexOf(id), on = E.sel === id;
+        return { x: p[0] / 6.4 + '%', y: p[1] / 4 + '%', on, z: on ? 3 : k === E.dia ? 2 : 1, t: i >= 0 ? i + 1 : k ? 'D' + k : '+', aria: S[id].n + (k ? ', día ' + k : ', sin añadir'), f: () => this.setState({ sel: id }),
+          look: (i >= 0 ? 'width: 36px; height: 36px; background: #D9A441; color: #2A1B33; ' : k ? 'width: 32px; height: 32px; background: #4E2A72; color: #FFFFFF; ' : 'width: 26px; height: 26px; background: #FFFFFF; color: #4E2A72; ') + (on ? 'box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #2A1B33' : 'box-shadow: 0 0 0 2px ' + (k ? '#FFFFFF' : '#4E2A72')) };
+      }),
+      sel: { n: s.n, s: (s.f ? 'Rodaje: ' + s.f : s.c === 'Comer' ? 'Para comer' : 'Turismo') + (l ? ' · Día ' + l : ''), b: [1, 2, 3].filter((k) => k !== l).map((k) => ({ t: (l ? 'Pasar al día ' : 'Añadir al día ') + k, f: () => this.poner(E.sel, k) })).concat(l ? [{ t: 'Quitar', f: () => this.poner(E.sel, 0) }] : []) },
+      dias: [1, 2, 3].map((k) => ({ t: 'Día ' + k, on: E.dia === k, look: E.dia === k ? ON : OFF, f: () => this.setState({ dia: k }) })),
+      resumen: a.length ? a.length + (a.length === 1 ? ' parada' : ' paradas, ' + dist(a.reduce((r, x, i) => i ? r + km(S[a[i - 1]], S[x]) : 0, 0)) + ' en total') : 'Este día está vacío. Elige un punto del mapa.',
+      paradas: a.map((id, i) => ({ i: i + 1, n: S[id].n, aSubir: 'Subir ' + S[id].n, aQuitar: 'Quitar ' + S[id].n, ver: () => this.setState({ sel: id }), quitar: () => this.poner(id, 0), subir: () => { if (!i) return; const q = [...a]; q[i] = q[i - 1]; q[i - 1] = id; this.setState({ d: { ...E.d, [E.dia]: q }, msg: S[id].n + ' sube a la posición ' + i + '.' }); } })),
+      msg: E.msg, repartir: () => this.repartir(), guardar: () => this.setState({ msg: 'Viaje guardado.' })
+    };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

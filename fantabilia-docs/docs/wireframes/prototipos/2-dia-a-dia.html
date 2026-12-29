@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 2: el día, momento a momento · Fantabilia</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #2A1B33; background: #FBF6EE">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 10px 24px; background: #4E2A72; color: #FFFFFF">
+  <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; margin-right: auto">Fantabilia</span>
+  <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px">
+    <a href="#obras" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Obras</a>
+    <a href="#guias" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Guías</a>
+    <a href="#viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Viajes</a>
+    <a href="#planificador" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 10px 0; border-bottom: 3px solid #D9A441; font-weight: 600">Planificador</a>
+    <a href="#mis-viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Mis viajes</a>
+  </nav>
+</header>
+<main style="box-sizing: border-box; width: 100%; max-width: 1280px; margin: 0 auto; padding: 26px 24px 32px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 40px">
+<nav aria-label="Días del viaje" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+  <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.15; font-size: 28px; margin-bottom: 12px">Croacia, Juego de Tronos</h1>
+  <sc-for list="{{ dias }}" as="d">
+  <button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.f }}" style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 14px; border: 0; border-radius: 12px; text-align: left; {{ d.look }}">
+    <span style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; width: 22px">{{ d.i }}</span>
+    <span style="min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600">{{ d.t }}</span><span style="display: block; font-size: 14px; line-height: 1.35; color: {{ d.sub }}">{{ d.s }}</span></span>
+  </button>
+  </sc-for>
+  <button type="button" onClick="{{ guardar }}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #4E2A72; color: #FFFFFF; font-weight: 600; font-size: 15px; margin-top: 14px">Guardar viaje</button>
+</nav>
+<section aria-label="Plan del día" style="flex: 999 1 560px; min-width: 0">
+  <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 8px 16px; margin-bottom: 18px">
+    <div style="margin-right: auto"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.15">Día {{ num }}, {{ lugar }}</h2><p role="status" style="margin: 6px 0 0; font-size: 15px; color: #5C4A66">{{ msg }}</p></div>
+    <button type="button" onClick="{{ ant }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #7A6A82; border-radius: 999px; background: #FFFFFF; font-weight: 500; font-size: 15px">Día anterior</button>
+    <button type="button" onClick="{{ sig }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #7A6A82; border-radius: 999px; background: #FFFFFF; font-weight: 500; font-size: 15px">Día siguiente</button>
+  </div>
+  <sc-for list="{{ franjas }}" as="f">
+  <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px">
+    <h3 style="margin: 0; padding-top: 18px; font-size: 16px; font-weight: 600; text-align: right">{{ f.t }}</h3>
+    <div style="border-left: 3px solid #D9A441; padding: 6px 0 14px 24px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{ f.items }}" as="p">
+      <div>
+        <sc-if value="{{ p.hayTramo }}"><p style="margin: 0 0 8px; font-size: 14px; color: #5C4A66">{{ p.tramo }}</p></sc-if>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 12px 14px; border: 1px solid #D9CBBF; border-radius: 12px; background: #FFFFFF">
+          <div style="flex: 1 1 200px; min-width: 0"><div style="font-size: 16px; font-weight: 600">{{ p.n }}</div><div style="font-size: 14px; color: #8B3A5A">{{ p.s }}</div></div>
+          <sc-if value="{{ p.antes }}"><button type="button" onClick="{{ p.fAntes }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FBF6EE; font-size: 14px; font-weight: 500">{{ p.antes }}</button></sc-if>
+          <sc-if value="{{ p.luego }}"><button type="button" onClick="{{ p.fLuego }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FBF6EE; font-size: 14px; font-weight: 500">{{ p.luego }}</button></sc-if>
+          <button type="button" aria-label="{{ p.aria }}" onClick="{{ p.quitar }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FBF6EE; font-size: 14px; font-weight: 500">Quitar</button>
+        </div>
+      </div>
+      </sc-for>
+      <sc-if value="{{ f.vacia }}">
+      <div style="padding: 12px 14px; border: 1px dashed #7A6A82; border-radius: 12px">
+        <div style="font-size: 15px; font-weight: 600">{{ f.pide }}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><sc-for list="{{ f.ideas }}" as="x"><button type="button" onClick="{{ x.f }}" style="min-height: 52px; padding: 6px 16px; border: 1px solid #4E2A72; border-radius: 12px; background: #FFFFFF; text-align: left; font-size: 15px"><span style="display: block; font-weight: 600; color: #4E2A72">Añadir {{ x.n }}</span><span style="display: block; font-size: 14px; color: #5C4A66">{{ x.d }}</span></button></sc-for></div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-for>
+  <p style="margin: 12px 0 0; font-size: 14px; color: #5C4A66">Prototipo: restaurantes y hoteles son de ejemplo. Distancias en línea recta.</p>
+</section>
+</main>
+</div>
+</template>
+<script src="prototipo.js"></script>
+<script>
+const ON = 'border: 1px solid #4E2A72; background: #4E2A72; color: #FFFFFF';
+const OFF = 'border: 1px solid #7A6A82; background: #FFFFFF; color: #2A1B33';
+function km(a, b) {
+  const r = Math.PI / 180, x = (b.lo - a.lo) * r * Math.cos((a.la + b.la) / 2 * r), y = (b.la - a.la) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+function dist(k) { return k < 1 ? Math.max(10, Math.round(k * 100) * 10) + ' m' : k.toFixed(k < 20 ? 1 : 0).replace('.', ',') + ' km'; }
+const S = {
+  pil: { n: 'Puerta de Pile', f: 'Desembarco del Rey', t: 'ver', z: 'D', la: 42.6417, lo: 18.1066 },
+  lov: { n: 'Fuerte Lovrijenac', f: 'Fortaleza Roja', t: 'ver', z: 'D', la: 42.6407, lo: 18.1042 },
+  min: { n: 'Torre Minčeta', f: 'Qarth', t: 'ver', z: 'D', la: 42.6426, lo: 18.1078 },
+  jes: { n: 'Escalera de los Jesuitas', f: 'Desembarco del Rey', t: 'ver', z: 'D', la: 42.6393, lo: 18.1094 },
+  rec: { n: 'Palacio del Rector', f: 'Qarth', t: 'ver', z: 'D', la: 42.6404, lo: 18.1106 },
+  sju: { n: 'Fuerte de San Juan', t: 'ver', z: 'D', la: 42.6399, lo: 18.1121 },
+  ban: { n: 'Playa de Banje', t: 'ver', z: 'D', la: 42.642, lo: 18.1165 },
+  str: { n: 'Calle Stradun', t: 'ver', z: 'D', la: 42.6413, lo: 18.1086 },
+  lok: { n: 'Isla de Lokrum', f: 'Qarth', t: 'ver', z: 'D', la: 42.6246, lo: 18.1235 },
+  tre: { n: 'Jardines de Trsteno', f: 'Desembarco del Rey', t: 'ver', z: 'D', la: 42.7125, lo: 17.9785 },
+  dio: { n: 'Palacio de Diocleciano', f: 'Meereen', t: 'ver', z: 'S', la: 43.5081, lo: 16.4402 },
+  kli: { n: 'Fortaleza de Klis', f: 'Meereen', t: 'ver', z: 'S', la: 43.56, lo: 16.5236 },
+  mar: { n: 'Colina Marjan', t: 'ver', z: 'S', la: 43.5089, lo: 16.422 },
+  riv: { n: 'Paseo Riva', t: 'ver', z: 'S', la: 43.5075, lo: 16.4385 },
+  sib: { n: 'Casco antiguo de Šibenik', f: 'Braavos', t: 'ver', z: 'B', la: 43.7353, lo: 15.8895 },
+  mig: { n: 'Fortaleza de San Miguel', t: 'ver', z: 'B', la: 43.7367, lo: 15.8893 },
+  d1: { n: 'Restaurante de ejemplo A', t: 'comer', z: 'D', la: 42.6409, lo: 18.1117 },
+  d2: { n: 'Restaurante de ejemplo B', t: 'comer', z: 'D', la: 42.6401, lo: 18.1084 },
+  d3: { n: 'Restaurante de ejemplo C', t: 'comer', z: 'D', la: 42.6422, lo: 18.1094 },
+  d4: { n: 'Restaurante de ejemplo D', t: 'comer', z: 'D', la: 42.6424, lo: 18.105 },
+  s1: { n: 'Restaurante de ejemplo E', t: 'comer', z: 'S', la: 43.5085, lo: 16.4392 },
+  s2: { n: 'Restaurante de ejemplo F', t: 'comer', z: 'S', la: 43.5096, lo: 16.436 },
+  b1: { n: 'Restaurante de ejemplo G', t: 'comer', z: 'B', la: 43.7349, lo: 15.8903 },
+  b2: { n: 'Restaurante de ejemplo H', t: 'comer', z: 'B', la: 43.736, lo: 15.8915 },
+  hd: { n: 'Hotel de ejemplo A', t: 'dormir', z: 'D', la: 42.6423, lo: 18.1055 },
+  hs: { n: 'Hotel de ejemplo B', t: 'dormir', z: 'S', la: 43.5091, lo: 16.4415 },
+  hb: { n: 'Hotel de ejemplo C', t: 'dormir', z: 'B', la: 43.7345, lo: 15.8921 }
+};
+const FR = ['Mañana', 'Comida', 'Tarde', 'Cena', 'Noche'];
+const TIPO = ['ver', 'comer', 'ver', 'comer', 'dormir'];
+const DIAS = [
+  { t: 'Dubrovnik', d: 'vie 14 may', z: 'D' }, { t: 'Dubrovnik', d: 'sáb 15 may', z: 'D' }, { t: 'Lokrum', d: 'dom 16 may', z: 'D' },
+  { t: 'Split', d: 'lun 17 may', z: 'S' }, { t: 'Klis', d: 'mar 18 may', z: 'S' }, { t: 'Šibenik', d: 'mié 19 may', z: 'B' }, { t: 'Split', d: 'jue 20 may', z: 'S' }
+];
+const PLAN = [
+  [['pil', 'lov'], ['d4'], ['min'], [], ['hd']], [['jes', 'rec'], [], ['sju'], ['d1'], ['hd']], [['lok'], [], ['ban'], [], ['hd']],
+  [['tre'], [], ['dio'], ['s1'], []], [['kli'], ['s2'], ['mar'], [], ['hs']], [['sib'], [], ['mig'], [], ['hb']], [['riv'], [], [], [], []]
+];
+function libre(i, j) { return i === 6 && j > 1; }
+function cercanos(plan, i, j) {
+  const junto = (a) => a.reduce((r, x) => r.concat(x), []), antes = junto(plan[i].slice(0, j)), base = S[antes.length ? antes[antes.length - 1] : junto(plan[i].slice(j + 1, 4))[0]];
+  const usados = plan.reduce((r, d) => r.concat(d.reduce((q, x) => q.concat(x), [])), []);
+  return Object.keys(S).filter((id) => S[id].t === TIPO[j] && S[id].z === DIAS[i].z && (TIPO[j] === 'dormir' ? !plan[i][j].includes(id) : !usados.includes(id)))
+    .map((id) => ({ id, n: S[id].n, k: base ? km(base, S[id]) : 0, base })).sort((a, b) => a.k - b.k).slice(0, 3)
+    .map((x) => ({ ...x, d: x.base ? 'a ' + dist(x.k) + ' de ' + x.base.n : 'en ' + DIAS[i].t }));
+}
+
+class Component extends DCLogic {
+  state = { plan: PLAN, i: 0, msg: 'Los huecos libres traen ideas cercanas.' };
+  poner(j, fn, msg) { this.setState({ plan: this.state.plan.map((d, k) => k === this.state.i ? fn(d.map((x) => [...x])) : d), msg }); }
+  renderVals() {
+    const E = this.state, dia = E.plan[E.i], todas = dia.reduce((r, x) => r.concat(x), []);
+    const falta = (d, i) => FR.filter((t, j) => !d[j].length && !libre(i, j)).map((t) => t.toLowerCase());
+    return {
+      msg: E.msg, num: E.i + 1, lugar: DIAS[E.i].t,
+      ant: () => this.setState({ i: (E.i + 6) % 7 }), sig: () => this.setState({ i: (E.i + 1) % 7 }), guardar: () => this.setState({ msg: 'Viaje guardado.' }),
+      dias: DIAS.map((d, i) => { const q = falta(E.plan[i], i), on = i === E.i; return { i: i + 1, t: d.t, on, s: d.d + (q.length ? ', falta ' + q.join(' y ') : ', completo'), sub: on ? '#FFFFFF' : '#5C4A66', look: on ? 'background: #4E2A72; color: #FFFFFF' : 'background: transparent', f: () => this.setState({ i, msg: q.length ? 'Queda por cubrir: ' + q.join(', ') + '.' : 'Este día está completo.' }) }; }),
+      franjas: FR.map((t, j) => ({
+        t, vacia: !dia[j].length,
+        pide: libre(E.i, j) ? 'Libre: es el día de vuelta' : ['Mañana libre', '¿Dónde comes?', 'Tarde libre', '¿Dónde cenas?', '¿Dónde duermes?'][j],
+        ideas: dia[j].length || libre(E.i, j) ? [] : cercanos(E.plan, E.i, j).slice(0, 2).map((x) => ({ ...x, f: () => this.poner(j, (d) => { d[j].push(x.id); return d; }, x.n + ' añadido.') })),
+        items: dia[j].map((id) => {
+          const a = todas[todas.indexOf(id) - 1], s = S[id];
+          const mover = (k) => () => this.poner(j, (d) => { d[j] = d[j].filter((x) => x !== id); d[k].push(id); return d; }, s.n + ' pasa a la ' + FR[k].toLowerCase() + '.');
+          const par = s.t === 'dormir' ? null : j < 2 ? j + 2 : j - 2;
+          return { n: s.n, s: s.f ? 'Rodaje: ' + s.f : { ver: 'Visita', comer: 'Para comer', dormir: 'Alojamiento' }[s.t], aria: 'Quitar ' + s.n, hayTramo: !!a, tramo: a ? '↓ ' + dist(km(S[a], s)) : '',
+            antes: par !== null && par < j ? 'Pasar a ' + FR[par].toLowerCase() : '', fAntes: par === null ? null : mover(par), luego: par !== null && par > j ? 'Pasar a ' + FR[par].toLowerCase() : '', fLuego: par === null ? null : mover(par),
+            quitar: () => this.poner(j, (d) => { d[j] = d[j].filter((x) => x !== id); return d; }, s.n + ' ya no está en el día.') };
+        })
+      }))
+    };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

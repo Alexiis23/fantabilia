@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de viajes · Fantabilia</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div style="{{ raiz }}">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 10px 24px; background: #4E2A72; color: #FFFFFF; flex: none">
+  <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; margin-right: auto">Fantabilia</span>
+  <sc-if value="{{ escritorio }}">
+  <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px">
+    <a href="#obras" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Obras</a>
+    <a href="#guias" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Guías</a>
+    <a href="#viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Viajes</a>
+    <a href="#planificador" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 10px 0; border-bottom: 3px solid #D9A441; font-weight: 600">Planificador</a>
+    <a href="#mis-viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Mis viajes</a>
+  </nav>
+  </sc-if>
+  <sc-if value="{{ movil }}">
+  <button type="button" onClick="{{ guardar }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #D9A441; color: #2A1B33; font-weight: 600; font-size: 15px">Guardar</button>
+  </sc-if>
+</header>
+
+<main style="{{ principal }}">
+
+<section style="display: flex; align-items: center; gap: 12px 16px">
+  <div style="flex: 1; min-width: 0">
+    <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: {{ tituloPx }}; line-height: 1.15">Dubrovnik, Juego de Tronos</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; color: #5C4A66">{{ fechas }} · 3 días · {{ estado }}</p>
+  </div>
+  <button type="button" onClick="{{ deshacer }}" disabled="{{ sinHistoria }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #7A6A82; border-radius: 999px; background: transparent; font-weight: 500; font-size: 15px; {{ deshacerLook }}">Deshacer</button>
+  <sc-if value="{{ escritorio }}">
+  <button type="button" onClick="{{ guardar }}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #4E2A72; color: #FFFFFF; font-weight: 600; font-size: 15px">Guardar viaje</button>
+  </sc-if>
+</section>
+
+<p role="status" style="margin: 0; flex: none; min-height: 22px; font-size: 15px; color: #5C4A66">{{ msg }}</p>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+
+<div style="flex: 999 1 620px; min-width: 0; flex-direction: column; gap: 20px; display: {{ izquierda }}">
+
+<sc-if value="{{ verPlan }}">
+<section aria-label="Vuelo y alojamiento" style="order: {{ ordenReservas }}; display: flex; flex-wrap: wrap; gap: 12px">
+  <sc-for list="{{ reservas }}" as="r">
+  <div style="flex: 1 1 280px; padding: 14px 16px; border: 1px solid #D9CBBF; border-radius: 12px; background: #FFFFFF">
+    <div style="font-size: 14px; color: #5C4A66">{{ r.que }}</div>
+    <div style="margin-top: 2px; font-weight: 600; font-size: 16px">{{ r.nombre }}</div>
+    <sc-if value="{{ r.hay }}">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px">
+      <a href="{{ r.url }}" target="_blank" rel="noopener" style="font-size: 15px; font-weight: 600; padding: 11px 0">{{ r.enlace }}</a>
+      <label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px"><input type="checkbox" checked="{{ r.ok }}" onChange="{{ r.marcar }}" style="width: 20px; height: 20px; accent-color: #4E2A72">Ya reservado</label>
+    </div>
+    </sc-if>
+    <sc-if value="{{ r.falta }}">
+    <button type="button" onClick="{{ r.buscar }}" style="min-height: 44px; padding: 0; border: 0; background: none; color: #4E2A72; font-weight: 600; font-size: 15px; text-decoration: underline">{{ r.accion }}</button>
+    </sc-if>
+  </div>
+  </sc-for>
+</section>
+
+<sc-if value="{{ movil }}">
+<div role="group" aria-label="Día que se muestra" style="display: flex; gap: 8px">
+  <sc-for list="{{ pastillas }}" as="p">
+  <button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.ir }}" style="flex: 1; min-height: 44px; border-radius: 999px; font-size: 15px; font-weight: 600; {{ p.look }}">{{ p.t }}</button>
+  </sc-for>
+</div>
+</sc-if>
+
+<section aria-label="Días del viaje" style="display: grid; grid-template-columns: {{ columnas }}; gap: 12px; align-items: stretch">
+  <sc-for list="{{ listas }}" as="l">
+  <div onDragOver="{{ l.encima }}" onDrop="{{ l.soltar }}" style="min-width: 0; padding: 14px; border-radius: 20px; display: flex; flex-direction: column; gap: 10px; {{ l.look }}">
+    <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px">
+      <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{ l.titulo }}</h2>
+      <span style="font-size: 14px; color: #5C4A66">{{ l.sub }}</span>
+    </div>
+    <div style="display: flex; gap: 8px; {{ l.flujo }}">
+      <sc-for list="{{ l.items }}" as="it">
+      <div draggable="{{ true }}" onDragStart="{{ it.coger }}" onDragOver="{{ l.encima }}" onDrop="{{ it.soltar }}" style="box-sizing: border-box; border-radius: 12px; background: #FFFFFF; cursor: grab; {{ it.look }}">
+        <button type="button" aria-expanded="{{ it.sel }}" onClick="{{ it.elegir }}" style="width: 100%; min-height: 64px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; background: none; text-align: left; cursor: inherit">
+          <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #4E2A72; color: #FFFFFF; font-size: 14px; font-weight: 600">{{ it.num }}</span>
+          <span style="flex: 1; min-width: 0">
+            <span style="display: block; font-size: 15px; font-weight: 600; line-height: 1.3">{{ it.n }}</span>
+            <span style="display: block; font-size: 14px; line-height: 1.35; color: {{ it.subColor }}">{{ it.s }}</span>
+          </span>
+          <svg aria-hidden="true" width="12" height="18" viewBox="0 0 12 18" fill="#7A6A82" style="flex: none"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg>
+        </button>
+        <sc-if value="{{ it.sel }}">
+        <div style="padding: 0 12px 12px; display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{ it.acciones }}" as="a">
+          <button type="button" onClick="{{ a.f }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FBF6EE; font-size: 14px; font-weight: 500">{{ a.t }}</button>
+          </sc-for>
+        </div>
+        </sc-if>
+      </div>
+      </sc-for>
+      <sc-if value="{{ l.vacia }}">
+      <p style="margin: 0; padding: 18px 12px; border: 1px dashed #7A6A82; border-radius: 12px; font-size: 15px; color: #5C4A66">{{ l.vacioTxt }}</p>
+      </sc-if>
+    </div>
+    <sc-if value="{{ l.ordenable }}">
+    <button type="button" onClick="{{ l.cercania }}" style="margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: #4E2A72; font-weight: 600; font-size: 15px; text-decoration: underline">Ordenar por cercanía</button>
+    </sc-if>
+  </div>
+  </sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ verMapa }}">
+<section aria-label="Mapa del día" style="border: 1px solid #D9CBBF; border-radius: 20px; background: #FFFFFF; overflow: hidden">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px">
+    <h2 style="margin: 0 auto 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">Recorrido del día {{ diaMapa }}</h2>
+    <div role="group" aria-label="Día del mapa" style="display: flex; gap: 8px">
+      <sc-for list="{{ pastillas }}" as="p">
+      <button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.ir }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; {{ p.look }}">{{ p.t }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <svg viewBox="0 0 640 280" role="img" aria-label="Esquema con las paradas del día unidas en orden" style="display: block; width: 100%; max-height: 300px; background: #EDE4F3">
+    <polyline points="{{ linea }}" fill="none" stroke="#4E2A72" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"></polyline>
+    <sc-for list="{{ otros }}" as="o"><circle cx="{{ o.x }}" cy="{{ o.y }}" r="6" fill="#FFFFFF" stroke="#7A6A82" stroke-width="2"></circle></sc-for>
+    <sc-for list="{{ puntos }}" as="p">
+    <g><circle cx="{{ p.x }}" cy="{{ p.y }}" r="15" fill="#D9A441" stroke="#2A1B33" stroke-width="2"></circle><text x="{{ p.x }}" y="{{ p.ty }}" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#2A1B33">{{ p.num }}</text></g>
+    </sc-for>
+  </svg>
+  <p style="margin: 0; padding: 10px 16px 14px; font-size: 14px; color: #5C4A66">Esquema con posiciones aproximadas. En la web será un mapa de MapLibre.</p>
+</section>
+</sc-if>
+</div>
+
+<sc-if value="{{ verBuscar }}">
+<aside aria-label="Buscar para el viaje" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: 16px; border: 1px solid #D9CBBF; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+  <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Buscar para el viaje</h2>
+  <div role="group" aria-label="Qué buscar" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #D9CBBF">
+    <sc-for list="{{ tabs }}" as="t">
+    <button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.ir }}" style="min-height: 48px; padding: 0 4px; border: 0; background: none; font-size: 15px; {{ t.look }}">{{ t.t }}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ esVuelo }}">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Salida desde
+        <select value="{{ origen }}" onChange="{{ setOrigen }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FFFFFF; font-size: 16px; font-weight: 400"><option value="MAD">Madrid</option><option value="BCN">Barcelona</option></select>
+      </label>
+      <label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px"><input type="checkbox" checked="{{ directo }}" onChange="{{ setDirecto }}" style="width: 20px; height: 20px; accent-color: #4E2A72">Solo directos</label>
+    </div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45">Precio orientativo de ida y vuelta por persona. Al elegir unas fechas, se mueve todo el viaje.</p>
+    <sc-for list="{{ vuelos }}" as="v">
+    <button type="button" aria-pressed="{{ v.on }}" disabled="{{ v.no }}" onClick="{{ v.elegir }}" style="padding: 12px 14px; border-radius: 12px; text-align: left; {{ v.look }}">
+      <span style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">{{ v.f }}</span><span>{{ v.p }}</span></span>
+      <span aria-hidden="true" style="display: block; position: relative; height: 8px; margin-top: 10px; border-radius: 999px; background: #F1E7DD"><span style="position: absolute; top: 0; bottom: 0; border-radius: 999px; background: #4E2A72; left: {{ v.x }}; width: {{ v.w }}"></span></span>
+    </button>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ esLista }}">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <div role="group" aria-label="Filtrar" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ filtros }}" as="f">
+      <button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.ir }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; {{ f.look }}">{{ f.t }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ conDia }}">
+    <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600">Añadir a
+      <select value="{{ destino }}" onChange="{{ setDestino }}" style="flex: 1; min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FFFFFF; font-size: 16px; font-weight: 400"><option value="1">Día 1</option><option value="2">Día 2</option><option value="3">Día 3</option><option value="0">Por colocar</option></select>
+    </label>
+    </sc-if>
+    <sc-if value="{{ esCama }}">
+    <p style="margin: 0; font-size: 15px; line-height: 1.45">Sitios que existen en la zona. Los precios y las plazas libres se ven en Booking.</p>
+    </sc-if>
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{ resultados }}" as="x">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #D9CBBF">
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 16px; font-weight: 600; line-height: 1.3">{{ x.n }}</div>
+          <div style="font-size: 14px; line-height: 1.4; color: {{ x.subColor }}">{{ x.s }}</div>
+          <div style="font-size: 14px; line-height: 1.4; color: #5C4A66">{{ x.d }}</div>
+        </div>
+        <button type="button" disabled="{{ x.puesto }}" onClick="{{ x.poner }}" style="flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; {{ x.look }}">{{ x.b }}</button>
+      </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+  <p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #F1E7DD; font-size: 14px; line-height: 1.4">Prototipo: precios, alojamientos y restaurantes son de ejemplo.</p>
+</aside>
+</sc-if>
+
+</div>
+</main>
+
+<sc-if value="{{ movil }}">
+<nav aria-label="Partes del planificador" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #D9CBBF; background: #FFFFFF">
+  <sc-for list="{{ vistas }}" as="v">
+  <button type="button" aria-pressed="{{ v.on }}" onClick="{{ v.ir }}" style="min-height: 60px; border: 0; background: none; font-size: 16px; {{ v.look }}">{{ v.t }}</button>
+  </sc-for>
+</nav>
+</sc-if>
+
+</div>
+</template>
+<script src="prototipo.js"></script>
+<script>
+const SITIOS = {
+  pil: { n: 'Puerta de Pile', s: 'Rodaje: Desembarco del Rey', c: 'Rodajes', la: 42.6417, lo: 18.1066 },
+  lov: { n: 'Fuerte Lovrijenac', s: 'Rodaje: Fortaleza Roja', c: 'Rodajes', la: 42.6407, lo: 18.1042 },
+  min: { n: 'Torre Minčeta', s: 'Rodaje: Qarth', c: 'Rodajes', la: 42.6426, lo: 18.1078 },
+  jes: { n: 'Escalera de los Jesuitas', s: 'Rodaje: Desembarco del Rey', c: 'Rodajes', la: 42.6393, lo: 18.1094 },
+  rec: { n: 'Palacio del Rector', s: 'Rodaje: Qarth', c: 'Rodajes', la: 42.6404, lo: 18.1106 },
+  str: { n: 'Calle Stradun', s: 'Paseo', c: 'Turismo', la: 42.6413, lo: 18.1086 },
+  sju: { n: 'Fuerte de San Juan', s: 'Museo', c: 'Turismo', la: 42.6399, lo: 18.1121 },
+  tel: { n: 'Teleférico del monte Srđ', s: 'Mirador', c: 'Turismo', la: 42.643, lo: 18.1115 },
+  ban: { n: 'Playa de Banje', s: 'Playa', c: 'Turismo', la: 42.642, lo: 18.1165 },
+  c1: { n: 'Restaurante de ejemplo A', s: 'Pescado', c: 'Pescado', la: 42.6409, lo: 18.1112 },
+  c2: { n: 'Restaurante de ejemplo B', s: 'Cocina local', c: 'Local', la: 42.6402, lo: 18.1086 },
+  c3: { n: 'Restaurante de ejemplo C', s: 'Vegetariano', c: 'Vegetariano', la: 42.6421, lo: 18.1092 },
+  c4: { n: 'Restaurante de ejemplo D', s: 'Cocina local', c: 'Local', la: 42.6424, lo: 18.105 }
+};
+const CAMAS = {
+  h1: { n: 'Hotel de ejemplo A', s: 'Hotel', c: 'Hotel', la: 42.6423, lo: 18.1055 },
+  h2: { n: 'Apartamento de ejemplo B', s: 'Apartamento', c: 'Apartamento', la: 42.6411, lo: 18.1095 },
+  h3: { n: 'Hostal de ejemplo C', s: 'Hostal', c: 'Hostal', la: 42.643, lo: 18.1095 },
+  h4: { n: 'Hotel de ejemplo D', s: 'Hotel', c: 'Hotel', la: 42.6428, lo: 18.115 }
+};
+const PRECIOS = { MAD: [[150, 230], [120, 190], [140, 220], [170, 260], [190, 290]], BCN: [[130, 210], [110, 170], [125, 200], [150, 240], [175, 270]] };
+const DIRECTOS = { MAD: [null, [180, 240], [195, 260], null, [230, 300]], BCN: [[160, 220], null, [170, 230], [190, 260], [210, 290]] };
+const FILTROS = { ver: ['Todo', 'Rodajes', 'Turismo'], comer: ['Todo', 'Local', 'Pescado', 'Vegetariano'], dormir: ['Todo', 'Hotel', 'Apartamento', 'Hostal'] };
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const SEM = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const ON = 'border: 1px solid #4E2A72; background: #4E2A72; color: #FFFFFF';
+const OFF = 'border: 1px solid #7A6A82; background: #FFFFFF; color: #2A1B33';
+
+function km(a, b) {
+  const r = Math.PI / 180, x = (b.lo - a.lo) * r * Math.cos((a.la + b.la) / 2 * r), y = (b.la - a.la) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+function dist(k) { return k < 1 ? Math.round(k * 100) * 10 + ' m' : k.toFixed(1).replace('.', ',') + ' km'; }
+function dos(n) { return (n < 10 ? '0' : '') + n; }
+
+class Component extends DCLogic {
+  state = { dias: { 0: ['tel'], 1: ['pil', 'jes', 'lov', 'min'], 2: ['rec', 'c2'], 3: ['sju'] }, tab: 'ver', filtro: 'Todo', dia: 1, destino: 1, sel: null, sem: 1, origen: 'MAD', directo: false, vuelo: false, cama: null, okV: false, okC: false, hist: [], guardado: false, msg: '', vista: 'plan', estrecho: false };
+
+  componentDidMount() {
+    this.medir = () => { const e = window.innerWidth < 760; if (e !== this.state.estrecho) this.setState({ estrecho: e }); };
+    window.addEventListener('resize', this.medir);
+    this.medir();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.medir); }
+
+  cambiar(cambio, msg) {
+    const { dias, vuelo, cama, sem, okV, okC, origen, directo } = this.state;
+    this.setState({ ...cambio, msg, guardado: false, hist: [...this.state.hist, { dias, vuelo, cama, sem, okV, okC, origen, directo }].slice(-20) });
+  }
+  sitio(l) { return l === 0 ? 'Por colocar' : 'Día ' + l; }
+  donde(id) { return [0, 1, 2, 3].find((l) => this.state.dias[l].includes(id)); }
+  mover(id, l, antes) {
+    if (!id || id === antes) return;
+    const d = {};
+    [0, 1, 2, 3].forEach((k) => { d[k] = this.state.dias[k].filter((x) => x !== id); });
+    const i = antes ? d[l].indexOf(antes) : -1;
+    d[l].splice(i < 0 ? d[l].length : i, 0, id);
+    this.cambiar({ dias: d }, SITIOS[id].n + ': ' + this.sitio(l) + ', posición ' + (d[l].indexOf(id) + 1) + '.');
+  }
+  paso(id, l, s) {
+    const a = [...this.state.dias[l]], i = a.indexOf(id), j = i + s;
+    if (j < 0 || j >= a.length) return;
+    a[i] = a[j]; a[j] = id;
+    this.cambiar({ dias: { ...this.state.dias, [l]: a } }, SITIOS[id].n + ': posición ' + (j + 1) + '.');
+  }
+  quitar(id, l) {
+    this.cambiar({ dias: { ...this.state.dias, [l]: this.state.dias[l].filter((x) => x !== id) }, sel: null }, SITIOS[id].n + ' ya no está en el viaje. Puedes deshacerlo.');
+  }
+  largo(a) { let t = 0; for (let i = 1; i < a.length; i++) t += km(SITIOS[a[i - 1]], SITIOS[a[i]]); return t; }
+  cercania(l) {
+    const a = this.state.dias[l], quedan = a.slice(1), r = [a[0]];
+    while (quedan.length) {
+      const u = SITIOS[r[r.length - 1]];
+      quedan.sort((p, q) => km(u, SITIOS[p]) - km(u, SITIOS[q]));
+      r.push(quedan.shift());
+    }
+    const antes = this.largo(a), luego = this.largo(r);
+    if (luego >= antes - 0.005) { this.setState({ msg: 'El día ' + l + ' ya está bien ordenado.' }); return; }
+    this.cambiar({ dias: { ...this.state.dias, [l]: r } }, 'Día ' + l + ' ordenado: de ' + dist(antes) + ' a ' + dist(luego) + ' en línea recta.');
+  }
+  fecha(sem, mas) { return new Date(2027, 4, 7 + sem * 7 + mas); }
+  corta(d) { return d.getDate() + ' ' + MES[d.getMonth()]; }
+
+  renderVals() {
+    const S = this.state, movil = this.props.movil === true || S.estrecho;
+    const f0 = this.fecha(S.sem, 0), f2 = this.fecha(S.sem, 2);
+    const iso = (d) => d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+    const sky = (d) => '27' + dos(d.getMonth() + 1) + dos(d.getDate());
+    const ir = (tab) => () => this.setState({ tab, filtro: 'Todo', vista: 'buscar' });
+    const tabla = S.directo ? DIRECTOS : PRECIOS;
+    const rango = tabla[S.origen][S.sem];
+    const encima = (e) => e.preventDefault();
+
+    const listas = (movil ? [S.dia, 0] : [1, 2, 3, 0]).map((l) => {
+      const a = S.dias[l], d = l ? this.fecha(S.sem, l - 1) : null;
+      return {
+        titulo: this.sitio(l),
+        sub: l ? SEM[d.getDay()] + ' ' + this.corta(d) + (a.length > 1 ? ' · ' + dist(this.largo(a)) + ' en línea recta' : '') : 'Ideas guardadas que aún no tienen día',
+        look: l ? 'background: #F1E7DD' : 'grid-column: 1 / -1; border: 1px dashed #7A6A82',
+        flujo: l ? 'flex-direction: column' : 'flex-flow: row wrap',
+        vacia: a.length === 0,
+        vacioTxt: l ? 'Arrastra aquí una parada o añádela desde el buscador.' : 'Nada pendiente. Todo tiene su día.',
+        ordenable: l > 0 && a.length > 2,
+        cercania: () => this.cercania(l),
+        encima,
+        soltar: (e) => { e.preventDefault(); this.mover(this.cogido, l); this.cogido = null; },
+        items: a.map((id, i) => {
+          const s = SITIOS[id], sel = S.sel === id, acciones = [];
+          if (i > 0) acciones.push({ t: 'Subir', f: () => this.paso(id, l, -1) });
+          if (i < a.length - 1) acciones.push({ t: 'Bajar', f: () => this.paso(id, l, 1) });
+          [1, 2, 3, 0].filter((k) => k !== l).forEach((k) => acciones.push({ t: k ? 'Al día ' + k : 'Sin día', f: () => this.mover(id, k) }));
+          acciones.push({ t: 'Quitar', f: () => this.quitar(id, l) });
+          return {
+            n: s.n, s: s.s, num: l ? i + 1 : '·', sel, acciones,
+            subColor: s.c === 'Rodajes' ? '#8B3A5A' : '#5C4A66',
+            look: (sel ? 'border: 2px solid #4E2A72' : 'border: 1px solid #D9CBBF') + (l ? '' : '; flex: 0 1 290px'),
+            elegir: () => this.setState({ sel: sel ? null : id }),
+            coger: (e) => { this.cogido = id; if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } },
+            soltar: (e) => { e.preventDefault(); e.stopPropagation(); this.mover(this.cogido, l, id); this.cogido = null; }
+          };
+        })
+      };
+    });
+
+    const pt = (id) => { const s = SITIOS[id]; return { x: Math.round((s.lo - 18.1015) * 0.7357 * 50000 + 20), y: Math.round((42.6436 - s.la) * 50000 + 20) }; };
+    const puntos = S.dias[S.dia].map((id, i) => { const p = pt(id); return { ...p, ty: p.y + 5, num: i + 1 }; });
+    const otros = [0, 1, 2, 3].filter((l) => l !== S.dia).reduce((r, l) => r.concat(S.dias[l].map(pt)), []);
+
+    const plan = [1, 2, 3].reduce((r, l) => r.concat(S.dias[l]), []);
+    const fuente = S.tab === 'dormir' ? CAMAS : SITIOS;
+    const resultados = S.tab === 'vuelos' ? [] : Object.keys(fuente)
+      .filter((id) => S.tab === 'dormir' || (S.tab === 'comer') === (id[0] === 'c' && id.length === 2))
+      .filter((id) => S.filtro === 'Todo' || fuente[id].c === S.filtro)
+      .map((id) => {
+        const s = fuente[id], cama = S.tab === 'dormir', l = cama ? undefined : this.donde(id), otras = plan.filter((x) => x !== id);
+        const cerca = otras.map((x) => ({ k: km(s, SITIOS[x]), n: SITIOS[x].n })).sort((p, q) => p.k - q.k)[0];
+        const puesto = cama ? S.cama === id : l !== undefined;
+        return {
+          k: puesto ? 99 : cerca ? cerca.k : 0, n: s.n, s: s.s, puesto,
+          d: cerca ? 'A ' + dist(cerca.k) + ' de ' + cerca.n : '',
+          subColor: s.c === 'Rodajes' ? '#8B3A5A' : '#5C4A66',
+          b: puesto ? (cama ? 'Elegido' : this.sitio(l)) : cama ? 'Elegir' : 'Añadir',
+          look: puesto ? 'border: 1px solid transparent; background: #F1E7DD; color: #5C4A66; cursor: default' : 'border: 1px solid #4E2A72; background: #FFFFFF; color: #4E2A72',
+          poner: () => cama ? this.cambiar({ cama: id, okC: false }, s.n + ' elegido para dormir.') : this.mover(id, S.destino)
+        };
+      }).sort((p, q) => p.k - q.k);
+
+    const boton = (on) => (on ? ON : OFF);
+    const raya = (on) => (on ? 'color: #4E2A72; font-weight: 600; box-shadow: inset 0 -3px #4E2A72' : 'color: #5C4A66; font-weight: 500');
+    return {
+      movil, escritorio: !movil,
+      raiz: 'font-family: Inter, system-ui, sans-serif; color: #2A1B33; background: #FBF6EE; display: flex; flex-direction: column; ' + (movil ? 'height: 100vh; overflow: hidden' : 'min-height: 100vh'),
+      principal: 'box-sizing: border-box; width: 100%; display: flex; flex-direction: column; ' + (movil ? 'flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px 24px; gap: 12px' : 'max-width: 1480px; margin: 0 auto; padding: 26px 24px 40px; gap: 14px'),
+      ordenReservas: movil ? 1 : 0, tituloPx: movil ? '23px' : '36px', columnas: movil ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
+      fechas: this.corta(f0) + ' a ' + this.corta(f2) + ' de 2027',
+      estado: S.guardado ? 'guardado' : 'borrador sin guardar', msg: S.msg || (movil ? 'Pulsa una parada para moverla.' : 'Arrastra una parada a otro día o púlsala para ver más opciones.'),
+      sinHistoria: S.hist.length === 0, deshacerLook: S.hist.length ? '' : 'color: #5C4A66; cursor: default',
+      deshacer: () => { const h = S.hist[S.hist.length - 1]; if (h) this.setState({ ...h, hist: S.hist.slice(0, -1), sel: null, guardado: false, msg: 'Cambio deshecho.' }); },
+      guardar: () => this.setState({ guardado: true, msg: 'Viaje guardado. Sin cuenta, aquí se pediría entrar o registrarse.' }),
+      verPlan: !movil || S.vista === 'plan', verMapa: !movil || S.vista === 'mapa', verBuscar: !movil || S.vista === 'buscar',
+      izquierda: movil && S.vista === 'buscar' ? 'none' : 'flex',
+      reservas: [
+        { que: 'Vuelo', hay: S.vuelo, falta: !S.vuelo, nombre: S.vuelo ? (S.origen === 'MAD' ? 'Madrid' : 'Barcelona') + ' a Dubrovnik' + (rango ? ', entre ' + rango[0] + ' y ' + rango[1] + ' €' : '') : 'Sin elegir', accion: 'Ver fechas y precios', buscar: ir('vuelos'), enlace: 'Ver en Skyscanner ↗', url: 'https://www.skyscanner.es/transport/flights/' + S.origen.toLowerCase() + '/dbv/' + sky(f0) + '/' + sky(f2) + '/', ok: S.okV, marcar: () => this.cambiar({ okV: !S.okV }, S.okV ? 'Vuelo pendiente de reservar.' : 'Vuelo marcado como reservado.') },
+        { que: 'Alojamiento, 2 noches', hay: !!S.cama, falta: !S.cama, nombre: S.cama ? CAMAS[S.cama].n : 'Sin elegir', accion: 'Buscar cerca de mis paradas', buscar: ir('dormir'), enlace: 'Ver en Booking ↗', url: 'https://www.booking.com/searchresults.es.html?ss=Dubrovnik&checkin=' + iso(f0) + '&checkout=' + iso(f2) + '&group_adults=2', ok: S.okC, marcar: () => this.cambiar({ okC: !S.okC }, S.okC ? 'Alojamiento pendiente de reservar.' : 'Alojamiento marcado como reservado.') }
+      ],
+      listas, puntos, otros, linea: puntos.map((p) => p.x + ',' + p.y).join(' '), diaMapa: S.dia,
+      pastillas: [1, 2, 3].map((l) => ({ t: 'Día ' + l, on: S.dia === l, look: boton(S.dia === l), ir: () => this.setState({ dia: l, destino: l, sel: null }) })),
+      tabs: [['ver', 'Qué ver'], ['comer', 'Comer'], ['dormir', 'Dormir'], ['vuelos', 'Vuelos']].map(([k, t]) => ({ t, on: S.tab === k, look: raya(S.tab === k), ir: () => this.setState({ tab: k, filtro: 'Todo' }) })),
+      esVuelo: S.tab === 'vuelos', esLista: S.tab !== 'vuelos', esCama: S.tab === 'dormir', conDia: S.tab === 'ver' || S.tab === 'comer',
+      origen: S.origen, setOrigen: (e) => this.cambiar({ origen: e.target.value, okV: false }, 'Salida desde ' + (e.target.value === 'MAD' ? 'Madrid.' : 'Barcelona.')),
+      directo: S.directo, setDirecto: () => this.cambiar({ directo: !S.directo }, S.directo ? 'Se muestran todos los vuelos.' : 'Solo se muestran vuelos directos.'),
+      vuelos: [0, 1, 2, 3, 4].map((i) => {
+        const p = tabla[S.origen][i], on = S.vuelo && S.sem === i, f = this.corta(this.fecha(i, 0)) + ' a ' + this.corta(this.fecha(i, 2));
+        return { f, on, no: !p, p: p ? p[0] + ' a ' + p[1] + ' €' : 'Sin datos', x: p ? p[0] / 3 + '%' : '0%', w: p ? (p[1] - p[0]) / 3 + '%' : '0%', look: on ? 'border: 2px solid #4E2A72; background: #EDE4F3' : p ? 'border: 1px solid #7A6A82; background: #FFFFFF' : 'border: 1px dashed #7A6A82; background: #FFFFFF; color: #5C4A66; cursor: default', elegir: () => this.cambiar({ sem: i, vuelo: true, okV: false, okC: false }, 'Viaje del ' + f + '. Se han movido los tres días.') };
+      }),
+      filtros: (FILTROS[S.tab] || []).map((t) => ({ t, on: S.filtro === t, look: boton(S.filtro === t), ir: () => this.setState({ filtro: t }) })),
+      destino: String(S.destino), setDestino: (e) => this.setState({ destino: Number(e.target.value) }),
+      resultados,
+      vistas: [['plan', 'Plan'], ['buscar', 'Buscar'], ['mapa', 'Mapa']].map(([k, t]) => ({ t, on: S.vista === k, look: raya(S.vista === k), ir: () => this.setState({ vista: k }) }))
+    };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

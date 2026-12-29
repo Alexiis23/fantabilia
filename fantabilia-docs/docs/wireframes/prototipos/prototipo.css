@@ -1,0 +1,10 @@
+@font-face { font-family: 'Fraunces'; src: url('fuentes/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('fuentes/fraunces-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: 'Inter'; src: url('fuentes/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('fuentes/inter-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02FF, U+1E00-1EFF; }
+body { margin: 0; background: #FBF6EE; }
+a { color: #4E2A72; }
+a:hover { color: #3B1E58; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #4E2A72; outline-offset: 3px; }

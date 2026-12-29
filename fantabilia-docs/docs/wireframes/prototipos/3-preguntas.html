@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 3: guiado por preguntas · Fantabilia</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #2A1B33; background: #FBF6EE">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 10px 24px; background: #4E2A72; color: #FFFFFF">
+  <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; margin-right: auto">Fantabilia</span>
+  <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px">
+    <a href="#obras" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Obras</a>
+    <a href="#guias" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Guías</a>
+    <a href="#viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Viajes</a>
+    <a href="#planificador" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 10px 0; border-bottom: 3px solid #D9A441; font-weight: 600">Planificador</a>
+    <a href="#mis-viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Mis viajes</a>
+  </nav>
+</header>
+<main style="box-sizing: border-box; width: 100%; max-width: 960px; margin: 0 auto; padding: 36px 24px 40px; flex: 1; display: flex; flex-direction: column; gap: 26px">
+<div>
+  <p style="margin: 0 0 10px; font-size: 15px; color: #5C4A66">Dubrovnik, Juego de Tronos · {{ etapa }}</p>
+  <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ barra }}" as="b"><span style="height: 8px; border-radius: 999px; background: {{ b.c }}"></span></sc-for></div>
+</div>
+<div><h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.15; font-size: 40px">{{ pregunta }}</h1><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; max-width: 62ch">{{ ayuda }}</p></div>
+<sc-if value="{{ preguntando }}">
+<div role="group" aria-label="Opciones" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
+  <sc-for list="{{ opciones }}" as="o">
+  <button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.f }}" style="min-height: 104px; padding: 16px 18px; border-radius: 20px; text-align: left; display: flex; align-items: flex-start; gap: 12px; {{ o.look }}">
+    <span style="flex: 1"><span style="display: block; font-size: 19px; font-weight: 600; line-height: 1.25">{{ o.t }}</span><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.4">{{ o.s }}</span></span>
+    <span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 600; {{ o.marca }}">✓</span>
+  </button>
+  </sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ fin }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+  <sc-for list="{{ resultado }}" as="r">
+  <section style="padding: 18px; border-radius: 20px; background: #F1E7DD">
+    <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2">{{ r.t }}</h2><p style="margin: 4px 0 12px; font-size: 14px; color: #5C4A66">{{ r.s }}</p>
+    <ol style="margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.6"><sc-for list="{{ r.items }}" as="x"><li>{{ x.n }}</li></sc-for></ol>
+  </section>
+  </sc-for>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{ sobra }}</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+  <sc-if value="{{ puedeVolver }}"><button type="button" onClick="{{ volver }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #7A6A82; border-radius: 999px; background: #FFFFFF; font-weight: 500; font-size: 15px">Volver</button></sc-if>
+  <span style="margin-left: auto; font-size: 15px; color: #5C4A66">{{ nota }}</span>
+  <button type="button" disabled="{{ bloqueado }}" onClick="{{ seguir }}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #4E2A72; color: #FFFFFF; font-weight: 600; font-size: 15px; min-height: 52px; padding: 0 30px; font-size: 17px; {{ boton }}">{{ accion }}</button>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5C4A66">Prototipo: restaurantes y hoteles son de ejemplo. Distancias en línea recta.</p>
+</main>
+</div>
+</template>
+<script src="prototipo.js"></script>
+<script>
+const ON = 'border: 1px solid #4E2A72; background: #4E2A72; color: #FFFFFF';
+const OFF = 'border: 1px solid #7A6A82; background: #FFFFFF; color: #2A1B33';
+function km(a, b) {
+  const r = Math.PI / 180, x = (b.lo - a.lo) * r * Math.cos((a.la + b.la) / 2 * r), y = (b.la - a.la) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+function dist(k) { return k < 1 ? Math.max(10, Math.round(k * 100) * 10) + ' m' : k.toFixed(k < 20 ? 1 : 0).replace('.', ',') + ' km'; }
+const S = {
+  pil: { n: 'Puerta de Pile', f: 'Desembarco del Rey', c: 'Rodajes', la: 42.6417, lo: 18.1066 },
+  lov: { n: 'Fuerte Lovrijenac', f: 'Fortaleza Roja', c: 'Rodajes', la: 42.6407, lo: 18.1042 },
+  min: { n: 'Torre Minčeta', f: 'Qarth', c: 'Rodajes', la: 42.6426, lo: 18.1078 },
+  jes: { n: 'Escalera de los Jesuitas', f: 'Desembarco del Rey', c: 'Rodajes', la: 42.6393, lo: 18.1094 },
+  rec: { n: 'Palacio del Rector', f: 'Qarth', c: 'Rodajes', la: 42.6404, lo: 18.1106 },
+  str: { n: 'Calle Stradun', f: '', c: 'Turismo', la: 42.6413, lo: 18.1086 },
+  sju: { n: 'Fuerte de San Juan', f: '', c: 'Turismo', la: 42.6399, lo: 18.1121 },
+  tel: { n: 'Teleférico del monte Srđ', f: '', c: 'Turismo', la: 42.643, lo: 18.1115 },
+  ban: { n: 'Playa de Banje', f: '', c: 'Turismo', la: 42.642, lo: 18.1165 },
+  c1: { n: 'Restaurante de ejemplo A', f: '', c: 'Comer', la: 42.6409, lo: 18.1117 },
+  c2: { n: 'Restaurante de ejemplo B', f: '', c: 'Comer', la: 42.6401, lo: 18.1084 },
+  c3: { n: 'Restaurante de ejemplo C', f: '', c: 'Comer', la: 42.6422, lo: 18.1094 }
+};
+
+class Component extends DCLogic {
+  state = { p: 0, dias: 3, ritmo: 3, vis: ['lov', 'jes', 'min'], extra: ['Turismo', 'Comer'], hecho: false };
+  plan() {
+    const E = this.state, resto = E.extra.includes('Turismo') ? ['str', 'sju', 'ban', 'tel'] : [], total = E.dias * E.ritmo;
+    const eleg = [...E.vis, ...resto].slice(0, total), q = eleg.slice().sort((a, b) => S[a].lo - S[b].lo), r = [];
+    if (q.length) r.push(q.shift());
+    while (q.length) { const u = S[r[r.length - 1]]; q.sort((a, b) => km(u, S[a]) - km(u, S[b])); r.push(q.shift()); }
+    const d = []; let i = 0;
+    for (let k = 0; k < E.dias; k++) { const n = Math.ceil((r.length - i) / (E.dias - k)); d.push(r.slice(i, i + n)); i += n; }
+    return { d, fuera: E.vis.filter((x) => !eleg.includes(x)) };
+  }
+  renderVals() {
+    const E = this.state, fin = E.p === 4;
+    const op = (t, s, on, f) => ({ t, s, on, f, look: on ? 'border: 3px solid #4E2A72; background: #EDE4F3' : 'border: 1px solid #7A6A82; background: #FFFFFF; margin: 0', marca: on ? 'background: #4E2A72; color: #FFFFFF' : 'border: 2px solid #7A6A82; color: transparent' });
+    const alt = (k, v) => () => this.setState({ [k]: E[k].includes(v) ? E[k].filter((x) => x !== v) : [...E[k], v] });
+    const opciones = [
+      () => [[2, 'Un fin de semana'], [3, 'Un puente'], [4, 'Con calma']].map((x) => op(x[0] + ' días', x[1], E.dias === x[0], () => this.setState({ dias: x[0] }))),
+      () => [[2, 'Tranquilo', 'Unas 2 paradas al día y tiempo para pasear'], [3, 'Equilibrado', 'Unas 3 paradas al día'], [4, 'Intenso', 'Hasta 4 paradas al día']].map((x) => op(x[1], x[2], E.ritmo === x[0], () => this.setState({ ritmo: x[0] }))),
+      () => ['lov', 'jes', 'min', 'pil', 'rec'].map((id) => op(S[id].f, S[id].n, E.vis.includes(id), alt('vis', id))),
+      () => [['Turismo', 'Sitios turísticos', 'Aunque no salgan en la serie'], ['Comer', 'Dónde comer', 'Una propuesta cerca de cada día']].map((x) => op(x[1], x[2], E.extra.includes(x[0]), alt('extra', x[0])))
+    ];
+    const usados = [], R = fin ? this.plan() : { d: [], fuera: [] }, vacio = E.p === 2 && !E.vis.length;
+    return {
+      etapa: fin ? 'Tu propuesta' : 'Pregunta ' + (E.p + 1) + ' de 4', barra: [0, 1, 2, 3].map((i) => ({ c: i < E.p || fin ? '#4E2A72' : i === E.p ? '#D9A441' : '#E0D2C6' })),
+      pregunta: ['¿Cuántos días tienes?', '¿A qué ritmo te gusta viajar?', '¿Qué rodajes no te quieres perder?', '¿Añadimos algo más?', 'Este es tu viaje'][E.p],
+      ayuda: ['Podrás cambiarlo después.', 'Decide cuántas paradas ponemos en cada día.', 'Elige todos los que quieras. Los agrupamos por cercanía.', 'Rellenamos los huecos que queden.', 'Las paradas cercanas van juntas. A partir de aquí puedes mover lo que quieras.'][E.p],
+      preguntando: !fin, fin, opciones: fin ? [] : opciones[E.p](),
+      resultado: R.d.map((a, i) => {
+        const items = a.map((x) => ({ n: S[x].n })), k = a.reduce((r, x, j) => j ? r + km(S[a[j - 1]], S[x]) : 0, 0);
+        const u = S[a[a.length - 1]], c = u && E.extra.includes('Comer') ? ['c1', 'c2', 'c3'].filter((x) => !usados.includes(x)).sort((p, q) => km(u, S[p]) - km(u, S[q]))[0] : null;
+        if (c) { usados.push(c); items.push({ n: S[c].n }); }
+        return { t: 'Día ' + (i + 1), s: a.length > 1 ? dist(k) + ' entre visitas' : a.length ? 'Una visita, sin prisa' : 'Día libre', items };
+      }),
+      sobra: R.fuera.length ? 'No han cabido: ' + R.fuera.map((x) => S[x].n).join(', ') + '. Añade un día o sube el ritmo.' : 'Han cabido todos los rodajes que elegiste.',
+      puedeVolver: E.p > 0, volver: () => this.setState({ p: E.p - 1, hecho: false }), bloqueado: vacio, boton: vacio ? 'background: #E0D2C6; color: #2A1B33; cursor: default' : '',
+      nota: vacio ? 'Elige al menos un rodaje para seguir.' : E.hecho ? 'Viaje guardado. Aquí se abriría el planificador.' : '',
+      accion: fin ? 'Abrir en el planificador' : E.p === 3 ? 'Ver mi viaje' : 'Seguir', seguir: () => fin ? this.setState({ hecho: true }) : this.setState({ p: E.p + 1 })
+    };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>

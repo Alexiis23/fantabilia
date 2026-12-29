@@ -23,4 +23,4 @@ Cada texto de la guía necesita marcarse como con o sin spoiler, y eso es trabaj
 
 ---
 
-[Anterior](13-una-sola-paleta.md) · [Índice](README.md)
+[Anterior](13-una-sola-paleta.md) · [Índice](README.md) · [Siguiente](15-pantalla-de-inicio.md)

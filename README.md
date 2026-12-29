@@ -83,7 +83,7 @@ Los documentos se irán añadiendo a la carpeta `docs/`:
 - Datos: modelo de datos y fuentes. *(pendiente)*
 - Arquitectura: monolito hexagonal, SSR, seguridad y despliegue. *(pendiente)*
 - API: endpoints propios y APIs externas con sus licencias. *(pendiente)*
-- Wireframes y pantallas. *(pendiente)*
+- [Wireframes y pantallas](fantabilia-docs/docs/wireframes/README.md): inicio, seis propuestas del planificador y el recorrido completo, con prototipos que se pueden probar.
 - UI Kit. *(pendiente)*
 - Referencias. *(pendiente)*
 

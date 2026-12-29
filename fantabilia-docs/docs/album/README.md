@@ -20,3 +20,7 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 12 | [Datos sincronizados y datos editados](12-datos-sincronizados-y-editados.md) | 28 dic 2026 | Vigente |
 | 13 | [Una sola paleta: Ciruela y oro](13-una-sola-paleta.md) | 28 dic 2026 | Vigente |
 | 14 | [Spoilers y lugares sensibles](14-spoilers-y-lugares-sensibles.md) | 28 dic 2026 | Vigente |
+| 15 | [La pantalla de inicio](15-pantalla-de-inicio.md) | 28 dic 2026 | Vigente |
+| 16 | [Mapa de sitio y recorrido del viaje](16-mapa-de-sitio-y-recorrido.md) | 28 dic 2026 | Vigente |
+| 17 | [Propuestas para el planificador](17-propuestas-del-planificador.md) | 28 dic 2026 | En estudio |
+| 18 | [Cómo sugiere y monta la ruta](18-como-sugiere-la-ruta.md) | 28 dic 2026 | Propuesta |

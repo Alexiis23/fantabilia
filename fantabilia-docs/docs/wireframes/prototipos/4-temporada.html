@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta 4: el viaje como una temporada · Fantabilia</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="vista">
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #2A1B33; background: #FBF6EE">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 10px 24px; background: #4E2A72; color: #FFFFFF">
+  <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; margin-right: auto">Fantabilia</span>
+  <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px">
+    <a href="#obras" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Obras</a>
+    <a href="#guias" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Guías</a>
+    <a href="#viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Viajes</a>
+    <a href="#planificador" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 10px 0; border-bottom: 3px solid #D9A441; font-weight: 600">Planificador</a>
+    <a href="#mis-viajes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Mis viajes</a>
+  </nav>
+</header>
+<main style="box-sizing: border-box; width: 100%; max-width: 1480px; margin: 0 auto; padding: 26px 24px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px">
+  <div style="margin-right: auto"><h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.15; font-size: 40px">Tu temporada en Dubrovnik</h1><p role="status" style="margin: 8px 0 0; font-size: 16px; color: #5C4A66">{{ msg }}</p></div>
+  <div role="group" aria-label="Qué nombre se ve primero" style="display: flex; gap: 8px"><sc-for list="{{ modos }}" as="m"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.f }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 600; {{ m.look }}">{{ m.t }}</button></sc-for></div>
+  <button type="button" onClick="{{ guardar }}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #4E2A72; color: #FFFFFF; font-weight: 600; font-size: 15px">Guardar viaje</button>
+</div>
+<sc-for list="{{ filas }}" as="e">
+<section onDragOver="{{ e.encima }}" onDrop="{{ e.soltar }}" style="border-radius: 20px; padding: 16px 18px 18px; {{ e.look }}">
+  <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 12px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2">{{ e.t }}</h2><span style="font-size: 15px; color: {{ e.sub }}">{{ e.s }}</span></div>
+  <div style="display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 8px">
+    <sc-for list="{{ e.items }}" as="p">
+    <article draggable="{{ true }}" onDragStart="{{ p.coger }}" onDragOver="{{ e.encima }}" onDrop="{{ p.soltar }}" style="flex: 0 0 236px; border-radius: 12px; overflow: hidden; background: #FFFFFF; color: #2A1B33; cursor: grab; box-shadow: 0 1px 2px rgba(42, 27, 51, .2)">
+      <button type="button" aria-expanded="{{ p.sel }}" onClick="{{ p.f }}" style="display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: inherit">
+        <svg viewBox="0 0 160 84" aria-hidden="true" style="display: block; width: 100%; background: {{ p.cielo }}"><circle cx="{{ p.sx }}" cy="20" r="9" fill="#D9A441"></circle><path d="{{ p.a }}" fill="#4E2A72"></path><path d="{{ p.b }}" fill="#D9A441"></path><path d="{{ p.c }}" fill="#2A1B33"></path></svg>
+        <span style="display: block; padding: 12px 14px 14px"><span style="display: block; font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.2">{{ p.t }}</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #8B3A5A">{{ p.s }}</span></span>
+      </button>
+      <sc-if value="{{ p.sel }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 12px"><sc-for list="{{ p.acc }}" as="x"><button type="button" onClick="{{ x.f }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #7A6A82; border-radius: 8px; background: #FBF6EE; font-size: 14px; font-weight: 500">{{ x.t }}</button></sc-for></div></sc-if>
+    </article>
+    </sc-for>
+    <sc-if value="{{ e.vacia }}"><p style="margin: 0; padding: 30px 20px; border: 1px dashed currentColor; border-radius: 12px; font-size: 15px">{{ e.vacio }}</p></sc-if>
+  </div>
+</section>
+</sc-for>
+<p style="margin: 0; font-size: 14px; color: #5C4A66">Prototipo: las ilustraciones son provisionales. Distancias en línea recta.</p>
+</main>
+</div>
+</template>
+<script src="prototipo.js"></script>
+<script>
+const ON = 'border: 1px solid #4E2A72; background: #4E2A72; color: #FFFFFF';
+const OFF = 'border: 1px solid #7A6A82; background: #FFFFFF; color: #2A1B33';
+function km(a, b) {
+  const r = Math.PI / 180, x = (b.lo - a.lo) * r * Math.cos((a.la + b.la) / 2 * r), y = (b.la - a.la) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+function dist(k) { return k < 1 ? Math.max(10, Math.round(k * 100) * 10) + ' m' : k.toFixed(k < 20 ? 1 : 0).replace('.', ',') + ' km'; }
+const S = {
+  pil: { n: 'Puerta de Pile', f: 'Desembarco del Rey', c: 'Rodajes', la: 42.6417, lo: 18.1066 },
+  lov: { n: 'Fuerte Lovrijenac', f: 'Fortaleza Roja', c: 'Rodajes', la: 42.6407, lo: 18.1042 },
+  min: { n: 'Torre Minčeta', f: 'Qarth', c: 'Rodajes', la: 42.6426, lo: 18.1078 },
+  jes: { n: 'Escalera de los Jesuitas', f: 'Desembarco del Rey', c: 'Rodajes', la: 42.6393, lo: 18.1094 },
+  rec: { n: 'Palacio del Rector', f: 'Qarth', c: 'Rodajes', la: 42.6404, lo: 18.1106 },
+  str: { n: 'Calle Stradun', f: '', c: 'Turismo', la: 42.6413, lo: 18.1086 },
+  sju: { n: 'Fuerte de San Juan', f: '', c: 'Turismo', la: 42.6399, lo: 18.1121 },
+  tel: { n: 'Teleférico del monte Srđ', f: '', c: 'Turismo', la: 42.643, lo: 18.1115 },
+  ban: { n: 'Playa de Banje', f: '', c: 'Turismo', la: 42.642, lo: 18.1165 },
+  c1: { n: 'Restaurante de ejemplo A', f: '', c: 'Comer', la: 42.6409, lo: 18.1117 },
+  c2: { n: 'Restaurante de ejemplo B', f: '', c: 'Comer', la: 42.6401, lo: 18.1084 },
+  c3: { n: 'Restaurante de ejemplo C', f: '', c: 'Comer', la: 42.6422, lo: 18.1094 }
+};
+
+const ART = {
+  pil: ['M20 84V34H58V84ZM102 84V34H140V84ZM58 84V26H102V84Z', 'M66 84V62A14 14 0 0 1 94 62V84Z', 'M58 26V20H66V26H76V20H84V26H94V20H102V26Z'],
+  lov: ['M40 60V30H52V24H60V30H72V24H80V30H92V24H100V30H112V60Z', 'M70 60V48H82V60Z', 'M10 84L36 60H120L150 84Z'],
+  min: ['M58 84V34H102V84Z', 'M74 58V46H86V58Z', 'M50 34V20H60V26H70V20H90V26H100V20H110V34Z'],
+  jes: ['M44 38H116V50H44ZM34 50H126V62H34Z', 'M58 38V14L80 4L102 14V38Z', 'M24 62H136V73H24ZM14 73H146V84H14Z'],
+  rec: ['M18 60V26H142V60Z', 'M30 40H42V52H30ZM56 40H68V52H56ZM92 40H104V52H92ZM118 40H130V52H118Z', 'M18 60H142V66H18ZM20 66H26V84H20ZM48 66H54V84H48ZM77 66H83V84H77ZM106 66H112V84H106ZM134 66H140V84H134Z'],
+  str: ['M0 84V22H44V84ZM116 84V22H160V84Z', 'M72 84L78 30H82L88 84Z', 'M12 34H22V46H12ZM12 56H22V68H12ZM138 34H148V46H138ZM138 56H148V68H138Z'],
+  sju: ['M30 66V40H96A20 26 0 0 1 116 66Z', 'M44 50H52V58H44ZM64 50H72V58H64Z', 'M0 66H160V84H0Z'],
+  tel: ['M0 84L60 36L96 60L160 18V84Z', 'M66 34H94V52H66Z', 'M0 46L160 4V7L0 49ZM79 26H81V34H79Z'],
+  ban: ['M0 50H160V66H0Z', 'M0 66C50 58 110 74 160 64V84H0Z', 'M96 74V44H98V74ZM78 48A19 16 0 0 1 116 48Z']
+};
+class Component extends DCLogic {
+  state = { d: { 1: ['pil', 'lov', 'min'], 2: ['jes', 'rec', 'str'], 3: ['sju'], 0: ['tel', 'ban'] }, real: false, sel: null, msg: 'Cada día es un episodio y cada parada, una escena. Arrástralas para cambiar el orden.' };
+  mover(id, l, i) {
+    if (!id) return;
+    const d = {}; [0, 1, 2, 3].forEach((k) => { d[k] = this.state.d[k].filter((x) => x !== id); });
+    d[l].splice(i === undefined ? d[l].length : i, 0, id);
+    this.setState({ d, msg: S[id].n + (l ? ': episodio ' + l + ', escena ' + (d[l].indexOf(id) + 1) + '.' : ' queda sin episodio.') });
+  }
+  renderVals() {
+    const E = this.state, encima = (e) => e.preventDefault();
+    return {
+      msg: E.msg, guardar: () => this.setState({ msg: 'Viaje guardado.' }),
+      modos: [['En la serie', false], ['En la vida real', true]].map((x) => ({ t: x[0], on: E.real === x[1], look: E.real === x[1] ? ON : OFF, f: () => this.setState({ real: x[1] }) })),
+      filas: [1, 2, 3, 0].map((l) => {
+        const a = E.d[l], k = a.reduce((r, x, i) => i ? r + km(S[a[i - 1]], S[x]) : 0, 0);
+        return {
+          t: l ? 'Episodio ' + l : 'Escenas sin episodio', s: l ? ['vie 14 may', 'sáb 15 may', 'dom 16 may'][l - 1] + ', ' + a.length + (a.length === 1 ? ' escena' : ' escenas') + (a.length > 1 ? ', ' + dist(k) + ' entre ellas' : '') : 'Arrástralas al día que quieras',
+          look: l ? 'background: #3B1E58; color: #FFFFFF' : 'border: 1px dashed #7A6A82', sub: l ? '#EDE4F3' : '#5C4A66', vacia: !a.length, vacio: l ? 'Arrastra aquí una escena.' : 'Todas las escenas tienen episodio.',
+          encima, soltar: (e) => { e.preventDefault(); this.mover(this.c, l); this.c = null; },
+          items: a.map((id, i) => {
+            const s = S[id], sel = E.sel === id, acc = [];
+            if (i) acc.push({ t: '← Antes', f: () => this.mover(id, l, i - 1) });
+            if (i < a.length - 1) acc.push({ t: 'Después →', f: () => this.mover(id, l, i + 1) });
+            [1, 2, 3, 0].filter((x) => x !== l).forEach((x) => acc.push({ t: x ? 'Al episodio ' + x : 'Sin episodio', f: () => this.mover(id, x) }));
+            return { t: E.real || !s.f ? s.n : s.f, s: s.f ? (E.real ? 'En la serie: ' + s.f : s.n) : 'No sale en la serie', sel, acc, a: ART[id][0], b: ART[id][1], c: ART[id][2], cielo: s.f ? '#CDBFDB' : '#F1E7DD', sx: id === 'jes' ? 134 : 28,
+              f: () => this.setState({ sel: sel ? null : id }), coger: (e) => { this.c = id; if (e.dataTransfer) e.dataTransfer.setData('text/plain', id); },
+              soltar: (e) => { e.preventDefault(); e.stopPropagation(); if (this.c && this.c !== id) this.mover(this.c, l, E.d[l].filter((x) => x !== this.c).indexOf(id)); this.c = null; } };
+          })
+        };
+      })
+    };
+  }
+}
+arrancar(Component);
+</script>
+</body>
+</html>
