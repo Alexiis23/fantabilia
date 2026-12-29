@@ -1,6 +1,6 @@
 # Wireframes y pantallas
 
-Capturas de las pantallas diseñadas hasta ahora y prototipos que se pueden probar. Las decisiones están en las páginas [15](../album/15-pantalla-de-inicio.md), [16](../album/16-mapa-de-sitio-y-recorrido.md), [17](../album/17-propuestas-del-planificador.md) y [18](../album/18-como-sugiere-la-ruta.md) del álbum.
+Capturas de las pantallas diseñadas hasta ahora y prototipos que se pueden probar. Las decisiones están en las páginas [15](../../album/15-pantalla-de-inicio.md), [16](../../album/16-mapa-de-sitio-y-recorrido.md), [17](../../album/17-propuestas-del-planificador.md) y [18](../../album/18-como-sugiere-la-ruta.md) del álbum.
 
 ## Cómo probar los prototipos
 
@@ -11,6 +11,8 @@ Abre en el navegador cualquier archivo `.html` de la carpeta [`prototipos`](prot
 - Nada se guarda al cerrar la página.
 - `prototipo.js` es un motor mínimo solo para enseñar el diseño. No es código de la web, que se hará en Angular.
 - Las fuentes son Fraunces e Inter, con licencia SIL Open Font License, incluida en `prototipos/fuentes`.
+
+El mapa de sitio y el recorrido del viaje están en [producto](../../producto/mapa-de-sitio.md).
 
 ## Inicio
 
@@ -86,7 +88,7 @@ Una tabla con los siete días. Se arrastra y se rellenan los huecos. [Abrir el p
 
 Une las preguntas de la 3, los momentos del día de la 2 y el mapa de la 1. Se elige la serie, la zona y el ritmo; salen los sitios más populares y, con cada parada, se monta la ruta y cambian las sugerencias. [Abrir el prototipo](prototipos/6-recorrido.html)
 
-Incluye Juego de Tronos (Dubrovnik y Sevilla) y Harry Potter (Londres y Oxford). La lógica está explicada en la [página 18](../album/18-como-sugiere-la-ruta.md).
+Incluye Juego de Tronos (Dubrovnik y Sevilla) y Harry Potter (Londres y Oxford). La lógica está explicada en la [página 18](../../album/18-como-sugiere-la-ruta.md).
 
 ### Elegir la serie
 
@@ -108,3 +110,7 @@ Incluye Juego de Tronos (Dubrovnik y Sevilla) y Harry Potter (Londres y Oxford).
 |---|---|---|
 | Blanco y negro | <img src="img/blanco-y-negro/6-recorrido-ruta-escritorio.png" width="480" alt="Ruta en marcha, escritorio"> | <img src="img/blanco-y-negro/6-recorrido-ruta-movil.png" width="160" alt="Ruta en marcha, móvil"> |
 | Color | <img src="img/color/6-recorrido-ruta-escritorio.png" width="480" alt="Ruta en marcha, escritorio"> | <img src="img/color/6-recorrido-ruta-movil.png" width="160" alt="Ruta en marcha, móvil"> |
+
+---
+
+[Diseño](../README.md)
