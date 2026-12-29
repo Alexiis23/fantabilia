@@ -8,7 +8,7 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 |---|---|---|---|
 | 01 | [La idea](01-la-idea.md) | 28 dic 2026 | Vigente |
 | 02 | [Usuario y alcance](02-usuario-y-alcance.md) | 28 dic 2026 | Vigente |
-| 03 | [Las herramientas](03-las-herramientas.md) | 28 dic 2026 | Vigente |
+| 03 | [Las herramientas](03-las-herramientas.md) | 28 dic 2026 | Vigente, salvo los estilos (23) |
 | 04 | [Un monolito modular con enfoque hexagonal](04-monolito-modular-hexagonal.md) | 28 dic 2026 | Vigente |
 | 05 | [Renderizado en servidor](05-renderizado-en-servidor.md) | 28 dic 2026 | Vigente |
 | 06 | [Obras, lugares y rodajes](06-obras-lugares-y-rodajes.md) | 28 dic 2026 | Vigente |
@@ -28,6 +28,7 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 20 | [Viajes y cuenta](20-viajes-y-cuenta.md) | 29 dic 2026 | Vigente |
 | 21 | [Panel, páginas legales y 404](21-panel-legales-y-404.md) | 29 dic 2026 | Vigente |
 | 22 | [El planificador y su mapa](22-el-planificador-y-su-mapa.md) | 29 dic 2026 | Vigente |
+| 23 | [Solo Tailwind](23-solo-tailwind.md) | 29 dic 2026 | Vigente |
 
 ---
 

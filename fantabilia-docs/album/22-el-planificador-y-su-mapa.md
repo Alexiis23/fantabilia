@@ -36,4 +36,4 @@ No se elige la pantalla completa porque en móvil el mapa taparía el plan. No s
 
 ---
 
-[Anterior](21-panel-legales-y-404.md) · [Índice](README.md)
+[Anterior](21-panel-legales-y-404.md) · [Índice](README.md) · [Siguiente](23-solo-tailwind.md)

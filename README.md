@@ -51,7 +51,7 @@ Todavía no hay nada que arrancar. Cuando exista el código, aquí irán los com
 | Parte | Con qué | Estado |
 |---|---|---|
 | Front | Angular 22 (componentes standalone, signals y RxJS donde haga falta) con renderizado en servidor (SSR) sobre Node | Previsto |
-| Estilos | Bootstrap 5 para maquetar y Tailwind para personalizar | Previsto |
+| Estilos | Tailwind CSS | Previsto |
 | Back | Java con Spring Boot y API REST, como monolito modular con enfoque hexagonal | Previsto |
 | Base de datos | PostgreSQL con PostGIS | Previsto |
 | Seguridad | JWT en cookie HttpOnly con refresh token, CORS con credenciales y reCAPTCHA | Previsto |
@@ -80,6 +80,7 @@ Está en [`fantabilia-docs`](fantabilia-docs/README.md):
 
 - [Memoria](fantabilia-docs/memoria.md): el proyecto contado de principio a fin.
 - [Álbum](fantabilia-docs/album/README.md): una página por cada decisión importante.
+- [Cambios realizados](fantabilia-docs/cambios.md): qué ha cambiado de idea por el camino.
 - [Producto](fantabilia-docs/producto/README.md): [mapa de sitio](fantabilia-docs/producto/mapa-de-sitio.md), requisitos y planificación.
 - [Diseño](fantabilia-docs/diseno/README.md): UI Kit, [pantallas elegidas](fantabilia-docs/diseno/wireframes/pantallas.md) y prototipos que se pueden probar.
 - [Datos](fantabilia-docs/datos/README.md): modelo, esquema de la base de datos y fuentes.

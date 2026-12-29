@@ -1,0 +1,24 @@
+# Cambios realizados
+
+Qué ha cambiado de idea a lo largo del proyecto, de lo más nuevo a lo más antiguo. Aquí va el resumen; el porqué completo está en el [álbum](album/README.md).
+
+| Fecha | Qué cambia | Antes | Ahora | Por qué | Decisión |
+|---|---|---|---|---|---|
+| 29 dic 2026 | Estilos | Bootstrap para maquetar y Tailwind para personalizar | **Solo Tailwind** | El diseño es a medida y dos librerías se estorban | [23](album/23-solo-tailwind.md) |
+| 29 dic 2026 | Mapa del planificador | Puntos sobre un fondo, a un lado | Mapa real a todo el ancho, de día y de noche | No ayudaba a orientarse | [22](album/22-el-planificador-y-su-mapa.md) |
+| 29 dic 2026 | Planificador | Seis propuestas sin decidir | Una pantalla que une partes de todas | Había que cerrar la pantalla central | [22](album/22-el-planificador-y-su-mapa.md) |
+| 29 dic 2026 | Estilo de las pantallas | Primera ronda, más plana | Revista de viajes, con ilustraciones por capas | No convencían ni el estilo ni la composición | [19](album/19-obras-y-guias.md) |
+| 28 dic 2026 | Vuelos, alojamiento y comida | Enlaces sueltos a otras webs | Se busca y se filtra dentro, y se compra fuera | Evitar saltar entre muchas webs | [16](album/16-mapa-de-sitio-y-recorrido.md) |
+| 28 dic 2026 | Imágenes de la portada | Fotografías | Ilustraciones propias | Siguen la paleta del proyecto | [15](album/15-pantalla-de-inicio.md) |
+| 28 dic 2026 | Colores | Una paleta por serie | Una sola: Ciruela y oro | Más serio y más fácil de mantener | [13](album/13-una-sola-paleta.md) |
+| 28 dic 2026 | Modelo de datos | Escenas y lugares ficticios como tablas propias | Un solo enlace: el rodaje | Las fuentes externas no dan esos datos | [06](album/06-obras-lugares-y-rodajes.md) |
+
+## Cómo se apunta un cambio
+
+1. Se escribe una página nueva en el álbum y se marca la antigua. La antigua no se borra: cuenta lo que se pensaba entonces.
+2. Se añade una fila arriba de esta tabla.
+3. Se corrigen los documentos que cuentan cómo son las cosas ahora.
+
+---
+
+[Volver a la documentación](README.md)

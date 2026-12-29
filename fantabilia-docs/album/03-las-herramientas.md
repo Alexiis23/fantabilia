@@ -1,6 +1,6 @@
 # 03. Las herramientas
 
-**Fecha:** 28 dic 2026 · **Estado:** Vigente
+**Fecha:** 28 dic 2026 · **Estado:** Vigente, salvo los estilos, que cambian en la [23](23-solo-tailwind.md)
 
 ## El problema
 

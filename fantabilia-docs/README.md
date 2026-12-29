@@ -6,6 +6,7 @@ Todo lo que hay que saber del proyecto, ordenado por la pregunta que responde. S
 |---|---|---|
 | [Memoria](memoria.md) | ¿Qué es Fantabilia y cómo ha llegado hasta aquí? | Al día |
 | [Álbum](album/README.md) | ¿Por qué se decidió cada cosa? | Al día |
+| [Cambios realizados](cambios.md) | ¿Qué ha cambiado de idea? | Al día |
 | [Producto](producto/README.md) | ¿Qué hace la web y en qué orden se construye? | Borrador |
 | [Diseño](diseno/README.md) | ¿Cómo se ve y cómo se usa? | Al día |
 | [Datos](datos/README.md) | ¿Qué se guarda y de dónde sale? | Borrador |
@@ -22,6 +23,7 @@ Todo lo que hay que saber del proyecto, ordenado por la pregunta que responde. S
 fantabilia-docs/
 ├── README.md            este índice
 ├── memoria.md           el proyecto de principio a fin
+├── cambios.md           qué ha cambiado de idea por el camino
 ├── referencias.md
 ├── album/               una página por decisión, no se borran
 ├── producto/            mapa de sitio, requisitos y planificación
@@ -38,7 +40,7 @@ fantabilia-docs/
 
 1. **Cada dato vive en un solo sitio.** Los demás documentos lo enlazan, no lo copian.
 2. **Las decisiones van al álbum.** El resto de documentos cuenta cómo son las cosas ahora.
-3. Si cambia una decisión, se escribe una página nueva y se marca la antigua.
+3. Si cambia una decisión, se escribe una página nueva, se marca la antigua y se apunta en [cambios realizados](cambios.md).
 4. Los diagramas se escriben en Mermaid, para poder editarlos como texto.
 
 ## Lo que falta
@@ -52,15 +54,14 @@ Son decisiones que cambian la estructura del proyecto. Cambiarlas después cuest
 | 1 | Aprobar los [cambios en los datos](datos/README.md#cambios-que-pide-el-diseño) que pide el diseño y pasarlos a `esquema.sql` | Las cuatro propuestas de la tabla |
 | 2 | Cómo se protege el registro sin depender de reCAPTCHA ([21](album/21-panel-legales-y-404.md)) | Cloudflare Turnstile, tras revisar sus condiciones |
 | 3 | [Recuperar la contraseña](arquitectura/seguridad.md#huecos-encontrados-al-revisar-el-diseño): añadirlo a requisitos y API, y elegir el servicio de correo | Incluirlo como «Importante» |
-| 4 | Bootstrap y Tailwind a la vez, o solo uno ([03](album/03-las-herramientas.md)) | Solo Tailwind: el diseño nuevo es a medida y usa poco de Bootstrap |
-| 5 | Cómo se organiza el código: un repositorio o dos, versiones de Java y Spring Boot, Maven o Gradle, migraciones y textos en dos idiomas | Un repositorio con `front` y `back`, Maven, Flyway y Transloco |
-| 6 | Fechas y horas de la [planificación](producto/planificacion.md) | Contar hacia atrás desde la entrega |
+| 4 | Cómo se organiza el código: un repositorio o dos, versiones de Java y Spring Boot, Maven o Gradle, migraciones y textos en dos idiomas | Un repositorio con `front` y `back`, Maven, Flyway y Transloco |
+| 5 | Fechas y horas de la [planificación](producto/planificacion.md) | Contar hacia atrás desde la entrega |
 
 ### Comprobar en la primera semana
 
 | Qué | Por qué |
 |---|---|
-| Cuántos lugares de rodaje da Wikidata para las cuatro obras de la portada | Si son pocos, hay que completar a mano y cambia el calendario |
+| Contar en Wikidata, con consultas, los lugares de cada obra | La [primera revisión](datos/fuentes.md#qué-hay-en-wikidata) dice que faltan muchos y que los nombres de la historia hay que ponerlos a mano |
 | Una página vacía desplegada con SSR, back en Docker, base de datos y cookies | Obliga a elegir [dónde va el back](album/11-donde-se-despliega.md) |
 | Teselas del mapa con los colores propios ([22](album/22-el-planificador-y-su-mapa.md)) | Falta elegir proveedor |
 

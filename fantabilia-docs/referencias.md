@@ -18,7 +18,7 @@ Las condiciones de cada servicio están en [fuentes de datos](datos/fuentes.md).
 - [Spring Boot](https://spring.io/projects/spring-boot)
 - [PostgreSQL](https://www.postgresql.org/docs/) y [PostGIS](https://postgis.net/documentation/)
 - [MapLibre](https://maplibre.org)
-- [Bootstrap](https://getbootstrap.com) y [Tailwind CSS](https://tailwindcss.com)
+- [Tailwind CSS](https://tailwindcss.com)
 
 ## Diseño y accesibilidad
 

@@ -84,7 +84,7 @@ Un botón desactivado siempre se acompaña de un texto que explique por qué.
 
 ![Medidas y movimiento](img/07-medidas.png)
 
-Los puntos de corte son los de Bootstrap 5. El movimiento dura entre 150 y 250 ms y se desactiva con `prefers-reduced-motion`. La única excepción es el cambio de portada de las obras, que llega a 700 ms ([decisión 19](../../album/19-obras-y-guias.md)).
+Los puntos de corte son 576, 768, 992 y 1200 px. Se definen en Tailwind, porque los suyos de serie son otros. El movimiento dura entre 150 y 250 ms y se desactiva con `prefers-reduced-motion`. La única excepción es el cambio de portada de las obras, que llega a 700 ms ([decisión 19](../../album/19-obras-y-guias.md)).
 
 ## 8. Mapa
 
@@ -108,7 +108,7 @@ Dos estilos: **día** para la vida real y **noche** para la historia. El color s
 
 ## Cómo se usan los tokens
 
-[`tokens.css`](tokens.css) define variables `--fa-*`. Bootstrap se alimenta de ellas mediante sus variables CSS y Tailwind las recibe en un bloque `@theme`. Ese bloque está comentado en el archivo, porque la sintaxis depende de la versión de Tailwind que se instale. Ambas integraciones están **por comprobar** cuando se cree el proyecto Angular.
+[`tokens.css`](tokens.css) define variables `--fa-*`. Tailwind las recibe en un bloque `@theme`, que está comentado en el archivo porque la sintaxis depende de la versión que se instale. Está **por comprobar** cuando se cree el proyecto Angular. No se usa Bootstrap ([decisión 23](../../album/23-solo-tailwind.md)).
 
 ## Pendiente
 
