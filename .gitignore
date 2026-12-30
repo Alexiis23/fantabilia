@@ -1,0 +1,8 @@
+# Ajustes del editor de cada uno
+.idea/
+*.iml
+
+# Claves y contraseñas: nunca se suben
+.env
+.env.*
+!.env.example
