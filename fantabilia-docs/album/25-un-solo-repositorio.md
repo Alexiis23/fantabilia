@@ -17,9 +17,11 @@ Antes de crear el proyecto hay que decidir dónde vive el código y con qué se 
 
 ```
 fantabilia/
-├── front/             Angular
-├── back/              Spring Boot
-└── fantabilia-docs/   esta documentación
+├── docker-compose.yml     base de datos local
+├── fantabilia-proyecto/
+│   ├── front/             Angular
+│   └── back/              Spring Boot
+└── fantabilia-docs/       esta documentación
 ```
 
 | Herramienta | Para qué |
@@ -28,7 +30,17 @@ fantabilia/
 | Flyway | Guardar cada cambio de la base de datos en un archivo numerado, para que sea igual en todas partes |
 | Transloco | Los textos de la interfaz en español e inglés |
 
-Las versiones exactas se apuntan aquí al crear el proyecto.
+Versiones al crear el proyecto, el 30 de diciembre de 2026:
+
+| Parte | Versión |
+|---|---|
+| Front | Angular 22.3, TypeScript 6.0, Tailwind 4 y Vitest 5, con Node 24 |
+| Back | Spring Boot 4.2.1 con Java 25. Maven 3.10.2 viene incluido en el proyecto |
+| Base de datos local | PostgreSQL 17 con PostGIS 3.5, en Docker |
+
+Transloco se añade con las primeras pantallas.
+
+**En local se usa PostgreSQL y no H2.** H2 no tiene PostGIS ni trata igual las columnas `JSONB`, así que habría que mantener un segundo esquema.
 
 ## Lo que cuesta
 

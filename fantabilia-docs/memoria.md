@@ -1,6 +1,6 @@
 # Memoria del proyecto
 
-Última actualización: 29 de diciembre de 2026. Fase actual: diseño, antes de empezar el código.
+Última actualización: 30 de diciembre de 2026. Fase actual: código, con el proyecto recién creado.
 
 ## De dónde sale
 

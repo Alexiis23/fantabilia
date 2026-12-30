@@ -1,6 +1,6 @@
 # Pruebas
 
-**Estado:** plan. Todavía no hay código ni resultados.
+**Estado:** plan. El código acaba de empezar y todavía no hay resultados.
 
 | Tipo | Qué comprueba | Con qué |
 |---|---|---|

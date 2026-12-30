@@ -17,7 +17,7 @@ Vercel reenvía `/api` al back. Así front y back comparten dominio y las cookie
 
 | Entorno | Para qué | Datos |
 |---|---|---|
-| Local | Programar | PostgreSQL con PostGIS en Docker, con datos de prueba |
+| Local | Programar | PostgreSQL con PostGIS en Docker, con el catálogo inicial |
 | Vista previa | Revisar un cambio antes de unirlo | Datos de prueba |
 | Producción | La web pública | Datos reales |
 
@@ -25,7 +25,7 @@ Vercel reenvía `/api` al back. Así front y back comparten dominio y las cookie
 
 | Variable | Dónde | Para qué |
 |---|---|---|
-| `DATABASE_URL` | Back | Conexión a la base de datos |
+| `DB_URL`, `DB_USER` y `DB_PASSWORD` | Back | Conexión a la base de datos. Sin ellas usa la de Docker |
 | `JWT_SECRET` | Back | Firmar la sesión |
 | `FRONT_ORIGIN` | Back | Origen permitido en CORS |
 | `TMDB_API_KEY` | Back | Datos de las obras |
@@ -39,6 +39,7 @@ Vercel reenvía `/api` al back. Así front y back comparten dominio y las cookie
 ## Antes de publicar
 
 - [ ] El back responde después de estar dormido, o se avisa mientras arranca.
+- [ ] Flyway sabe qué tablas existen ya en la base de datos de internet, para no intentar crearlas otra vez.
 - [ ] Las cookies funcionan con el dominio definitivo.
 - [ ] Hay copia de seguridad de la base de datos y se ha probado a restaurarla.
 - [ ] Están la página de créditos, la de privacidad y el aviso de TMDB.

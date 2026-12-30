@@ -1,6 +1,6 @@
 # Arquitectura
 
-**Estado:** borrador. Cuenta cómo está pensada; se corregirá cuando exista el código.
+**Estado:** borrador. Los proyectos están creados, pero los módulos de esta página aún no están escritos. El código está en `fantabilia-proyecto`.
 
 - [Seguridad y privacidad](seguridad.md)
 - [Despliegue](despliegue.md)
