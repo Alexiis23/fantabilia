@@ -4,6 +4,7 @@
 
 - [`esquema.sql`](esquema.sql): las tablas, sus reglas y sus índices.
 - [Fuentes](fuentes.md): de dónde sale cada dato y con qué condiciones.
+- [Catálogo inicial](catalogo/README.md): las primeras películas, series, lugares y rodajes, y lo que les falta.
 
 ## Cómo se relacionan
 

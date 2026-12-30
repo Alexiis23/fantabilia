@@ -30,7 +30,7 @@ fantabilia-docs/
 ├── diseno/
 │   ├── ui-kit/          colores, letra, componentes y tokens.css
 │   └── wireframes/      pantallas elegidas, propuestas y prototipos
-├── datos/               modelo, fuentes y esquema.sql
+├── datos/               modelo, fuentes, esquema.sql y catálogo inicial
 ├── arquitectura/        estructura, seguridad y despliegue
 ├── api/                 endpoints
 └── pruebas/             plan de pruebas
@@ -67,6 +67,7 @@ Son decisiones que cambian la estructura del proyecto. Cambiarlas después cuest
 | Qué | Cuándo hace falta |
 |---|---|
 | Inicio con el estilo y el menú nuevos | Semana 3, y el globo en la 4 |
+| [Catálogo](datos/catalogo/README.md): comprobar las posiciones, los 6 rodajes sin fuente y los textos que faltan | Semanas 2 y 3 |
 | Estados de carga, vacío y error, y versión de tablet | Con cada pantalla |
 | Resto de secciones del panel | Si sobra tiempo |
 | Ilustraciones o fotos de los lugares que no tienen | Con el contenido real |

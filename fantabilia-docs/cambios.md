@@ -4,6 +4,7 @@ Qué ha cambiado de idea a lo largo del proyecto, de lo más nuevo a lo más ant
 
 | Fecha | Qué cambia | Antes | Ahora | Por qué | Decisión |
 |---|---|---|---|---|---|
+| 30 dic 2026 | Primeros datos | Importarlos de Wikidata y completarlos | Escritos a mano, casi todos con su fuente, y [cargados desde un archivo](datos/catalogo/README.md) | Wikidata casi no tiene lugares concretos ni los nombres de la historia | — |
 | 29 dic 2026 | Planificación | Ocho semanas, sin fechas | Cuatro semanas, del 30 de diciembre al 27 de enero | La entrega es hacia el 27 de enero | [Planificación](producto/planificacion.md) |
 | 29 dic 2026 | Base de datos | 19 tablas, que con el diseño nuevo pasaban a 22, con una de traducción por entidad | **13 tablas**, con los dos idiomas en una columna `JSONB` | Menos código y consultas más cortas para una sola persona | [24](album/24-trece-tablas.md) |
 | 29 dic 2026 | Guías | Una por lugar | Una por destino | La guía de Dubrovnik reúne varios lugares | [24](album/24-trece-tablas.md) |
