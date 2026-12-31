@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Cabecera } from './shared/cabecera/cabecera';
+import { Pie } from './shared/pie/pie';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [Cabecera, Pie, RouterOutlet],
   selector: 'fa-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('front');
-}
+export class App {}

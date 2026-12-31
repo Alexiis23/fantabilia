@@ -1,0 +1,17 @@
+<footer class="sobre-oscuro bg-ciruela">
+  <div class="contenedor flex flex-wrap items-center gap-x-8 gap-y-3 py-8">
+    <span class="font-titulo text-h4 font-bold">Fantabilia</span>
+
+    <nav aria-label="Legal">
+      <ul class="flex flex-wrap gap-x-6">
+        @for (enlace of legales; track enlace.ruta) {
+          <li>
+            <a class="inline-block py-3 text-peque underline" [routerLink]="enlace.ruta">{{
+              enlace.texto
+            }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>

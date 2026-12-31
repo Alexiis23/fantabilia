@@ -1,3 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/* Índice de los estilos globales. Aquí no se escriben reglas: solo se importan, y el orden importa.
+   Cómo se organiza todo: sección «Estilos» del README. */
 
-@import 'tailwindcss';
+@import './styles/fuentes.css';
+@import 'tailwindcss' source('./app');
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/utilidades.css';

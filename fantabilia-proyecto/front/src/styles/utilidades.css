@@ -1,0 +1,28 @@
+/* Clases propias, para lo poco que se repite y no llega a ser un componente. */
+
+/* Centra el contenido al ancho de la página, con margen a los lados. */
+@utility contenedor {
+  width: 100%;
+  max-width: calc(var(--container-pagina) + 3rem);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Texto pequeño en mayúsculas que va encima de un título. */
+@utility antetitulo {
+  color: var(--color-vino);
+  font-size: var(--text-peque);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Se pone en las zonas de fondo oscuro: el anillo de foco pasa a oro para que se vea. */
+@utility sobre-oscuro {
+  color: var(--color-white);
+
+  & :focus-visible {
+    outline-color: var(--color-oro);
+  }
+}

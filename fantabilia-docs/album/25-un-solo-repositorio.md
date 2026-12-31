@@ -50,4 +50,4 @@ Transloco se añade con las primeras pantallas.
 
 ---
 
-[Anterior](24-trece-tablas.md) · [Índice](README.md)
+[Anterior](24-trece-tablas.md) · [Índice](README.md) · [Siguiente](26-donde-van-los-estilos.md)

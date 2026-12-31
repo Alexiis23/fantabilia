@@ -1,0 +1,91 @@
+<div class="contenedor flex flex-col gap-16 py-12">
+  <header>
+    <p class="antetitulo">Para desarrollo</p>
+    <h1 class="text-ciruela">Guía de estilos</h1>
+    <p class="mt-2 max-w-lectura text-lead">
+      Las piezas de la carpeta shared, tal como salen en la web.
+    </p>
+  </header>
+
+  <section class="flex flex-col gap-6" aria-labelledby="colores">
+    <h2 id="colores">Colores</h2>
+    <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      @for (color of colores; track color.nombre) {
+        <li>
+          <span class="block h-16 rounded-aviso border border-linea" [class]="color.clase"></span>
+          <span class="text-peque">{{ color.nombre }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="letra">
+    <h2 id="letra">Letra</h2>
+    <p class="font-titulo text-display font-bold text-ciruela">Display</p>
+    <p class="font-titulo text-h1 font-bold">H1. Los escenarios de Poniente</p>
+    <p class="font-titulo text-h2 font-bold">H2. Dónde se rodó Hogwarts</p>
+    <h3>H3. Castillo de Alnwick</h3>
+    <h4>H4. Cómo llegar y cuándo ir</h4>
+    <p class="text-lead">Lead. Planifica el viaje entero a partir de una serie.</p>
+    <p>Cuerpo. Cada lugar incluye horarios, precio y accesibilidad.</p>
+    <p class="text-peque text-tinta-suave">Pequeño. Datos prácticos y ayudas de formulario.</p>
+    <p class="antetitulo">Antetítulo</p>
+  </section>
+
+  <section class="flex flex-col gap-6" aria-labelledby="botones">
+    <h2 id="botones">Botones</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button faBoton type="button">Principal</button>
+      <button faBoton type="button" tipo="acento">Acento <fa-icono nombre="flecha" /></button>
+      <button faBoton type="button" tipo="secundario">Secundario</button>
+      <button faBoton type="button" tipo="enlace">Enlace</button>
+      <button faBoton type="button" disabled>Desactivado</button>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <button faBoton type="button" tamano="grande">Grande</button>
+      <button faBoton type="button">Normal</button>
+      <button faBoton type="button" tamano="compacto">Compacto</button>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-6" aria-labelledby="campos">
+    <h2 id="campos">Campos y opciones</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <fa-campo para="correo" etiqueta="Correo electrónico" ayuda="Solo para iniciar sesión.">
+        <input faControl type="email" placeholder="nombre@correo.com" />
+      </fa-campo>
+      <fa-campo para="clave" etiqueta="Contraseña" error="Debe tener al menos 8 caracteres.">
+        <input faControl type="password" autocomplete="off" />
+      </fa-campo>
+      <fa-campo para="fechas" etiqueta="Fechas" ayuda="Se completa al elegir un destino.">
+        <input faControl disabled value="No disponible" />
+      </fa-campo>
+    </div>
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Tipo de obra">
+      <button faFiltro [(activo)]="series">Series</button>
+      <button faFiltro [(activo)]="peliculas">Películas</button>
+    </div>
+    <button faInterruptor class="self-start" [(activo)]="sinSpoilers">Modo sin spoilers</button>
+  </section>
+
+  <section class="flex flex-col gap-6" aria-labelledby="avisos">
+    <h2 id="avisos">Avisos y estados</h2>
+    <div class="grid gap-4 lg:grid-cols-2">
+      <fa-aviso titulo="Información.">Los horarios pueden cambiar en temporada alta.</fa-aviso>
+      <fa-aviso tipo="exito" titulo="Hecho.">Hemos añadido Hobbiton a tu viaje.</fa-aviso>
+      <fa-aviso tipo="atencion" titulo="Atención.">Hay dos paradas a más de 300 km.</fa-aviso>
+      <fa-aviso tipo="error" titulo="Error.">No hemos podido guardar los cambios.</fa-aviso>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <fa-etiqueta tipo="deseado">Deseado</fa-etiqueta>
+      <fa-etiqueta tipo="planeado">Planeado</fa-etiqueta>
+      <fa-etiqueta tipo="hecho">Hecho</fa-etiqueta>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <fa-etiqueta tipo="libre">Acceso libre</fa-etiqueta>
+      <fa-etiqueta tipo="restringido">Acceso restringido</fa-etiqueta>
+      <fa-etiqueta tipo="propiedad_privada">Propiedad privada</fa-etiqueta>
+      <fa-etiqueta tipo="plato">Plató de estudio</fa-etiqueta>
+    </div>
+  </section>
+</div>

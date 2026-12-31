@@ -54,7 +54,7 @@ La regla es una sola: **el dominio no conoce la infraestructura**. Por ejemplo, 
 ```
 src/app/
 ├── nucleo/       sesión, idioma, interceptores y errores
-├── compartido/   componentes, pipes y directivas que se repiten
+├── shared/       componentes, pipes y directivas que se repiten
 ├── obras/  guias/  viajes/  planificador/  mis-viajes/  cuenta/  panel/
 ```
 

@@ -1,0 +1,110 @@
+/* Todos los valores del diseño. Si un color o una medida cambia, se cambia aquí y en ningún otro sitio.
+
+   Tailwind crea una clase por cada variable:
+     --color-ciruela  →  bg-ciruela, text-ciruela, border-ciruela
+     --text-h1        →  text-h1
+     --radius-campo   →  rounded-campo
+
+   «initial» borra los valores de serie de Tailwind, para que solo exista lo del UI Kit.
+   «static» publica todas las variables, aunque ninguna clase las use: el mapa las lee con var(). */
+
+@theme static {
+  /* ---------- Colores ---------- */
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* Marca */
+  --color-ciruela: #4e2a72;
+  --color-ciruela-osc: #3b1e58;
+  --color-ciruela-tinte: #ede4f3;
+  --color-oro: #d9a441; /* nunca como texto sobre crema: contraste 2,1 */
+  --color-oro-hover: #c48f2b;
+  --color-vino: #8b3a5a;
+
+  /* Fondos y líneas */
+  --color-crema: #fbf6ee;
+  --color-superficie: #f1e7dd;
+  --color-ranura: #e0d2c6;
+  --color-linea: #d9cbbf;
+  --color-borde-campo: #7a6a82;
+
+  /* Texto */
+  --color-tinta: #2a1b33;
+  --color-tinta-suave: #5c4a66;
+  --color-desactivado: #8a7c90;
+
+  /* Estados */
+  --color-exito: #1e5b34;
+  --color-exito-fondo: #e6f2e9;
+  --color-aviso: #6b4600;
+  --color-aviso-fondo: #fff1cc;
+  --color-error: #9b1c14;
+  --color-error-fondo: #fce8e6;
+
+  /* Mapa, de día y de noche */
+  --color-mapa-agua: #b7a3d0;
+  --color-mapa-agua-noche: #24153c;
+  --color-mapa-suelo: #f4e8d8;
+  --color-mapa-suelo-noche: #4a3563;
+  --color-mapa-edificio: #e2cbb4;
+  --color-mapa-edificio-noche: #5f4779;
+  --color-mapa-verde: #d6d6b2;
+  --color-mapa-verde-noche: #3d3a5c;
+  --color-mapa-calle: #ffffff;
+  --color-mapa-calle-noche: #7e659b;
+  --color-mapa-avenida: #ebc987;
+  --color-mapa-avenida-noche: #b08a55;
+  --color-mapa-costa: #7b5c9c;
+  --color-mapa-costa-noche: #8e6fb0;
+  --color-mapa-contorno: #8b3a5a;
+  --color-mapa-contorno-noche: #d9a441;
+
+  /* ---------- Letra ---------- */
+  --font-titulo: 'Fraunces Variable', Georgia, serif;
+  --font-texto: 'Inter Variable', system-ui, sans-serif;
+  --default-font-family: var(--font-texto);
+
+  --text-*: initial;
+  --text-display: 3.75rem; /* 60 px */
+  --text-display--line-height: 1.08;
+  --text-h1: 2.75rem; /* 44 px */
+  --text-h1--line-height: 1.15;
+  --text-h2: 2.25rem; /* 36 px */
+  --text-h2--line-height: 1.2;
+  --text-h3: 1.75rem; /* 28 px */
+  --text-h3--line-height: 1.25;
+  --text-h4: 1.375rem; /* 22 px */
+  --text-h4--line-height: 1.3;
+  --text-lead: 1.1875rem; /* 19 px */
+  --text-lead--line-height: 1.6;
+  --text-cuerpo: 1rem; /* 16 px */
+  --text-cuerpo--line-height: 1.6;
+  --text-peque: 0.875rem; /* 14 px, el mínimo */
+  --text-peque--line-height: 1.5;
+
+  /* ---------- Medidas ---------- */
+  /* El espaciado de Tailwind ya va de 4 en 4 px, como el UI Kit: p-1 = 4 px, p-6 = 24 px. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 36rem; /* 576 px */
+  --breakpoint-md: 48rem; /* 768 px */
+  --breakpoint-lg: 62rem; /* 992 px */
+  --breakpoint-xl: 75rem; /* 1200 px */
+
+  --container-pagina: 71.25rem; /* 1140 px */
+  --container-lectura: 70ch;
+
+  --radius-*: initial;
+  --radius-campo: 0.5rem;
+  --radius-aviso: 0.75rem;
+  --radius-tarjeta: 1.25rem;
+  --radius-pildora: 999px;
+
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px rgb(42 27 51 / 0.08);
+  --shadow-md: 0 8px 24px rgb(42 27 51 / 0.12);
+
+  /* ---------- Movimiento ---------- */
+  /* Lo que usa «transition» si no se dice otra cosa. Menús: duration-200. Pantallas: duration-250. */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+}

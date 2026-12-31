@@ -1,0 +1,21 @@
+<header class="contenedor flex flex-wrap items-center gap-x-8 gap-y-2 py-4">
+  <a class="font-titulo text-h3 font-bold text-ciruela" routerLink="/">Fantabilia</a>
+
+  <nav class="grow" aria-label="Principal">
+    <ul class="flex flex-wrap gap-x-7">
+      @for (enlace of menu; track enlace.ruta) {
+        <li>
+          <a
+            class="inline-block border-b-3 border-transparent py-2.5 font-medium hover:border-linea hover:text-ciruela aria-[current]:border-oro aria-[current]:font-semibold"
+            [routerLink]="enlace.ruta"
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+            >{{ enlace.texto }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <a faBoton routerLink="/entrar">Entrar</a>
+</header>

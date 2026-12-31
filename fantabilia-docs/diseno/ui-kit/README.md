@@ -108,7 +108,7 @@ Dos estilos: **día** para la vida real y **noche** para la historia. El color s
 
 ## Cómo se usan los tokens
 
-[`tokens.css`](tokens.css) define variables `--fa-*`. Tailwind las recibe en un bloque `@theme`, que está comentado en el archivo porque la sintaxis depende de la versión que se instale. Está **por comprobar** cuando se cree el proyecto Angular. No se usa Bootstrap ([decisión 23](../../album/23-solo-tailwind.md)).
+La web usa los valores de `src/styles/tokens.css`, en el proyecto `front`: es el bloque `@theme` de Tailwind 4 y **la fuente única de verdad**. El [`tokens.css`](tokens.css) de esta carpeta es la copia con la que se dibujaron las láminas. No se usa Bootstrap ([decisión 23](../../album/23-solo-tailwind.md)).
 
 ## Pendiente
 

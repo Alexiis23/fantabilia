@@ -4,6 +4,7 @@ Qué ha cambiado de idea a lo largo del proyecto, de lo más nuevo a lo más ant
 
 | Fecha | Qué cambia | Antes | Ahora | Por qué | Decisión |
 |---|---|---|---|---|---|
+| 31 dic 2026 | Carpeta de lo que se repite en el front | `compartido` | `shared`, y lo particular de cada página, en su carpeta | Que cada estilo sea fácil de encontrar | [26](album/26-donde-van-los-estilos.md) |
 | 30 dic 2026 | Carpetas del código | `front` y `back` en la raíz del repositorio | Dentro de `fantabilia-proyecto` | Separa el código de la documentación | [25](album/25-un-solo-repositorio.md) |
 | 30 dic 2026 | Primeros datos | Importarlos de Wikidata y completarlos | Escritos a mano, casi todos con su fuente, y [cargados desde un archivo](datos/catalogo/README.md) | Wikidata casi no tiene lugares concretos ni los nombres de la historia | — |
 | 29 dic 2026 | Planificación | Ocho semanas, sin fechas | Cuatro semanas, del 30 de diciembre al 27 de enero | La entrega es hacia el 27 de enero | [Planificación](producto/planificacion.md) |

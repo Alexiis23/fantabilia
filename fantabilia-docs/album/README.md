@@ -28,9 +28,10 @@ Una página por cada decisión importante: qué problema había, qué opciones t
 | 20 | [Viajes y cuenta](20-viajes-y-cuenta.md) | 29 dic 2026 | Vigente |
 | 21 | [Panel, páginas legales y 404](21-panel-legales-y-404.md) | 29 dic 2026 | Vigente |
 | 22 | [El planificador y su mapa](22-el-planificador-y-su-mapa.md) | 29 dic 2026 | Vigente |
-| 23 | [Solo Tailwind](23-solo-tailwind.md) | 29 dic 2026 | Vigente |
+| 23 | [Solo Tailwind](23-solo-tailwind.md) | 29 dic 2026 | Vigente, ampliada por la 26 |
 | 24 | [Trece tablas en lugar de veintidós](24-trece-tablas.md) | 29 dic 2026 | Vigente |
 | 25 | [Un solo repositorio y sus herramientas](25-un-solo-repositorio.md) | 29 dic 2026 | Vigente |
+| 26 | [Dónde van los estilos](26-donde-van-los-estilos.md) | 31 dic 2026 | Vigente |
 
 ---
 
